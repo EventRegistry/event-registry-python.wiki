@@ -14,5 +14,5 @@
 [Feed of new articles/events](Recent)  
 [Social media shares](Social-shares)  
 [Daily trends](Trends)  
-[Correlations](Correlations)
+[Correlations](Correlations)  
 [Concept counts](Counts)
