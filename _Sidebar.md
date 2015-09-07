@@ -3,7 +3,8 @@
 **Core Information**  
 [Terminology](Terminology)  
 [`EventRegistry` class](EventRegistry-class)  
-[`ReturnInfo` class](ReturnInfo-class)
+[`ReturnInfo` class](ReturnInfo-class)  
+[Free daily quota](Free-daily-quota)
 
 **Searching**  
 [Query events](Querying-events)  
