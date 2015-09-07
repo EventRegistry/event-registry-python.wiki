@@ -13,7 +13,7 @@ The constructor accepts several relevant parameters, that you can modify:
 
 ## Logging in
 
-In case you are a registered user you might wish to log into Event Registry in order to be able to make more requests per day (see [Daily restrictions](Daily-access-restrictions)). You can achieve this by calling the `EventRegistry.login()` method and passing in the username and password. Alternatively, you can also create a `settings.json` file in the `eventregistry` package directory. The content of the file should be a simple JSON object:
+In case you are a registered user you might wish to log into Event Registry in order to be able to make more requests per day (see [Daily restrictions](Daily-access-restrictions)). You can achieve this by calling the `EventRegistry.login()` method and passing in your username and password. Alternatively, you can also create a `settings.json` file in the `eventregistry` package directory. The content of the file should be a simple JSON object:
 
 ```json
 {
@@ -22,14 +22,14 @@ In case you are a registered user you might wish to log into Event Registry in o
 }
 ```
 
-If this file will be found when creating the `EventRegistry` instance it will be automatically used for logging you in. In case you have not registered yet, you can use the [registration page](http://eventregistry.org/register).
+If this file will be found when creating the `EventRegistry` instance it will be used to automatically log you in. In case you have not registered yet, you can use the [registration page](http://eventregistry.org/register).
 
 ## Execute query method
 
 ```
 EventRegistry.execQuery(query, convertToDict = True)
 ```
-This is the method that you will likely use the most since you will use it in order to execute any type of the query (e.g `QueryEvents`, `QueryArticles`, `GetCounts`, ...). If `convertToDict` = True, the returned information will be converted into a Python dict; if False, the original string response will be returned as obtained from Event Registry.
+This is the method that you will use the most since it is used for executing any type of a query (e.g `QueryEvents`, `QueryArticles`, `GetCounts`, ...). If `convertToDict` = True, the returned information will be converted into a Python dict; if False, the original string response will be returned as obtained from Event Registry.
 
 ## Autosuggest methods
 
