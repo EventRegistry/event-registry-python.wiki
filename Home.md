@@ -63,6 +63,8 @@ Depending on your interest and existing knowledge of the `eventregistry` package
 
 **[Terminology](Terminology)**. There are numerous terms in the Event Registry that you will constantly see. If you don't know what we mean by an *event*, *story* or *category*, you should definitely check this page first.
 
+**[Learn about `EventRegistry` class](Eventregistry-class)**. You will need to use the `EventRegistry` class whenever you will want to interact with Event Registry so you should learn about it.
+
 **[Querying events](Querying-events)**. Check this page if you are interested in searching for events that match various search criteria, such as relevant concepts, keywords, date, location or others.
 
 **[Querying articles](Querying-articles)**. Read if you want to search for articles based on the publisher's URL, article date, mentioned concepts or others.
