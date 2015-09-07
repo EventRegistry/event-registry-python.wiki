@@ -3,7 +3,8 @@
 **Core Information**  
 [Terminology](Terminology)  
 [Returned information](Returned-information)  
-[`EventRegistry` class](Event-registry-class)
+[`EventRegistry` class](EventRegistry-class)
+[`ReturnInfo` class](ReturnInfo-class)
 
 **Searching**  
 [Query events](Querying-events)  
