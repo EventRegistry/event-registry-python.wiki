@@ -27,11 +27,11 @@ If this file will be found when creating the `EventRegistry` instance it will be
 ## Execute query method
 
 ```
-EventRegistry.execQuery(query, convertToDict = True)
+EventRegistry.execQuery(query, parseJSON = True)
 ```
-This is the method that you will use the most since it is used for executing all types of queries (e.g `QueryEvents`, `QueryArticles`, `GetCounts`, ...). If `convertToDict` = True, the returned information will be converted into a Python dict; if False, the original string response will be returned as obtained from Event Registry.
+This is the method that you will use the most since it is used for executing all types of queries (e.g `QueryEvents`, `QueryArticles`, `GetCounts`, ...). If `parseJSON` = True, the returned JSON will be parsed into a Python object; if False, the original string response will be returned as obtained from Event Registry.
 
-## Autosuggest methods
+## Autosuggestion methods
 
 As mentioned in the [terminology](Terminology) page, Event Registry operates with concepts, categories and news sources which all have their unique identifiers (URIs). When using the concepts/categories/news sources in search you will refer to them by their URI. As a user you will likely not know these URIs but will instead know the label or part of the label by which it is known. In order to find the URI that you need, Event Registry provides various autosuggest methods. The group of methods `suggest*()` provides a list of items that best match the input text, while the group of methods `get*Uri()` return only the URI of the best candidate based on the input text.
 
