@@ -29,7 +29,7 @@ If this file will be found when creating the `EventRegistry` instance it will be
 ```
 EventRegistry.execQuery(query, convertToDict = True)
 ```
-This is the method that you will use the most since it is used for executing any type of a query (e.g `QueryEvents`, `QueryArticles`, `GetCounts`, ...). If `convertToDict` = True, the returned information will be converted into a Python dict; if False, the original string response will be returned as obtained from Event Registry.
+This is the method that you will use the most since it is used for executing all types of queries (e.g `QueryEvents`, `QueryArticles`, `GetCounts`, ...). If `convertToDict` = True, the returned information will be converted into a Python dict; if False, the original string response will be returned as obtained from Event Registry.
 
 ## Autosuggest methods
 
