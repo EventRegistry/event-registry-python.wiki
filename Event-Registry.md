@@ -28,7 +28,7 @@ As features are added to the package you will need at some point to update it. I
 
 ## Three simple examples to get you started
 
-- Obtaining a list of recently added/modified events:
+**Obtaining a list of recently added/modified events**
 
 ```python
 from eventregistry import *
@@ -36,18 +36,18 @@ er = EventRegistry()
 print er.getRecentEvents(50)
 ```
 
-- search for latest events related to Star Wars
+**search for latest events related to Star Wars**
 
 ```python
 from eventregistry import *
 er = EventRegistry()
 q = QueryEvents()
 q.addConcept(er.getConceptUri("Star Wars"))   
-q.addRequestedResult(RequestEventsInfo(sortBy = "date", count=2))   # return event details for last 2 events
+q.addRequestedResult(RequestEventsInfo(sortBy = "date", count=10))   # return event details for last 10 events
 print er.execQuery(q)
 ```
 
-- what are the currently trending topics
+**what are the currently trending topics**
 
 ```python
 from eventregistry import *
@@ -61,5 +61,4 @@ print er.execQuery(q)
 
 Depending on your interest and existing knowledge of the `eventregistry` package you can check different things:
 
-- **Terminology**. There are numerous terms in the Event Registry that you will constantly see. If you don't know what we mean by an event, story or category, you should check the [Terminology page](terminology) first.
--  
+**Terminology**. There are numerous terms in the Event Registry that you will constantly see. If you don't know what we mean by an *event*, *story* or *category*, you should definitely check the [Terminology page](terminology) first.
