@@ -36,7 +36,7 @@ er = EventRegistry()
 print er.getRecentEvents(50)
 ```
 
-**search for latest events related to Star Wars**
+**Search for latest events related to Star Wars**
 
 ```python
 from eventregistry import *
@@ -47,7 +47,7 @@ q.addRequestedResult(RequestEventsInfo(sortBy = "date", count=10))   # return ev
 print er.execQuery(q)
 ```
 
-**what are the currently trending topics**
+**What are the currently trending topics**
 
 ```python
 from eventregistry import *
