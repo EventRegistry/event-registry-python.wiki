@@ -4,7 +4,7 @@
 [Terminology](Terminology)  
 [`EventRegistry` class](EventRegistry-class)  
 [`ReturnInfo` class](ReturnInfo-class)  
-[Free daily quota](Free-daily-quota)
+[Daily access restrictions](Daily-access-restrictions)  
 
 **Searching**  
 [Query events](Querying-events)  
