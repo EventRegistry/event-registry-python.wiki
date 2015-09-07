@@ -20,12 +20,21 @@ Event Registry uses a taxonomy of categories from [DMOZ](http://www.dmoz.org/). 
 
 Each article has a news source. A news source can have properties such as *URI* (host name), *title*, *description*, *location* (geographical location) and *importance*.
 
-## Location
-
-A location in Event Registry stands for a geographical location and can be assigned to certain concepts (those that represent locations) and news sources (location of the source). Information about geographical locations are obtained from [GeoNames](http://www.geonames.org/). Information that can be returned about a geographical location includes *GeoNames id*, *wiki url* (url of the corresponding Wikipedia page), *population*, *geo location*, *area*, *continent* and others.
-
 ## Story
 
+Articles in Event Registry are grouped into clusters based on their similarity. A story is therefore a cluster of articles that should be about the same event. Each story only contains articles in a single language. There are various properties that are extracted for each story: *language*, *event URI* (event to which the story is assigned to), *title*, *summary*, *date*, *concepts*, *categories* and others.
 
+## Event
 
+An event is a collection of one or more stories that all report about the same world event. Stories in the event can be in different languages, but it is not a requirement - two or more stories in the same language can also be assigned to an event. Each event can provide various properties, such as *title* and *summary* (in all available languages), *date*, *location*, list of *stories*, *article count*, a list of *concepts*, a list of *categories*, a list of *frequently mentioned dates* and others.
 
+***
+There are also some objects that can be requested or included in the results, which are less critical to be aware of, but might be relevant to you at some point. These include locations, concept classes and concept folders.
+
+## Location
+
+A location in Event Registry stands for a geographical location and can be associated with stories, events, news sources (location of the publisher) and certain concepts (those that represent locations). Information about geographical locations are obtained from [GeoNames](http://www.geonames.org/). Details that can be returned about a geographical location include *GeoNames id*, *wiki url* (url of the corresponding Wikipedia page), *population*, *geo location*, *area*, *continent* and others.
+
+## Concept class
+
+## Concept folder
