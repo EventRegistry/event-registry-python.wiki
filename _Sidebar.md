@@ -2,7 +2,6 @@
 
 **Core Information**  
 [Terminology](Terminology)  
-[Returned information](Returned-information)  
 [`EventRegistry` class](EventRegistry-class)  
 [`ReturnInfo` class](ReturnInfo-class)
 
