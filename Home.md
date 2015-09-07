@@ -65,7 +65,7 @@ Depending on your interest and existing knowledge of the `eventregistry` package
 
 **[Learn about `EventRegistry` class](Eventregistry-class)**. You will need to use the `EventRegistry` class whenever you will want to interact with Event Registry so you should learn about it.
 
-**[What details about articles/events/concepts/categories/... are available](ReturnInfo-class)**. When you will be requesting information about events, articles, concepts, and other things, what details can you ask for each of these?
+**[Details about articles/events/concepts/categories/... that we can provide](ReturnInfo-class)**. When you will be requesting information about events, articles, concepts, and other things, what details can you ask for each of these?
 
 **[Querying events](Querying-events)**. Check this page if you are interested in searching for events that match various search criteria, such as relevant concepts, keywords, date, location or others.
 
