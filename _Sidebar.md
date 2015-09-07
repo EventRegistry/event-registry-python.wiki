@@ -7,8 +7,12 @@
 [Daily access restrictions](Daily-access-restrictions)  
 
 **Searching**  
-[Query events](Querying-events)  
-[Query articles](Querying-articles)
+[Searching for events](Querying-events)  
+[Searching for articles](Querying-articles)
+
+**Article/event info**  
+[Get event info](Query-event)  
+[Get article info](Query-article)
 
 **Other**  
 [Feed of new articles/events](Recent)  
