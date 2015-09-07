@@ -37,7 +37,7 @@ As mentioned in the [terminology](Terminology) page, Event Registry operates wit
 
 ### Suggest a list of items
 
-Methods below provide a list of suggestions for a given input text.
+Methods below provide a list of suggestions for a given input text. If you have a short label, such as "Lond", use these methods to obtain suggestions which concepts/categories/news sources contain this label in their name.
 
 **Suggest concepts**
 
