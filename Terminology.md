@@ -40,3 +40,5 @@ A location in Event Registry stands for a geographical location and can be assoc
 A concept class is a group of concepts that are semantically related. Event Registry has, for example a concept class "Movie Actors" that contains the list of all known movie actors. Concept classes can be used in the search queries.
 
 ## Concept folder
+
+To be added...
