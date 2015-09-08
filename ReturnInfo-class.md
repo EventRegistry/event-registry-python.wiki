@@ -1,5 +1,3 @@
-#`ReturnInfo` class
-
 `ReturnInfo` is just a wrapper for individual data types and the properties that should be returned for them. `ReturnInfo` constructor accepts the following arguments:
 
 ```python
