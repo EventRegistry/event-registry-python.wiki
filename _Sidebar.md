@@ -19,4 +19,4 @@
 [Social media shares](Social-shares)  
 [Daily trends](Trends)  
 [Correlations](Correlations)  
-[Concept counts](Number-of-mentions-in-news-or-social-media)
+[Mentions in news or social media](Number-of-mentions-in-news-or-social-media)
