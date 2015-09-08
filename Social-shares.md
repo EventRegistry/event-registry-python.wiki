@@ -91,7 +91,7 @@ q = GetTopSharedArticles(date = "2015-05-23", count = 30)
 ret = er.execQuery(q)
 ```
 
-`ret` would in this case contain a list of articles that have the highest social score.
+`ret` would in this case contain a list of 30 articles that have the highest social score.
 
 ## Most shared events on a given date
 
