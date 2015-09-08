@@ -17,6 +17,6 @@
 **Other**  
 [Feed of new articles/events](Feed-of-new-articles-events)  
 [Social media shares](Social-shares)  
-[Daily trends](Number-of-mentions-in-news-or-social-media)  
+[Daily trends](Trends)  
 [Correlations](Correlations)  
-[Concept counts](Counts)
+[Concept counts](Number-of-mentions-in-news-or-social-media)
