@@ -15,8 +15,8 @@
 [Get article info](Query-article)
 
 **Other**  
-[Feed of new articles/events](Recent)  
+[Feed of new articles/events](Feed-of-new-articles-events)  
 [Social media shares](Social-shares)  
-[Daily trends](Trends)  
+[Daily trends](Number-of-mentions-in-news-or-social-media)  
 [Correlations](Correlations)  
 [Concept counts](Counts)
