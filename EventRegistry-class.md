@@ -123,3 +123,7 @@ EventRegistry.getNewsSourceUri(sourceName)
 `EventRegistry.format(obj)` will generate a string with pretty formating of the python object (dict or list). Useful for printing.
 
 `EventRegistry.getRecentStats()` will return statistics about the data imported in the Event Registry.
+
+`EventRegistry.getRemainingAvailableRequests()` will return the number of requests that the user with current credentials can still make today.
+
+`EventRegistry.getDailyAvailableRequests()` will return the total number of requests that the user with current credentials can make per today.
