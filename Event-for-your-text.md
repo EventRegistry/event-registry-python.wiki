@@ -8,7 +8,7 @@ q = GetEventForText(er)
 res = q.compute("Croatian leaders put the army on alert after chaos erupted on the border with Serbia, where thousands of asylum-seekers poured into the country")
 ```
 
-The returned information contained in `res` is of the following form:
+By calling the `compute` method and passing it the text you can find the most similar current events. The returned information contained in `res` is of the following form:
 
 ```json
 [
