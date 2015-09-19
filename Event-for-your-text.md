@@ -1,0 +1,1 @@
+Do you have some recent text - maybe from some article, blog post or caption - that you think is talking about an event. Would you like to match that text to an event and maybe get more information about the event, such as date, location, articles about it, etc.?  In this case, you can use the `GetEventForText` class.
