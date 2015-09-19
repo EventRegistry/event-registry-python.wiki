@@ -26,4 +26,4 @@ By calling the `compute` method and passing it the text you can find the most si
 ]
 ```
 
-The list of JSON objects contains the events that are most similar to the events that are currently happening in the world. If you wish to obtain more information about these events just use the `QueryEvent` class and pass to it the `eventUri` value(s).
+The list of JSON objects contains the events that are most similar to the events that are currently happening in the world. If you wish to obtain more information about these events just use the [`QueryEvent`](Query-event) class and pass to it the `eventUri` value(s).
