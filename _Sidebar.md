@@ -20,4 +20,5 @@
 [Daily trends](Trends)  
 [Correlations](Correlations)  
 [Mentions in news or social media](Number-of-mentions-in-news-or-social-media)  
-[Find event event for your own text](Event-for-your-text)
+[Find event for your own text](Event-for-your-text)
+[Article URL to URI mapping](Article-URL-to-URI-mappings)
