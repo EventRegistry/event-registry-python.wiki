@@ -17,7 +17,7 @@ In case you are a registered user you might wish to log into Event Registry in o
 
 ```json
 {
-	"username": "YOUR_USERNAME",
+	"username": "YOUR_EMAIL_ADDRESS",
 	"password": "YOUR_PASSWORD"
 }
 ```
