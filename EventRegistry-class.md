@@ -27,9 +27,9 @@ If this file will be found when creating the `EventRegistry` instance it will be
 ## Execute query method
 
 ```
-EventRegistry.execQuery(query, parseJSON = True)
+EventRegistry.execQuery(query)
 ```
-This is the method that you will use the most since it is used for executing all types of queries (e.g `QueryEvents`, `QueryArticles`, `GetCounts`, ...). If `parseJSON` = True, the returned JSON will be parsed into a Python object; if False, the original string response will be returned as obtained from Event Registry.
+This is the method that you will use the most since it is used for executing all types of queries (e.g `QueryEvents`, `QueryArticles`, `GetCounts`, ...). The returned JSON object will be parsed into a Python object.
 
 ## Autosuggestion methods
 
