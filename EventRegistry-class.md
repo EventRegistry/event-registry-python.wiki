@@ -13,11 +13,11 @@ The constructor accepts several relevant parameters, that you can modify:
 
 ## Logging in
 
-In case you are a registered user you might wish to log into Event Registry in order to be able to make more requests per day (see [Daily restrictions](Daily-access-restrictions)). You can achieve this by calling the `EventRegistry.login()` method and passing in your username and password. Alternatively, you can also create a `settings.json` file in the `eventregistry` package directory. The content of the file should be a simple JSON object:
+In case you are a registered user you might wish to log into Event Registry in order to be able to make more requests per day (see [Daily restrictions](Daily-access-restrictions)). You can achieve this by calling the `EventRegistry.login()` method and passing in your email and password that you used for registration. Alternatively, you can also create a `settings.json` file in the `eventregistry` package directory. The content of the file should be a simple JSON object:
 
 ```json
 {
-	"username": "YOUR_USERNAME",
+	"username": "YOUR_EMAIL_ADDRESS",
 	"password": "YOUR_PASSWORD"
 }
 ```
@@ -27,9 +27,9 @@ If this file will be found when creating the `EventRegistry` instance it will be
 ## Execute query method
 
 ```
-EventRegistry.execQuery(query, parseJSON = True)
+EventRegistry.execQuery(query)
 ```
-This is the method that you will use the most since it is used for executing all types of queries (e.g `QueryEvents`, `QueryArticles`, `GetCounts`, ...). If `parseJSON` = True, the returned JSON will be parsed into a Python object; if False, the original string response will be returned as obtained from Event Registry.
+This is the method that you will use the most since it is used for executing all types of queries (e.g `QueryEvents`, `QueryArticles`, `GetCounts`, ...). The returned JSON object will be parsed into a Python object.
 
 ## Autosuggestion methods
 
