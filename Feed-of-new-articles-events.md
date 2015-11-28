@@ -31,7 +31,7 @@ Similarly as for the articles, we can also ask Event Registry for a feed of new 
 from eventregistry import *
 import time
 
-er = EventRegistry("http://beta.eventregistry.org", verboseOutput = True)
+er = EventRegistry()
 
 recentQ = GetRecentEvents(maxEventCount = 200)
 
