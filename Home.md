@@ -24,7 +24,7 @@ If you don't get any error messages then your installation has been successful.
 
 As features are added to the package you will need at some point to update it. In case you have downloaded the package from GitHub simply do a `git pull`. If you have installed it using the `pip` command, then simply run
 
-	pip installl eventregistry --upgrade
+	pip install eventregistry --upgrade
 
 ## Three simple examples to make you interested
 
