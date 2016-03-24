@@ -11,7 +11,7 @@
 [Searching for articles](Searching-for-articles)  
 
 **Article/event info**  
-[Get event info](Query-event)  
+[Get event info](Get-event-information)  
 [Get article info](Query-article)
 
 **Other**  
