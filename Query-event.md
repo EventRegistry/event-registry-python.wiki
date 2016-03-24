@@ -7,6 +7,7 @@ To start, let us look at a simple example of usage of the `QueryEvent()` class t
 ```python
 from eventregistry import *
 er = EventRegistry()
+# we are interested in event with URI 2338129
 q = QueryEvent("2338129")
 # get core event information (location, date, top concepts, ...)
 q.addRequestedResult()
