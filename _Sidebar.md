@@ -12,7 +12,7 @@
 
 **Article/event info**  
 [Get event information](Get-event-information)  
-[Get article information](Query-article)
+[Get article information](Get-article-information)
 
 **Other**  
 [Feed of new articles/events](Feed-of-new-articles-events)  
