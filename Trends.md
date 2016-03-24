@@ -19,7 +19,7 @@ The resulting list in `ret` contains concept information of this form:
 ```json
 {
         "id": "270226",
-        "uri": "http://en.wikipedia.org/wiki/Beau_Biden"
+        "uri": "http://en.wikipedia.org/wiki/Beau_Biden",
         "type": "person",
         "label": {
             "eng": "Beau Biden"
