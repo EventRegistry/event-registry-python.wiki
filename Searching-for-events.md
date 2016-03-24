@@ -13,7 +13,7 @@ q.addConcept(er.getConceptUri("Obama"))
 # that have been reported also by BBC
 q.addNewsSource(er.getNewsSourceUri("bbc"))
 # return event details for largest 30 events
-q.addRequestedResult(RequestEventsInfo(page = 0, count = 30, sortBy = "size", sortByAsc = False))   
+q.addRequestedResult(RequestEventsInfo(page = 1, count = 30, sortBy = "size", sortByAsc = False))   
 # return top 5 locations and organizations mentioned the most in these events
 q.addRequestedResult(RequestEventsConceptAggr(conceptCount = 5, 
     returnInfo = ReturnInfo(conceptInfo = ConceptInfoFlags(type = ["org", "loc"]))))        
@@ -87,14 +87,14 @@ The information to be returned by the matching events is determined by calling t
 **RequestEventsInfo**
 
 ```python
-RequestEventsInfo(page = 0, 
+RequestEventsInfo(page = 1, 
         count = 20, 
         sortBy = "date", sortByAsc = False,
         returnInfo = ReturnInfo())
 ```
 
 `RequestEventsInfo` class provides detailed information about the resulting events.
-* `page`: determines the page of the results to return (starting from 0)
+* `page`: determines the page of the results to return (starting from 1)
 * `count`: determines the number of events to return. Max events that can be returned per call is 200.
 * `sortBy`: sets the order in which the resulting events are first sorted, before returning. Options: `date` (by event date), `rel` (relevance to the query), `size` (number of articles), `socialScore` (amount of shares in social media)
 * `sortByAsc`: should the results be sorted in ascending order

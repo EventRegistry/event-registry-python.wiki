@@ -13,7 +13,7 @@ q.setDateLimit(datetime.date(2014, 4, 16), datetime.date(2014, 4, 28))
 # find articles mentioning the company Apple
 q.addConcept(er.getConceptUri("Apple"))
 # return the list of top 30 articles, including the concepts, categories and article image
-q.addRequestedResult(RequestArticlesInfo(page=0, count = 30, 
+q.addRequestedResult(RequestArticlesInfo(page = 1, count = 30, 
     returnInfo = ReturnInfo(articleInfo = ArticleInfoFlags(concepts = True, categories = True, image = True))))
 res = er.execQuery(q)
 ```
@@ -90,14 +90,14 @@ The information to be returned about the matching articles is set by calling the
 **RequestArticlesInfo**
 
 ```python
-RequestArticlesInfo(page = 0, 
+RequestArticlesInfo(page = 1, 
         count = 20, 
         sortBy = "date", sortByAsc = False,
         returnInfo = ReturnInfo())
 ```
 
 `RequestArticlesInfo` class provides detailed information about the resulting articles.
-* `page`: determines the page of the results to return (starting from 0)
+* `page`: determines the page of the results to return (starting from 1)
 * `count`: determines the number of articles to return. Max articles that can be returned per call is 200.
 * `sortBy`: sets the order in which the resulting articles are first sorted, before returning. Options: `id` (internal id), `date` (publishing date), `cosSim` (closeness to the event centroid), `fq` (relevance to the query), `socialScore` (total shares on social media), `facebookShares` (Facebook shares), `twitterShares` (Twitter shares)
 * `sortByAsc`: should the results be sorted in ascending order

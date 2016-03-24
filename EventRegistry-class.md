@@ -47,7 +47,7 @@ Methods below provide a list of suggestions for a given input text. If you have 
 EventRegistry.suggestConcepts(prefix, 
     lang = "eng", conceptLang= "eng", 
     sources = ["concepts"], 
-    page = 0, count = 20)
+    page = 1, count = 20)
 ```
 Example:
 
@@ -73,7 +73,7 @@ Example:
 `EventRegistry.suggestCategories` method computes the list of categories that match the input prefix. The `prefix` parameter should specify the complete or partial label of the category. All category labels are in English so there is no need to specify the language.
 
 ```python
-EventRegistry.suggestCategories(prefix, page = 0, count = 20)
+EventRegistry.suggestCategories(prefix, page = 1, count = 20)
 ```
 
 **Suggest news sources**
@@ -81,7 +81,7 @@ EventRegistry.suggestCategories(prefix, page = 0, count = 20)
 `EventRegistry.suggestNewsSources` method provides the list of news sources that match the prefix in the sources's title or host url. 
 
 ```python
-EventRegistry.suggestNewsSources(prefix, page = 0, count = 20)
+EventRegistry.suggestNewsSources(prefix, page = 1, count = 20)
 ```
 
 ### Suggest the single best item URI
