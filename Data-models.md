@@ -6,8 +6,10 @@ Available details about an event.
 
 ```javascript
 {
-    "uri": "3403979",            // event URI
-    "totalArticleCount": 100,    // total articles reporting about the event
+    // event URI
+    "uri": "3403979",
+    // total articles reporting about the event
+    "totalArticleCount": 100,
     // articles per language
     "articleCounts": {
         "deu": 82,
