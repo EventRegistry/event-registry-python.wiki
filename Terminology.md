@@ -4,7 +4,7 @@ Event Registry imports news articles with extensive set of meta-data and extract
 
 ## Article
 
-An article is a news article that we collect and import using the [Newsfeed](http://newsfeed.ijs.si/) service. Articles are collected using RSS feeds and contain properties such as *title*, *body*, *date*, *time*, *source* (news publisher), *image*, a list of *concepts* (see below), a list of *categories* (see below), a list of *extracted dates* (dates mentioned in the article) and others. 
+An article is a news article that we collect and import using the [Newsfeed](http://newsfeed.ijs.si/) service. Articles are collected using RSS feeds and contain properties such as *title*, *body*, *date*, *time*, *source* (news publisher), *image*, a list of *concepts* (see below), a list of *categories* (see below), a list of *extracted dates* (dates mentioned in the article) and others. Available information that Event Registry can provide for an article is described in the [Article data model page](Data-models#article-data-model).
 
 ## Concept
 
@@ -12,9 +12,11 @@ A concept is an annotation that can be assigned to an article, story or event. C
 
 As mentioned, concepts as assigned to articles, stories and events. A concept is associated with the article if it is mentioned in it. There is also a score assigned to the mentioned concept which is in the range between 1 (concept is not very relevant for the article) and 5 (concept is very relevant for the article). Similarly, a concept can be associated with a story or event. The score assigned to the concept in this case represents the importance of the concept for the story/event and can be in range 0 - 100.
 
+Available information that can be provided about a concept is described in the [Concept data model page](Data-models#concept-data-model).
+
 ## Category
 
-Event Registry uses a taxonomy of categories from [DMOZ](http://www.dmoz.org/). The DMOZ taxonomy has over 1 million categories organized into several levels. In Event Registry we use only the top 3 levels of taxonomy which amounts to about 50.000 categories. Each category has a unique identified (URI) that can be used when querying. 
+Event Registry uses a taxonomy of categories from [DMOZ](http://www.dmoz.org/). The DMOZ taxonomy has over 1 million categories organized into several levels. In Event Registry we use only the top 3 levels of taxonomy which amounts to about 50.000 categories. Each category has a unique identified (URI) that can be used when querying. Available information that can be provided about a category is described in the [Category data model page](Data-models#category-data-model).
 
 ## Story
 
@@ -22,14 +24,14 @@ Articles in Event Registry are grouped into clusters based on their similarity. 
 
 ## Event
 
-An event is a collection of one or more stories that all report about the same world event. Stories in the event can be in different languages, but it is not a requirement - two or more stories in the same language can also be assigned to an event. Each event can provide various properties, such as *title* and *summary* (in all available languages), *date*, *location*, list of *stories*, *article count*, a list of *concepts*, a list of *categories*, a list of *frequently mentioned dates* and others.
+An event is a collection of one or more stories that all report about the same world event. Stories in the event can be in different languages, but it is not a requirement - two or more stories in the same language can also be assigned to an event. Each event can provide various properties, such as *title* and *summary* (in all available languages), *date*, *location*, list of *stories*, *article count*, a list of *concepts*, a list of *categories*, a list of *frequently mentioned dates* and others. Available information that can be provided about an event is described in the [Event data model page](Data-models#event-data-model).
 
 ***
 There are also several objects that can be requested or are included in the results, which are less critical to be aware of, but are likely to be relevant to you at some point. These include sources, locations, concept classes and concept folders.
 
 ## Source
 
-Each article has a news source. A news source can have properties such as *URI* (host name), *title*, *description*, *location* (geographical location) and *importance*.
+Each article has a news source. A news source can have properties such as *URI* (host name), *title*, *description*, *location* (geographical location) and *importance*. Available information that can be provided about a news source is described in the [News source data model page](Data-models#news-source-data-model).
 
 ## Location
 
