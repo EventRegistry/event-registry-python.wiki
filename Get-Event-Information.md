@@ -19,7 +19,7 @@ res = er.execQuery(q)
 ```
 The resulting JSON object contained in `res` will contain:
 
-```json
+```javascript
 {
     "2338129": {
         "info": { ... },    // details about the event
@@ -28,6 +28,8 @@ The resulting JSON object contained in `res` will contain:
     }
 }
 ```
+
+The returned information about articles in the event follows the [Article data model](Data-models#article-data-model).
 
 ##QueryEvent
 
