@@ -10,7 +10,7 @@ res = q.compute("Croatian leaders put the army on alert after chaos erupted on t
 
 By calling the `compute` method and passing it the text you can find the most similar current events. The returned information contained in `res` is of the following form:
 
-```json
+```javascript
 [
     {
         "cosSim": 0.07660648086468567,
@@ -22,7 +22,7 @@ By calling the `compute` method and passing it the text you can find the most si
         "eventUri": "5157",
         "storyUri": "eng-af6ce79f-cb91-4010-8ddf-7ad924bc5638-56286"
     },
-    ...
+    // remaining items
 ]
 ```
 
