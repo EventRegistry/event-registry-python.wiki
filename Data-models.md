@@ -14,10 +14,10 @@ Available details about an event.
         "eng": 18
     },
     "concepts": [
-        // list of concepts
+        // list of concepts (see Concept data model)
     ],
     "categories": [  
-        // list of categories
+        // list of categories (see Category data model)
     ],
     // event title in available languages
     "title": {
@@ -103,10 +103,10 @@ Available details about an article.
     // article's title
     "title": "Desperate Obama Tries to Reset Agenda with New Staff",
     "categories": [
-        // list of categories
+        // list of categories (see Category data model)
     ],
     "concepts": [
-        // list of concepts (see [Concept data model](ReturnInfo-class#concept-data-model)
+        // list of concepts (see Concept data model)
     ],
     // date and time of publishing
     "date": "2013-12-18",
@@ -141,7 +141,7 @@ Available details about an article.
         "facebook": 1,          // number of shares on facebook
         "twitter": 17           // number of shares on twitter
     },
-    // details about the news source
+    // details about the news source (see Source data model)
     "source": {
         "articleCount": 1061,
         "description": "",
