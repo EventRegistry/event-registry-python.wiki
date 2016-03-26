@@ -18,7 +18,7 @@ ret = er.execQuery(q)
 
 The results in `ret` are partially shown below. The shares on Facebook and Twitter are shown in the `socialScore` object.
 
-```json
+```javascript
 {
     "articles": {
         "results": [
@@ -29,7 +29,7 @@ The results in `ret` are partially shown below. The shares on Facebook and Twitt
                     "facebook": 72432,
                     "twitter": 1187
                 },
-                ...
+                // remaining article properties (see Article data model)
             },
             {
                 "uri": "261446268",
@@ -38,7 +38,7 @@ The results in `ret` are partially shown below. The shares on Facebook and Twitt
                     "facebook": 4,
                     "twitter": 44576
                 },
-                ...
+                //
             }
         ],
     ...
@@ -62,7 +62,7 @@ ret = er.execQuery(q)
 
 Part of the result of the query can be seen below. The social score of the event is stored in the `socialScore` property.
 
-```json
+```javascript
 {
     "events": {
         "resultCount": 58484,
@@ -74,7 +74,7 @@ Part of the result of the query can be seen below. The social score of the event
                 },
                 "socialScore": 1835.824,
             },
-            ...
+            // remaining event properties (see Event data model)
         ]
     }
 }
