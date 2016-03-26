@@ -18,6 +18,8 @@ q.addRequestedResult(RequestArticlesInfo(page = 1, count = 30,
 res = er.execQuery(q)
 ```
 
+The returned information about events follows the [Article data model](Data-models#article-data-model).
+
 ##QueryArticles
 
 `QueryArticles` constructor accepts the following arguments:
