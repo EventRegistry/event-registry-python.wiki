@@ -20,8 +20,7 @@ while True:
     time.sleep(20)     
 ```
 
-Each call to the `recentQ.getUpdates(er)` will provide you with a list of articles that were added since the last call to the method. 
-
+Each call to the `recentQ.getUpdates(er)` will provide you with a list of articles that were added since the last call to the method. Provided information about the articles matches the [Article data model](Data-models#article-data-model).
 
 ##Feed of new/updated events
 
@@ -50,3 +49,4 @@ while True:
     time.sleep(20)
 ```
 
+Provided information about the events in `ret["eventInfo"]` matches the [Event data model](Data-models#event-data-model).
