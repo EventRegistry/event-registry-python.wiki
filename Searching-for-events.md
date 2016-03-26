@@ -21,6 +21,8 @@ q.addRequestedResult(RequestEventsConceptAggr(conceptCount = 5,
 res = er.execQuery(q)
 ```
 
+The returned information about events follows the [Event data model](Data-models#event-data-model).
+
 ##QueryEvents
 
 `QueryEvents` constructor accepts the following arguments:
