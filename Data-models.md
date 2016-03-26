@@ -1,4 +1,4 @@
-When making different queries, there are certain data types that are returned as the json objects, such as information about an event, article, concept, category, etc. The amount of returned information for each data type depends on the provided flags in the [ReturnInfo class instance](ReturnInfo-class). Below we will list some of the data types with all possible fields, that can be provided.
+When making queries in Event Registry, there are different data types that are returned as json objects, such as information about an event, article, concept, category, etc. The amount of details returned for each data type depends on the provided flags specified in the [ReturnInfo class instance](ReturnInfo-class). Below we will provide data models for common data types together with all possible fields.
 
 ##Event data model
 
