@@ -106,7 +106,7 @@ Available details about an article.
         // list of categories
     ],
     "concepts": [
-        // list of concepts
+        // list of concepts (see [Concept data model](ReturnInfo-class#concept-data-model)
     ],
     // date and time of publishing
     "date": "2013-12-18",
