@@ -30,6 +30,8 @@ The resulting JSON object contained in `res` will contain:
 }
 ```
 
+The returned information about the article follows the [Article data model](Data-models#article-data-model).
+
 ##QueryArticle
 
 `QueryArticle` constructor accepts a single argument `articleUriOrUriList`:
