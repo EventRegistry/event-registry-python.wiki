@@ -12,7 +12,7 @@ res = er.execQuery(q)
 ```
 The resulting JSON object contained in `res` will contain:
 
-```json
+```javascript
 {
     "247634888": {
         "info": { 
@@ -24,7 +24,7 @@ The resulting JSON object contained in `res` will contain:
             "eventUri": "...", 
             "time": "...", 
             "date": "...", 
-            ...
+            // other properties of the article (see Article data model)
         }
     }
 }
