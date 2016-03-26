@@ -1,4 +1,4 @@
-`ReturnInfo` is a class that can be used to specify which properties should be returned for different returned data types (events, articles, concepts, ...). Data models for individual data types are described in the [Data Models page](Data-models). `ReturnInfo` constructor accepts the following arguments:
+`ReturnInfo` is a class that can be used to specify which properties should be returned for different returned data types (events, articles, concepts, ...). Available returned data for individual data types is described in the [Data Models page](Data-models). `ReturnInfo` constructor accepts the following arguments:
 
 ```python
 ReturnInfo(
