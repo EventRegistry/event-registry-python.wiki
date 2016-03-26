@@ -5,7 +5,7 @@
 [Daily access restrictions](Daily-access-restrictions)  
 [`EventRegistry` class](EventRegistry-class)  
 [`ReturnInfo` class](ReturnInfo-class)  
-[Data models for returned information](ReturnInfo-class)  
+[Data models for returned information](Data-models)  
 
 **Searching**  
 [Searching for events](Searching-for-events)  
