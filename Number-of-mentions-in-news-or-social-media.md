@@ -13,7 +13,7 @@ ret = er.execQuery(q)
 
 The returned result would be something like:
 
-```json
+```javascript
 {
     "http://en.wikipedia.org/wiki/Barack_Obama": [
         {
@@ -24,7 +24,7 @@ The returned result would be something like:
             "count": 1695,
             "date": "2015-03-02"
         },
-        ...
+        // remaining values
     ]
 }
 ```
