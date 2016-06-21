@@ -67,9 +67,9 @@ Depending on your interest and existing knowledge of the `eventregistry` package
 
 **[Details about articles/events/concepts/categories/... that we can provide](ReturnInfo-class)**. When you will be requesting information about events, articles, concepts, and other things, what details can you ask for each of these?
 
-**[Querying events](Querying-events)**. Check this page if you are interested in searching for events that match various search criteria, such as relevant concepts, keywords, date, location or others.
+**[Querying events](Searching-for-events)**. Check this page if you are interested in searching for events that match various search criteria, such as relevant concepts, keywords, date, location or others.
 
-**[Querying articles](Querying-articles)**. Read if you want to search for articles based on the publisher's URL, article date, mentioned concepts or others.
+**[Querying articles](Searching-for-articles)**. Read if you want to search for articles based on the publisher's URL, article date, mentioned concepts or others.
 
 **[Trends](Trends)**. Are you interested in finding which concepts are currently trending the most in the news? Maybe which movie actor is most popular in social media? How about trending of various news categories?
 
