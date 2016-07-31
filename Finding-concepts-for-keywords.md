@@ -34,4 +34,4 @@ q.addRequestedResult(RequestArticlesInfo())
 res = er.execQuery(q)
 ```
 
-As you can see, the call `uri = er.getConceptUri("sandra bullock")` searches for the concept URI that best matches the label "sandra bullock". If multiple concepts match the given label, the one that appears most often in the news articles will be returned. 
+As you can see, the call `uri = er.getConceptUri("sandra bullock")` searches for the concept URI that best matches the label "sandra bullock". In this case, `uri` would get the value `http://en.wikipedia.org/wiki/Sandra_Bullock`. When multiple concepts match the given label, the one that appears most often in the news articles will be returned. 
