@@ -6,6 +6,7 @@
 [`EventRegistry` class](EventRegistry-class)  
 [`ReturnInfo` class](ReturnInfo-class)  
 [Data models for returned information](Data-models)  
+[Finding concepts for keywords](Finding-concepts-for-keywords)  
 
 **Searching**  
 [Searching for events](Searching-for-events)  
