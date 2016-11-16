@@ -1,5 +1,5 @@
 Access to the data in Event Registry is freely available. Each user is however allowed only a certain number of requests per day. Each request that is made by the user counts and once the daily limit is achieved, no more requests can be made that day. The daily counts are restarted each day at midnight CET time.
 
-Unregistered users (users that are not logged in) are tracked by their IP addresses and are allowed 50 requests per day. When you register, [login] (http://eventregistry.org/register) and you will be allowed Users that are logged in are allowed 1.000 requests per day. Make sure you [login] (https://github.com/gregorleban/EventRegistry/wiki/EventRegistry-class#logging-in) before making the queries.
+Unregistered users (users that are not logged in) are tracked by their IP addresses and are allowed 50 requests per day. When you [register] (http://eventregistry.org/register), login and you will be allowed Users that are logged in are allowed 1.000 requests per day. Make sure you [login] (https://github.com/gregorleban/EventRegistry/wiki/EventRegistry-class#logging-in) before making the queries.
 
 If these numbers are not sufficient contact us at gregor.leban@quintelligence.com and we will try to find a suitable arrangement.
