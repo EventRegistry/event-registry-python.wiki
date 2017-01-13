@@ -110,7 +110,7 @@ Example:
 EventRegistry.getCategoryUri(categoryLabel)
 ```
 
-**Get category URI**
+**Get news source URI**
 
 `EventRegistry.getNewsSourceUri` returns the URI of the news source that matches the `sourceName`.
 
