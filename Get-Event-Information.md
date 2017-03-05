@@ -39,7 +39,7 @@ execQuery(er,
     returnInfo = ReturnInfo(articleInfo = ArticleInfoFlags(bodyLen = 200)),
     articleBatchSize = 200)
 ```
-The ˙execQuery˙ returns an iterator over the articles in the event. The meaning of the parameters the `execQuery` method accepts is as follows:
+The `execQuery` returns an iterator over the articles in the event. The meaning of the parameters the `execQuery` method accepts is as follows:
 * `er`: instance of EventRegistry class that should be used to obtain the necessary data.
 * `lang`: array or a single language in which to return the list of matching articles. By default, the list of 5 languages is used (`["eng", "deu", "zho", "slv", "spa"]`).
 * `sortBy`: order in which event articles are sorted. Options: `id` (internal id), `date` (published date), `cosSim` (closeness to event centroid), `sourceImportance` (importance of the news source), `socialScore` (total shares in social media).
