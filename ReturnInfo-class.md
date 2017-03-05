@@ -1,4 +1,4 @@
-When you make a query and ask for a list of articles or events, you will see a parameter named `returnInfo` which expects an instance of a class of type `ReturnInfo`. Similarly, the parameter appears for several other query types, such as trending concepts or info about sources or categories. 
+When you make a query and ask for a list of articles or events, you will see a parameter named `returnInfo` which expects an instance of a class of type `ReturnInfo`. Similarly, the parameter appears for several other query types, such as trending concepts or info about sources or categories.
 
 `ReturnInfo` is a class that can be used to specify which properties should be returned for each returned data type (events, articles, concepts, ...). The format in which different properties for individual data types are returned are described in detail in the [Data Models](Data-models) page. The `ReturnInfo` class is just used to specify if a certain property should be included in the returned output or not. The constructor of the class accepts the following arguments:
 
@@ -11,10 +11,10 @@ ReturnInfo(
     conceptInfo = ConceptInfoFlags(),             # details about the concepts to return
     locationInfo = LocationInfoFlags(),           # details about the locations to return
     storyInfo = StoryInfoFlags(),                 # details about the stories to return
-    conceptClassInfo = ConceptInfoFlags(),        # details about the concept classes to return 
+    conceptClassInfo = ConceptInfoFlags(),        # details about the concept classes to return
     conceptFolderInfo = ConceptFolderInfoFlags()) # details about the concept folders to return
 ```
-For each of the data types, the default flags are set to return the most common set of parameters. In most cases you will not need to modify them. 
+For each of the data types, the default flags are set to return the most common set of parameters. In most cases you will not need to modify them.
 
 Note that not all specified types are relevant for all requests. For example, if you are requesting a stream of new articles, then parameters about events (`eventInfo`) will be ignored since your output will not include any events.
 
@@ -26,20 +26,20 @@ Specifies what information about an article should be returned by the API call. 
 
 ```python
 ArticleInfoFlags(bodyLen = 300,
-                 basicInfo = True, 
-                 title = True,
-                 body = True,
-                 eventUri = True,
-                 concepts = False,
-                 storyUri = False,
-                 duplicateList = False,
-                 originalArticle = False,
-                 categories = False,
-                 location = False,
-                 image = False,
-                 extractedDates = False,
-                 socialScore = False,
-                 details = False)
+    basicInfo = True,
+    title = True,
+    body = True,
+    eventUri = True,
+    concepts = False,
+    storyUri = False,
+    duplicateList = False,
+    originalArticle = False,
+    categories = False,
+    location = False,
+    image = False,
+    extractedDates = False,
+    socialScore = False,
+    details = False)
 ```
 
 * `bodyLen`: determines the maximum length of the article body (use -1 for full body, 0 for empty)
@@ -65,17 +65,17 @@ Specifies what information about an event should be returned by the API call. Th
 
 ```python
 EventInfoFlags(title = True,
-                 summary = True,
-                 articleCounts = True,
-                 concepts = True,
-                 categories = True,
-                 location = True,
-                 date = True,
-                 commonDates = False,
-                 stories = False,
-                 socialScore = False,
-                 details = False,
-                 imageCount = 0)
+    summary = True,
+    articleCounts = True,
+    concepts = True,
+    categories = True,
+    location = True,
+    date = True,
+    commonDates = False,
+    stories = False,
+    socialScore = False,
+    details = False,
+    imageCount = 0)
 ```
 
 * `title`: return the title of the event
@@ -97,12 +97,12 @@ Specifies what information about a news source should be returned by the API cal
 
 ```python
 SourceInfoFlags(title = True,
-                 description = False,
-                 location = False,
-                 importance = False,
-                 articleCount = False,
-                 tags = False,
-                 details = False)
+    description = False,
+    location = False,
+    importance = False,
+    articleCount = False,
+    tags = False,
+    details = False)
 ```
 
 * `title`: title of the news source
@@ -119,11 +119,11 @@ Specifies what information about a category should be returned by the API call. 
 
 ```python
 CategoryInfoFlags(parentUri = False,
-                 childrenUris = False,
-                 trendingScore = False,
-                 trendingHistory = False,
-                 details = False,
-                 trendingSource = "news")
+    childrenUris = False,
+    trendingScore = False,
+    trendingHistory = False,
+    details = False,
+    trendingSource = "news")
 ```
 
 * `parentUri`: uri of the parent category
@@ -139,18 +139,18 @@ Specifies what information about a concept should be returned by the API call. T
 
 ```python
 ConceptInfoFlags(type = "concepts",
-                 lang = "eng",
-                 label = True,
-                 synonyms = False,
-                 image = False,
-                 description = False,
-                 details = False,
-                 conceptClassMembership = False,
-                 conceptClassMembershipFull = False,
-                 conceptFolderMembership = False,
-                 trendingScore = False,
-                 trendingHistory = False,
-                 trendingSource = "news")
+    lang = "eng",
+    label = True,
+    synonyms = False,
+    image = False,
+    description = False,
+    details = False,
+    conceptClassMembership = False,
+    conceptClassMembershipFull = False,
+    conceptFolderMembership = False,
+    trendingScore = False,
+    trendingHistory = False,
+    trendingSource = "news")
 ```
 
 * `type`: which types of concepts should be provided in events, stories, ... Options: *person*, *loc*, *org*, *wiki* (non-entities), *concepts* (=person+loc+org+wiki), *conceptClass*, *conceptFolder*
@@ -175,15 +175,15 @@ The default constructor for `LocationInfoFlags` looks as follows:
 
 ```python
 LocationInfoFlags(label = True,
-                 wikiUri = False,
-                 geoNamesId = False,
-                 population = False,
-                 geoLocation = False,
-                 countryArea = False,
-                 countryDetails = False,
-                 countryContinent = False,
-                 placeFeatureCode = False,
-                 placeCountry = True)
+    wikiUri = False,
+    geoNamesId = False,
+    population = False,
+    geoLocation = False,
+    countryArea = False,
+    countryDetails = False,
+    countryContinent = False,
+    placeFeatureCode = False,
+    placeCountry = True)
 ```
 
 * `label`: return label of the place/country
@@ -203,8 +203,8 @@ Specifies what information about a concept class should be returned by the API c
 
 ```python
 ConceptClassInfoFlags(parentLabels = True,
-                 concepts = False,
-                 details = False)
+    concepts = False,
+    details = False)
 ```
 
 * `parentLabels`: return the list of labels of the parent concept classes
@@ -218,8 +218,8 @@ Specifies what information about a concept folder should be returned by the API 
 
 ```python
 ConceptFolderInfoFlags(definition = False,
-                 owner = False,
-                 details = False)
+    owner = False,
+    details = False)
 ```
 * `definition`: return the complete definition of the concept folder
 * `owner`: return information about the owner of the concept folder
@@ -232,17 +232,17 @@ Specifies what information about a story (cluster) should be returned by the API
 
 ```python
 StoryInfoFlags(basicStats = True,
-                 location = True,
-                 categories = False,
-                 date = False,
-                 concepts = False,
-                 title = False,
-                 summary = False,
-                 medoidArticle = False,
-                 commonDates = False,
-                 socialScore = False,
-                 details = False,
-                 imageCount = 0)
+    location = True,
+    categories = False,
+    date = False,
+    concepts = False,
+    title = False,
+    summary = False,
+    medoidArticle = False,
+    commonDates = False,
+    socialScore = False,
+    details = False,
+    imageCount = 0)
 ```
 
 * `basicStats`: core stats about the story

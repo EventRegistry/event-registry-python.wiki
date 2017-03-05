@@ -1,4 +1,4 @@
-When you want to find details about a specific article you can use the `QueryArticle` class. 
+When you want to find details about a specific article you can use the `QueryArticle` class.
 
 An example use of the `QueryArticle()` class to obtain details about the article with URI `247634888` would be:
 
@@ -15,15 +15,15 @@ The resulting JSON object contained in `res` will contain:
 ```javascript
 {
     "247634888": {
-        "info": { 
+        "info": {
             "lang": "por",
             "body": "...",
             "title": "...",
-            "url": "...", 
-            "uri": "...", 
-            "eventUri": "...", 
-            "time": "...", 
-            "date": "...", 
+            "url": "...",
+            "uri": "...",
+            "eventUri": "...",
+            "time": "...",
+            "date": "...",
             // other properties of the article (see Article data model)
         }
     }
