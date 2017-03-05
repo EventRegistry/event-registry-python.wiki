@@ -96,7 +96,7 @@ execQuery(er,
 * `er`: instance of the `EventRegistry` class
 * `sortBy`: sets the order in which the resulting articles are sorted, before returning. Options: `id` (internal id), `date` (publishing date), `cosSim` (closeness to the centroid of the associated event), `fq` (relevance to the query), `socialScore` (total shares on social media).
 * `sortByAsc`: should the results be sorted in ascending order
-* `returnInfo`: sets the properties of various types of data that is returned (events, concepts, categories, ...). See [details](#ReturnInfo-class).
+* `returnInfo`: sets the properties of various types of data that is returned (events, concepts, categories, ...). See [details](ReturnInfo-class).
 
 
 ##QueryArticles
@@ -204,7 +204,7 @@ RequestArticlesInfo(page = 1,
 * `count`: determines the number of articles to return. Max articles that can be returned per call is 200.
 * `sortBy`: sets the order in which the resulting articles are first sorted, before returning. Options: `id` (internal id), `date` (publishing date), `cosSim` (closeness to the event centroid), `fq` (relevance to the query), `socialScore` (total shares on social media), `facebookShares` (Facebook shares), `twitterShares` (Twitter shares)
 * `sortByAsc`: should the results be sorted in ascending order
-* `returnInfo`: sets the properties of various types of data that is returned (concepts, categories, news sources, ...). See [details](#ReturnInfo-class).
+* `returnInfo`: sets the properties of various types of data that is returned (concepts, categories, news sources, ...). See [details](ReturnInfo-class).
 
 
 **RequestArticlesUriList**
@@ -262,7 +262,7 @@ RequestArticlesConceptGraph(conceptCount = 25,
 * `conceptCount`: number of top concepts (nodes) to return
 * `linkCount`: number of edges in the graph
 * `sampleSize`: on what sample of articles should the graph be computed
-* `returnInfo`: the details about the types of return data to include. See [details](#ReturnInfo-class).
+* `returnInfo`: the details about the types of return data to include. See [details](ReturnInfo-class).
 
 
 **RequestArticlesConceptMatrix**
@@ -279,7 +279,7 @@ it returns how frequently they co-occur in the resulting articles and how "surpr
 * `conceptCount`: the number of concepts on which to compute the matrix
 * `measure`: the measure to be used for computing the "surprise factor". Options: `pmi` (pointwise mutual information), `pairTfIdf` (pair frequence * IDF of individual concepts), `chiSquare`.
 * `sampleSize`: on what sample of articles should the matrix be computed
-* `returnInfo`: the details about the types of return data to include. See [details](#ReturnInfo-class).
+* `returnInfo`: the details about the types of return data to include. See [details](ReturnInfo-class).
 
 
 **RequestArticlesConceptTrends**
@@ -291,7 +291,7 @@ RequestArticlesConceptTrends(conceptCount = 10,
 
 `RequestArticlesConceptTrends` provides a list of most popular concepts in the results and how they daily trend over time
 * `conceptCount`: number of top concepts to return
-* `returnInfo`: the details about the types of return data to include. See [details](#ReturnInfo-class).
+* `returnInfo`: the details about the types of return data to include. See [details](ReturnInfo-class).
 
 
 **RequestArticlesDateMentionAggr**

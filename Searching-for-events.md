@@ -86,7 +86,7 @@ execQuery(er,
 * `er`: instance of the `EventRegistry` class.
 * `sortBy`: sets the order in which the resulting events are sorted, before returning. Options: `date` (by event date), `rel` (relevance to the query), `size` (number of articles), `socialScore` (amount of shares in social media).
 * `sortByAsc`: should the results be sorted in ascending order.
-* `returnInfo`: sets the properties of various types of data that is returned (events, concepts, categories, ...). See [details](#ReturnInfo-class).
+* `returnInfo`: sets the properties of various types of data that is returned (events, concepts, categories, ...). See [details](ReturnInfo-class).
 * `eventBatchSize`: the parameter determines in how large batches will the events be downloaded.
 
 ##QueryEvents
@@ -185,7 +185,7 @@ RequestEventsInfo(page = 1,
 * `count`: determines the number of events to return. Max events that can be returned per call is 200.
 * `sortBy`: sets the order in which the resulting events are first sorted, before returning. Options: `date` (by event date), `rel` (relevance to the query), `size` (number of articles), `socialScore` (amount of shares in social media).
 * `sortByAsc`: should the results be sorted in ascending order.
-* `returnInfo`: sets the properties of various types of data that is returned (events, concepts, categories, ...). See [details](#ReturnInfo-class).
+* `returnInfo`: sets the properties of various types of data that is returned (events, concepts, categories, ...). See [details](ReturnInfo-class).
 
 
 **RequestEventsUriList**
@@ -226,7 +226,7 @@ RequestEventsConceptGraph(conceptCount = 25,
 * `conceptCount`: number of top concepts (nodes) to return.
 * `linkCount`: number of edges in the graph.
 * `eventsSampleSize`: on what sample of events should the graph be computed.
-* `returnInfo`: the details about the types of return data to include. See [details](#ReturnInfo-class).
+* `returnInfo`: the details about the types of return data to include. See [details](ReturnInfo-class).
 
 
 **RequestEventsConceptMatrix**
@@ -241,7 +241,7 @@ RequestEventsConceptMatrix(conceptCount = 25,
 `RequestEventsConceptGraph` computes a matrix of concepts and their dependencies. For individual concept pairs it returns how frequently they co-occur in the resulting events and how "surprising" this is, based on the frequency of individual concepts.
 * `measure`: the measure to be used for computing the "surprise factor". Options: `pmi` (pointwise mutual information), `pairTfIdf` (pair frequence * IDF of individual concepts), `chiSquare`.
 * `eventsSampleSize`: on what sample of events should the graph be computed.
-* `returnInfo`: the details about the types of return data to include. See [details](#ReturnInfo-class).
+* `returnInfo`: the details about the types of return data to include. See [details](ReturnInfo-class).
 
 
 **RequestEventsConceptTrends**
@@ -264,7 +264,7 @@ RequestEventsSourceAggr(sourceCount = 30,
 
 `RequestEventsSourceAggr` provides a list of top news sources that have written the most articles in the resulting events.
 * `sourceCount`: number of top news sources to return.
-* `returnInfo`: the details about the types of return data to include. See [details](#ReturnInfo-class).
+* `returnInfo`: the details about the types of return data to include. See [details](ReturnInfo-class).
 
 
 **RequestEventsDateMentionAggr**
