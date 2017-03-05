@@ -6,7 +6,7 @@ er = EventRegistry(apiKey = YOUR_API_KEY)
 ```
 
 The constructor accepts several relevant parameters, that you can modify:
-* `apiKey` [default: None]. The API key for your account that should be used when making the requests. If API key is not provided, we will try to load the key from the `settings.json` file. See the [Authorization](#authorization) section to see how to create one.
+* `apiKey` [default: None]. The API key for your account that should be used when making the requests. If API key is not provided, we will try to load the key from the `settings.json` file. See the [Authorization](#authorization) section to see how to obtain the API key and how to use the ´settings.json´ file.
 * `host` [default: "http://eventregistry.org"]. The URL where the Event Registry is available. When testing some new features, you might need to specify a different URL.
 * `logging` [default: False]. Should the executed web requests be logged in the requests_log.txt file in the package directory?
 * `minDelayBetweenRequests` [default: 0.5]. What should be the minimum delay in seconds between two requests sent to Event Registry. Remember that each user has a daily request limit so don't spend the requests too fast.
