@@ -28,7 +28,7 @@ As features are added to the package you will need at some point to update it. I
 
 ### Authentication and API key
 
-When making queries to Event Registry you will have to use an API key that you can obtain for free. The details how to obtain and use the key are described in the [Authorization section](EventRegistry-class#authorization).
+When making queries to Event Registry you will have to use an API key that you can obtain for free. The details how to obtain and use the key are described in the [Authorization](EventRegistry-class#authorization) section.
 
 ## Three simple examples to make you interested
 
