@@ -1,4 +1,4 @@
-When you want to find detailed information about a specific event you can use the `QueryEventArticlesIter` and `QueryEvent` classes. The classes can be used to obtain all the information that is in the Event Registry shown on the event page (i.e. `http://eventregistry.org/event/eng-2940883`).
+When you want to find detailed information about a specific event you can use the `QueryEventArticlesIter` and `QueryEvent` classes. The classes can be used to obtain all the information that is in the Event Registry shown on the event page (i.e. [http://eventregistry.org/event/eng-2940883](http://eventregistry.org/event/eng-2940883)).
 
 ##QueryEventArticlesIter
 
