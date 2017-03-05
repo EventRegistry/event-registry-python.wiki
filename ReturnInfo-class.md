@@ -1,4 +1,6 @@
-`ReturnInfo` is a class that can be used to specify which properties should be returned for different returned data types (events, articles, concepts, ...). Available returned data for individual data types is described in the [Data Models page](Data-models). `ReturnInfo` constructor accepts the following arguments:
+When you make a query and ask for a list of articles or events, you will see a parameter named `returnInfo` which expects an instance of a class of type `ReturnInfo`. Similarly, the parameter appears for several other query types, such as trending concepts or info about sources or categories. 
+
+`ReturnInfo` is a class that can be used to specify which properties should be returned for each returned data type (events, articles, concepts, ...). The format in which different properties for individual data types are returned are described in detail in the [Data Models](Data-models) page. The `ReturnInfo` class is just used to specify if a certain property should be included in the returned output or not. The constructor of the class accepts the following arguments:
 
 ```python
 ReturnInfo(
@@ -12,7 +14,9 @@ ReturnInfo(
     conceptClassInfo = ConceptInfoFlags(),        # details about the concept classes to return 
     conceptFolderInfo = ConceptFolderInfoFlags()) # details about the concept folders to return
 ```
-For each of the data types, the default flags are set to return the most common set of parameters. In most cases you will not need to modify them. Also note, that not all specified types are relevant for all requests. For example, if you are requesting a stream of new articles, then parameters about events (`eventInfo`) will be ignored since nowhere in your output you will get any event.
+For each of the data types, the default flags are set to return the most common set of parameters. In most cases you will not need to modify them. 
+
+Note that not all specified types are relevant for all requests. For example, if you are requesting a stream of new articles, then parameters about events (`eventInfo`) will be ignored since your output will not include any events.
 
 We will now describe the individual settings that you can set in order to determine which properties to retrieve.
 
