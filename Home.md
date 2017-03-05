@@ -32,12 +32,14 @@ When making queries to Event Registry you will have to use an API key that you c
 
 ## Three simple examples to make you interested
 
-**Obtaining a list of recently added/modified events**
+**Print a list of recently added articles mentioning George Clooney**
 
 ```python
 from eventregistry import *
 er = EventRegistry(apiKey = YOUR_API_KEY)
-print er.getRecentEvents(50)
+q = QueryArticlesIter(conceptUri = er.getConceptUri("George Clooney"))
+for art in q.execQuery(er, sortBy = "date"):
+    print art
 ```
 
 **Search for latest events related to Star Wars**
