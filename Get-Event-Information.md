@@ -44,7 +44,7 @@ The `execQuery` returns an iterator over the articles in the event. The meaning 
 * `lang`: array or a single language in which to return the list of matching articles. By default, the list of 5 languages is used (`["eng", "deu", "zho", "slv", "spa"]`).
 * `sortBy`: order in which event articles are sorted. Options: `id` (internal id), `date` (published date), `cosSim` (closeness to event centroid), `sourceImportance` (importance of the news source), `socialScore` (total shares in social media).
 * `sortByAsc`: should the results be sorted in ascending order (`True`) or descending (`False`).
-* `returnInfo`: what details should be included in the returned information. See [details](#ReturnInfo-class).
+* `returnInfo`: what details should be included in the returned information. See [details](ReturnInfo-class).
 * `articleBatchSize`: number of articles to download at once (we are not downloading article by article) (at most 200).
 
 
