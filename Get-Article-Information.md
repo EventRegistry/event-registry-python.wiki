@@ -4,7 +4,7 @@ An example use of the `QueryArticle()` class to obtain details about the article
 
 ```python
 from eventregistry import *
-er = EventRegistry()
+er = EventRegistry(apiKey = YOUR_API_KEY)
 q = QueryArticle("247634888")
 # get core article information
 q.addRequestedResult(RequestArticleInfo())

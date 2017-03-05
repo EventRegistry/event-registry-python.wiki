@@ -2,7 +2,7 @@ Do you have some recent text - maybe from some article, blog post or caption - t
 
 ```python
 from eventregistry import *
-er = EventRegistry()
+er = EventRegistry(apiKey = YOUR_API_KEY)
 q = GetEventForText(er)
 
 res = q.compute("Croatian leaders put the army on alert after chaos erupted on the border with Serbia, where thousands of asylum-seekers poured into the country")

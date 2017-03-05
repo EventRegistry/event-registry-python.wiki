@@ -6,7 +6,7 @@ An example where articles about Apple with the most shares on social media would
 
 ```python
 from eventregistry import *
-er = EventRegistry()
+er = EventRegistry(apiKey = YOUR_API_KEY)
 q = QueryArticles(conceptUri = er.getConceptUri("Apple"))
 q.addRequestedResult(RequestArticlesInfo(
     count = 5,
@@ -86,7 +86,7 @@ Since we store information about the social scores of the articles, we are also 
 
 ```python
 from eventregistry import *
-er = EventRegistry()
+er = EventRegistry(apiKey = YOUR_API_KEY)
 q = GetTopSharedArticles(date = "2015-05-23", count = 30)
 ret = er.execQuery(q)
 ```
@@ -99,7 +99,7 @@ As for the articles, we can provide the same functionality also for events. For 
 
 ```python
 from eventregistry import *
-er = EventRegistry()
+er = EventRegistry(apiKey = YOUR_API_KEY)
 q = GetTopSharedEvents(date = "2015-05-23", count = 30)
 ret = er.execQuery(q)
 ```

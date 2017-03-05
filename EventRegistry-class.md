@@ -2,27 +2,30 @@
 
 ```python
 from eventregistry import *
-er = EventRegistry()
+er = EventRegistry(apiKey = YOUR_API_KEY)
 ```
 
 The constructor accepts several relevant parameters, that you can modify:
+* `apiKey` [default: None]. The API key for your account that should be used when making the requests. If API key is not provided, we will try to load the key from the `settings.json` file. See the [next section](#authorization) to see how to create one.
 * `host` [default: "http://eventregistry.org"]. The URL where the Event Registry is available. When testing some new features, you might need to specify a different URL.
 * `logging` [default: False]. Should the executed web requests be logged in the requests_log.txt file in the package directory?
-* `minDelayBetweenRequests` [default: 0.5]. What should be the minimum delay in seconds between two requests sent to Event Registry. Remember that each user has a daily request limit so don't spend the requests too fast. 
+* `minDelayBetweenRequests` [default: 0.5]. What should be the minimum delay in seconds between two requests sent to Event Registry. Remember that each user has a daily request limit so don't spend the requests too fast.
 * `repeatFailedRequestCount` [default: -1]. In case a request fails (for example, timeout), how many times should it be repeated before giving up. Use -1 to repeat indefinitely.
+* `settingsFName` [default: None]. If provided it should be a full path to 'settings.json' file where apiKey an/or host can be loaded from. If `None`, we will look for the settings file in the eventregistry module folder.
 
-## Logging in
+## Authorization
 
-In case you are a registered user you might wish to log into Event Registry in order to be able to make more requests per day (see [Daily restrictions](Daily-access-restrictions)). You can achieve this by calling the `EventRegistry.login()` method and passing in your email and password that you used for registration. Alternatively, you can also create a `settings.json` file in the `eventregistry` package directory. The content of the file should be a simple JSON object:
+When accessing data in Event Registry you have to specify an API key so that we know how many requests you have made. To obtain the API key, you have to first [register for an account](http://eventregistry.org/register) (registration is free). Once you activate your account and login to ER, visit your [profile page](http://eventregistry.org/me?tab=settings) where you can find you API key.
+
+Since you will likely create multiple instances of Event Registry class in your various scripts, it makes sense that you don't specify the `apiKey` parameter explicitly each time in case you decide to generate a new key. To avoid having to specify the `apiKey` you can also create a `settings.json` file in the `eventregistry` package directory. The content of the file should be a simple JSON object:
 
 ```json
 {
-	"username": "YOUR_EMAIL_ADDRESS",
-	"password": "YOUR_PASSWORD"
+	"apiKey": YOUR_API_KEY
 }
 ```
 
-If this file will be found when creating the `EventRegistry` instance it will be used to automatically log you in. In case you have not registered yet, you can use the [registration page](http://eventregistry.org/register).
+`YOUR_API_KEY` should in this case be a string containing the value provided to you on your [profile page](http://eventregistry.org/me?tab=settings). When creating the `EventRegistry` instance without specifying the `apiKey` parameter, we will try to locate this file and read the `apiKey` from it.
 
 ## Execute query method
 
@@ -44,9 +47,9 @@ Methods below provide a list of suggestions for a given input text. If you have 
 `EventRegistry.suggestConcepts` provides a list of concepts that best match the input text prefix. The method expects a `prefix` parameter that contains the label of a concept, for which you would like to identify the best candidate concepts. The `prefix` can be a complete or a partial label. Using the parameter `lang`, the user can specify in which language is the provided prefix. The value should use an [ISO 639-3](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) language code. The `conceptLang` parameter determines which language labels should be included in the returned concepts. The `sources` parameter determines what type of concepts can be returned as candidates. `page` and `count` parameters can be used to determine the number of returned suggestions and the page of the suggestions (like in search results).
 
 ```python
-EventRegistry.suggestConcepts(prefix, 
-    lang = "eng", conceptLang= "eng", 
-    sources = ["concepts"], 
+EventRegistry.suggestConcepts(prefix,
+    lang = "eng", conceptLang= "eng",
+    sources = ["concepts"],
     page = 1, count = 20)
 ```
 Example:
@@ -78,7 +81,7 @@ EventRegistry.suggestCategories(prefix, page = 1, count = 20)
 
 **Suggest news sources**
 
-`EventRegistry.suggestNewsSources` method provides the list of news sources that match the prefix in the sources's title or host url. 
+`EventRegistry.suggestNewsSources` method provides the list of news sources that match the prefix in the sources's title or host url.
 
 ```python
 EventRegistry.suggestNewsSources(prefix, page = 1, count = 20)
@@ -86,7 +89,7 @@ EventRegistry.suggestNewsSources(prefix, page = 1, count = 20)
 
 ### Suggest the single best item URI
 
-Methods below provide the single best item's URI that matches the given input text. You will use this method if you will be sure that the autosuggest will return as the first item the one that you want to use in your query. 
+Methods below provide the single best item's URI that matches the given input text. You will use this method if you will be sure that the autosuggest will return as the first item the one that you want to use in your query.
 
 **Get concept URI**
 
@@ -98,8 +101,8 @@ EventRegistry.getConceptUri(conceptLabel, lang = "eng", sources = ["concepts"])
 Example:
 
 ```python
-    >>>er.getConceptUri("obama", lang = "eng", sources = "person")
-    "http://en.wikipedia.org/wiki/Barack_Obama"
+>>>er.getConceptUri("obama", lang = "eng", sources = "person")
+"http://en.wikipedia.org/wiki/Barack_Obama"
 ```
 
 **Get category URI**

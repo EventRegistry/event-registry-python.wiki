@@ -4,7 +4,7 @@ To obtain this type of information we can use the `GetCounts()` class. For compu
 
 ```python
 from eventregistry import *
-er = EventRegistry()
+er = EventRegistry(apiKey = YOUR_API_KEY)
 q = GetCounts(er.getConceptUri("Obama"),
               source = "news",
               startDate = "2015-03-01", endDate = "2015-03-31")

@@ -4,7 +4,7 @@ To compute what things in Event Registry correlate the most with a time series w
 
 ```python
 from eventregistry import *
-er = EventRegistry()
+er = EventRegistry(apiKey = YOUR_API_KEY)
 corr = GetTopCorrelations(er)
 ```
 

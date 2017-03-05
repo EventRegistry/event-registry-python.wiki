@@ -1,18 +1,70 @@
-When you want to find detailed information about a specific event you can use the `QueryEvent` class. The class can be used to obtain all the information that is in the Event Registry shown on the event page (i.e. `http://eventregistry.org/event/<event-id>`). 
+When you want to find detailed information about a specific event you can use the `QueryEventArticlesIter` and `QueryEvent` classes. The classes can be used to obtain all the information that is in the Event Registry shown on the event page (i.e. `http://eventregistry.org/event/eng-2940883`).
 
-To start, let us look at a simple example of usage of the `QueryEvent()` class to obtain information about event with id `2338129`:
+##QueryEventArticlesIter
 
-**Example**
+The `QueryEventArticlesIter` class is a helper class that allows one to quickly obtain the list of articles that are associated with a particular event.
+
+**Example of usage**
+
+A simple example that will list all English articles about event `eng-2940883` is as follows:
 
 ```python
 from eventregistry import *
-er = EventRegistry()
-# we are interested in event with URI 2338129
-q = QueryEvent("2338129")
+er = EventRegistry(apiKey = YOUR_API_KEY)
+iter = QueryEventArticlesIter("eng-2940883")
+for art in iter.execQuery(er, lang = "eng"):
+    print art
+```
+
+`QueryEventArticlesIter` constructor accepts a single argument `eventUri` which represents the URI of a single event.
+
+**Methods**
+
+The class has two main methods: `count()` and `execQuery()`.
+
+```python
+count(er,
+    lang = mainLangs)
+```
+
+`count(er)` method simply returns the number of articles assigned to the event that are in the specified language(s). Expected arguments are:
+* `er` is the instance of the `EventRegistry` class.
+* `lang` is a string or a list of strings representing the languages in which we wish to count the articles. By default, the list of 5 languages is used (`["eng", "deu", "zho", "slv", "spa"]`).
+
+
+```python
+execQuery(er,
+    lang = mainLangs,
+    sortBy = "cosSim", sortByAsc = False,
+    returnInfo = ReturnInfo(articleInfo = ArticleInfoFlags(bodyLen = 200)),
+    articleBatchSize = 200)
+```
+The meaning of the parameters the `execQuery` method accepts is as follows:
+* `er`: instance of EventRegistry class that should be used to obtain the necessary data.
+* `lang`: array or a single language in which to return the list of matching articles. By default, the list of 5 languages is used (`["eng", "deu", "zho", "slv", "spa"]`).
+* `sortBy`: order in which event articles are sorted. Options: `id` (internal id), `date` (published date), `cosSim` (closeness to event centroid), `sourceImportance` (importance of the news source), `socialScore` (total shares in social media).
+* `sortByAsc`: should the results be sorted in ascending order (`True`) or descending (`False`).
+* `returnInfo`: what details should be included in the returned information. See [details](#ReturnInfo-class).
+* `articleBatchSize`: number of articles to download at once (we are not downloading article by article) (at most 200).
+
+
+##QueryEvent
+
+The `QueryEvent class` provides a more extended set of functionalities for a given event. The class can be used to obtain not only the list of associated articles but also core event information, a timeline of reporting about the event, list of top news sources reporting about the event, related events, etc.
+
+**Example of usage**
+
+To start, let us look at a simple example of usage of the `QueryEvent()` class to obtain information about event with URI `eng-2940883`:
+
+```python
+from eventregistry import *
+er = EventRegistry(apiKey = YOUR_API_KEY)
+# we are interested in event with URI eng-2940883
+q = QueryEvent("eng-2940883")
 # get core event information (location, date, top concepts, ...)
-q.addRequestedResult()
+q.addRequestedResult(RequestEventInfo())
 # get top 10 articles in English
-q.addRequestedResult(RequestEventArticles(count = 10, lang = ["eng"])) 
+q.addRequestedResult(RequestEventArticles(count = 10, lang = ["eng"]))
 # get top keywords for the event
 q.addRequestedResult(RequestEventKeywordAggr(lang = "eng"))
 res = er.execQuery(q)
@@ -21,7 +73,7 @@ The resulting JSON object contained in `res` will contain:
 
 ```javascript
 {
-    "2338129": {
+    "eng-2940883": {
         "info": { ... },    // details about the event
         "articles": { },    // requested articles
         "keywordAggr": {}   // top keywords
@@ -31,7 +83,6 @@ The resulting JSON object contained in `res` will contain:
 
 The returned information about articles in the event follows the [Article data model](Data-models#article-data-model).
 
-##QueryEvent
 
 `QueryEvent` constructor accepts a single argument `eventUriOrList`:
 
@@ -106,12 +157,12 @@ RequestEventKeywordAggr(lang = "eng")
 
 ```python
 RequestEventSimilarEvents(count = 20,
-source = "concept",            # how to compute similarity. Options: concept cca
-                 maxDayDiff = sys.maxint,       # what is the maximum time difference between the similar events and this one
-                 addArticleTrendInfo = False,   # add info how the articles in the similar events are distributed over time
-                 aggrHours = 6,                 # if similarEventsAddArticleTrendInfo == True then this is the aggregating window
-                 includeSelf = False,           # should the info about the event itself be included among the results
-                 returnInfo = ReturnInfo()
+    source = "concept",            # how to compute similarity. Options: concept cca
+    maxDayDiff = sys.maxint,       # what is the maximum time difference between the similar events and this one
+    addArticleTrendInfo = False,   # add info how the articles in the similar events are distributed over time
+    aggrHours = 6,                 # if similarEventsAddArticleTrendInfo == True then this is the aggregating window
+    includeSelf = False,           # should the info about the event itself be included among the results
+    returnInfo = ReturnInfo()
 )
 ```
 `RequestEventSimilarEvents` returns a list of events related to the given event.

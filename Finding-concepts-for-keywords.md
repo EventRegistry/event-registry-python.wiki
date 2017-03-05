@@ -1,7 +1,7 @@
 When you are searching for articles or events, one of the conditions that you can specify are keywords. If you'd for example like to find articles about Barack Obama you can make the following query:
 
 ```
-er = EventRegistry()
+er = EventRegistry(apiKey = YOUR_API_KEY)
 q = QueryArticles(keywords = "Barack Obama")
 q.addRequestedResult(RequestArticlesInfo())
 res = er.execQuery(q)
@@ -12,7 +12,7 @@ res = er.execQuery(q)
 Now, why would you care about using concepts? The main reason is that the languages are ambiguous and using keywords can yield undesirable results. The same word can mean different things and different words can often mean the same thing. Here is where the concepts come in. Each concept in Event Registry is represented with a unique identifier (URI), which is in our case the URL to the concept's Wikipedia page. For "Barack Obama", for example, the concept URI is `http://en.wikipedia.org/wiki/Barack_Obama`. Using the concept URI, we can repeat the top query in this way:
 
 ```
-er = EventRegistry()
+er = EventRegistry(apiKey = YOUR_API_KEY)
 q = QueryArticles(conceptUri = "http://en.wikipedia.org/wiki/Barack_Obama")
 q.addRequestedResult(RequestArticlesInfo())
 res = er.execQuery(q)
@@ -27,7 +27,7 @@ The difference in the obtained results would mainly be twofold:
 I hope by now, the reason for preferring concepts over simple keywords is evident by now. The only question that remains is how can you find the concept URI for a concept of your interest. The simple way in which you can find the concept URI based on the label of some entity or word is to use the `getConceptUri()` API call. Here would be an example:
 
 ```
-er = EventRegistry()
+er = EventRegistry(apiKey = YOUR_API_KEY)
 uri = er.getConceptUri("sandra bullock")
 q = QueryArticles(conceptUri = uri)
 q.addRequestedResult(RequestArticlesInfo())

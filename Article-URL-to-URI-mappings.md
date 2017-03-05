@@ -6,7 +6,7 @@ Here is an example of usage:
 
 ```python
 from eventregistry import *
-er = EventRegistry()
+er = EventRegistry(apiKey = YOUR_API_KEY)
 
 # create the URL->URI mapper
 artMapper = ArticleMapper(er)

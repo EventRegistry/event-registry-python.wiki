@@ -8,7 +8,7 @@ In order to get a list of concepts that are currently trending the most, you can
 
 ```python
 from eventregistry import *
-er = EventRegistry()
+er = EventRegistry(apiKey = YOUR_API_KEY)
 q = GetTrendingConcepts(source = "news", count = 10,
     returnInfo = ReturnInfo(
         conceptInfo = ConceptInfoFlags(trendingHistory = True)))
@@ -54,7 +54,7 @@ As for trending concepts, we can also compute the currently top trending categor
 
 ```python
 from eventregistry import *
-er = EventRegistry()
+er = EventRegistry(apiKey = YOUR_API_KEY)
 q = GetTrendingCategories(source = "news", count = 10)
 ret = er.execQuery(q)
 ```

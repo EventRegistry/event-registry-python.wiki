@@ -8,7 +8,7 @@ The class `GetRecentArticles` is able to provide you with new articles as they a
 from eventregistry import *
 import time
 
-er = EventRegistry()
+er = EventRegistry(apiKey = YOUR_API_KEY)
 recentQ = GetRecentArticles(maxArticleCount = 200)
 while True:
     articleList = recentQ.getUpdates(er)
@@ -30,7 +30,7 @@ Similarly as for the articles, we can also ask Event Registry for a feed of new 
 from eventregistry import *
 import time
 
-er = EventRegistry()
+er = EventRegistry(apiKey = YOUR_API_KEY)
 
 recentQ = GetRecentEvents(maxEventCount = 200)
 

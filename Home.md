@@ -26,13 +26,17 @@ As features are added to the package you will need at some point to update it. I
 
 	pip install eventregistry --upgrade
 
+### Authentication and API key
+
+When making queries to Event Registry you will have to use an API key that you can obtain for free. To obtain the key, first [register for an account](http://eventregistry.org/register) and then visit your [profile page](http://eventregistry.org/me?tab=settings).
+
 ## Three simple examples to make you interested
 
 **Obtaining a list of recently added/modified events**
 
 ```python
 from eventregistry import *
-er = EventRegistry()
+er = EventRegistry(apiKey = YOUR_API_KEY)
 print er.getRecentEvents(50)
 ```
 
@@ -40,9 +44,9 @@ print er.getRecentEvents(50)
 
 ```python
 from eventregistry import *
-er = EventRegistry()
+er = EventRegistry(apiKey = YOUR_API_KEY)
 q = QueryEvents()
-q.addConcept(er.getConceptUri("Star Wars"))   
+q.addConcept(er.getConceptUri("Star Wars"))
 q.addRequestedResult(RequestEventsInfo(sortBy = "date", count=10))   # return event details for last 10 events
 print er.execQuery(q)
 ```
@@ -51,7 +55,7 @@ print er.execQuery(q)
 
 ```python
 from eventregistry import *
-er = EventRegistry()
+er = EventRegistry(apiKey = YOUR_API_KEY)
 # top 10 trending concepts in the news
 q = GetTrendingConcepts(source = "news", count = 10)
 print er.execQuery(q)
@@ -78,3 +82,7 @@ Depending on your interest and existing knowledge of the `eventregistry` package
 **[Daily mentions and sentiment of concepts and categories](Number-of-mentions-in-news-or-social-media)**. Are you interested in knowing how often was a particular concept or category mentioned in the news in the previous two years? How about the sentiment expressed on social media about your favorite politician?
 
 **[Correlations of concepts](Correlations)**. Do you have some time series of daily measurements? Why not find the concepts that correlate the most with it based on the number of mentions in the news.
+
+##Data access and usage restrictions
+
+Access to the data in Event Registry depends on your account. If you are a free user without a paid licence, you can perform a limited number of daily requests and are allowed to use a limited set of functionalities. Once your daily limit of requests is achieved, no more requests can be made that day. The daily counts are restarted each day at midnight CET time. The users without a paid licence are also not allwed to use the obtained data for commercial purposes (see the details on our [Terms of Service page](http://eventregistry.org/terms)). In order to avoid these restrictions visit our [pricing page](http://eventregistry.org/pricing) and choose a plan suitable for your needs.

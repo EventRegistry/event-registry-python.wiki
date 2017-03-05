@@ -1,26 +1,127 @@
-In order to find articles in Event Registry we provide the `QueryArticles` class. The articles that will be computed as the result of the query have to match all specified conditions. 
+In order to search for articles in Event Registry we provide two classes - `QueryArticles` and `QueryArticlesIter`. Both classes can be used to find articles using a set of various types of search conditions.
 
-Before describing the `QueryArticles()` class and the details that can be requested, let's look at an example of it's usage:
+The class `QueryArticlesIter` is meant to obtain an iterator, that makes it easy to iterate over all articles that match the search conditions. Alternatively, the `QueryArticles` class can be used to obtain a broader range of information about the matching articles in various forms. In case of `QueryArticles`, the results can be not only the list of articles, but also a time distribution when articles were published, distribution of top news sources that wrote the matching articles, top concepts mentioned in the articles, etc.
 
-**Example**
+The returned information about articles follows the [Article data model](Data-models#article-data-model).
+
+##QueryArticlesIter
+
+**Example of usage**
+
+Before describing the class, here is a simple full example that prints the list of all articles that mention George Clooney:
 
 ```python
 from eventregistry import *
-er = EventRegistry()
+er = EventRegistry(apiKey = YOUR_API_KEY)
+q = QueryArticlesIter(conceptUri = er.getConceptUri("George Clooney"))
+for article in q.execQuery(er):
+    print article
+```
+
+**Constructor**
+
+`QueryArticlesIter` is a derived class from `QueryArticles`. It's constructor can accept the following arguments:
+
+```python
+QueryArticlesIter(keywords = "",
+        conceptUri = [],
+        sourceUri = [],
+        locationUri = [],
+        categoryUri = [],
+        lang = [],
+        dateStart = "",
+        dateEnd = "",
+        dateMentionStart = "",
+        dateMentionEnd = "",
+        ignoreKeywords = "",
+        ignoreConceptUri = [],
+        ignoreLocationUri = [],
+        ignoreSourceUri = [],
+        ignoreCategoryUri = [],
+        ignoreLang = [],
+        categoryIncludeSub = True,
+        ignoreCategoryIncludeSub = True)
+```
+
+The parameters for which you don't specify a value will be ignored. In order for the query to be valid (=it can be executed by Event Registry), it has to have at least one positive condition (conditions that start with `ignore*` do not count as positive conditions). The meaning of the arguments is the following
+
+* `keywords`: find articles that mention all the specified keywords.
+        In case of multiple keywords, separate them with space. Example: "apple iphone".
+* `conceptUri`: find articles where the concept with concept URI is mentioned.
+        A single concept URI can be provided as a string, multiple concept URIs can be provided as a list of strings.
+        If multiple concept URIs are provided, resulting articles have to mention *all* of them.
+        To obtain a concept URI using a concept label use `EventRegistry.getConceptUri()`.
+* `sourceUri`: find articles that were written by a news source sourceUri.
+        If multiple sources are provided, resulting articles have to be written by *any* of the provided news sources.
+        Source URI for a given news source name can be obtained using `EventRegistry.getNewsSourceUri()`.
+* `locationUri`: find articles that describe an event that occured at a particular location.
+        Location URI can either be a city or a country.
+        If multiple locations are provided, resulting articles have to match *any* of the locations.
+        Location URI for a given name can be obtained using `EventRegistry.getLocationUri()`.
+* `categoryUri`: find articles that are assigned into a particular category.
+        If multiple categories are provided, resulting articles have to be assigned to *any* of the categories.
+        A category URI can be obtained from a category name using `EventRegistry.getCategoryUri()`.
+* `lang`: find articles that are written in the specified language.
+        If more than one language is specified, resulting articles has to be written in *any* of the languages.
+* `dateStart`: find articles that were written on or after dateStart. Date should be provided in YYYY-MM-DD format, `datetime.time` or `datetime.datetime`.
+* `dateEnd`: find articles that occured before or on dateEnd. Date should be provided in YYYY-MM-DD format, `datetime.time` or `datetime.datetime`.
+* `dateMentionStart`: find articles that explicitly mention a date that is equal or greater than `dateMentionStart`.
+* `dateMentionEnd`: find articles that explicitly mention a date that is lower or equal to `dateMentionEnd`.
+* `ignoreKeywords`: ignore articles that mention all provided keywords
+* `ignoreConceptUri`: ignore articles that mention all provided concepts
+* `ignoreLocationUri`: ignore articles that occured in any of the provided locations. A location can be a city or a place
+* `ignoreSourceUri`: ignore articles that have been written by *any* of the specified news sources
+* `ignoreLang`: ignore articles that are written in *any* of the provided languages
+* `categoryIncludeSub`: when a category is specified using `categoryUri`, should also all subcategories be included?
+* `ignoreCategoryIncludeSub`: when a category is specified using `ignoreCategoryUri`, should also all subcategories be included?
+
+
+**Methods**
+
+The class has two main methods: `count()` and `execQuery()`.
+
+`count(er)` simply returns the number of articles that match the specified conditions. `er` is the instance of
+`EventRegistry` class.
+
+`execQuery` method has the following format:
+
+```python
+execQuery(er,
+        sortBy = "rel",
+        sortByAsc = False,
+        returnInfo = ReturnInfo(),
+        articleBatchSize = 200)
+```
+
+* `er`: instance of the `EventRegistry` class
+* `sortBy`: sets the order in which the resulting articles are sorted, before returning. Options: `id` (internal id), `date` (publishing date), `cosSim` (closeness to the centroid of the associated event), `fq` (relevance to the query), `socialScore` (total shares on social media).
+* `sortByAsc`: should the results be sorted in ascending order
+* `returnInfo`: sets the properties of various types of data that is returned (events, concepts, categories, ...). See [details](#ReturnInfo-class).
+
+
+##QueryArticles
+
+**Example of usage**
+
+Before describing the `QueryArticles()` class and the details that can be requested, let's look at an example of it's usage:
+
+```python
+from eventregistry import *
+er = EventRegistry(apiKey = YOUR_API_KEY)
 q = QueryArticles()
 # set the date limit of interest
 q.setDateLimit(datetime.date(2014, 4, 16), datetime.date(2014, 4, 28))
 # find articles mentioning the company Apple
 q.addConcept(er.getConceptUri("Apple"))
 # return the list of top 30 articles, including the concepts, categories and article image
-q.addRequestedResult(RequestArticlesInfo(page = 1, count = 30, 
+q.addRequestedResult(RequestArticlesInfo(page = 1, count = 30,
     returnInfo = ReturnInfo(articleInfo = ArticleInfoFlags(concepts = True, categories = True, image = True))))
 res = er.execQuery(q)
 ```
 
-The returned information about articles follows the [Article data model](Data-models#article-data-model).
+The returned information about articles in `ret` follows the [Article data model](Data-models#article-data-model).
 
-##QueryArticles
+**Constructor**
 
 `QueryArticles` constructor accepts the following arguments:
 
@@ -45,30 +146,30 @@ QueryArticles(keywords = "",
         ignoreCategoryIncludeSub = True)
 ```
 
-If a parameter value equals to the default value then it is ignored. In order for the query to be valid (=it can be executed by Event Registry), it has to have at least one positive condition (conditions that start with `ignore*` do not count as positive conditions). The meaning of the arguments is the following
+The parameters for which you don't specify a value will be ignored. In order for the query to be valid (=it can be executed by Event Registry), it has to have at least one positive condition (conditions that start with `ignore*` do not count as positive conditions). The meaning of the arguments is the following
 
-* `keywords`: find articles that mention all the specified keywords. 
+* `keywords`: find articles that mention all the specified keywords.
         In case of multiple keywords, separate them with space. Example: "apple iphone".
-* `conceptUri`: find articles where the concept with concept uri is mentioned. 
-        A single concept uri can be provided as a string, multiple concept uris can be provided as a list of strings.
-        If multiple concept uris are provided, resulting articles have to mention *all* of them.
-        To obtain a concept uri using a concept label use `EventRegistry.getConceptUri()`.
+* `conceptUri`: find articles where the concept with concept URI is mentioned.
+        A single concept URI can be provided as a string, multiple concept URIs can be provided as a list of strings.
+        If multiple concept URIs are provided, resulting articles have to mention *all* of them.
+        To obtain a concept URI using a concept label use `EventRegistry.getConceptUri()`.
 * `sourceUri`: find articles that were written by a news source sourceUri.
         If multiple sources are provided, resulting articles have to be written by *any* of the provided news sources.
-        Source uri for a given news source name can be obtained using `EventRegistry.getNewsSourceUri()`.
-* `locationUri`: find articles that describe an event that occured at a particular location. 
-        Location uri can either be a city or a country. 
+        Source URI for a given news source name can be obtained using `EventRegistry.getNewsSourceUri()`.
+* `locationUri`: find articles that describe an event that occured at a particular location.
+        Location URI can either be a city or a country.
         If multiple locations are provided, resulting articles have to match *any* of the locations.
-        Location uri for a given name can be obtained using `EventRegistry.getLocationUri()`.
+        Location URI for a given name can be obtained using `EventRegistry.getLocationUri()`.
 * `categoryUri`: find articles that are assigned into a particular category.
         If multiple categories are provided, resulting articles have to be assigned to *any* of the categories.
-        A category uri can be obtained from a category name using `EventRegistry.getCategoryUri()`.
-* `lang`: find articles that are written in the specified language. 
-        If more than one language is specified, resulting articles has to be written in *any* of the languages. 
+        A category URI can be obtained from a category name using `EventRegistry.getCategoryUri()`.
+* `lang`: find articles that are written in the specified language.
+        If more than one language is specified, resulting articles has to be written in *any* of the languages.
 * `dateStart`: find articles that were written on or after dateStart. Date should be provided in YYYY-MM-DD format, `datetime.time` or `datetime.datetime`.
 * `dateEnd`: find articles that occured before or on dateEnd. Date should be provided in YYYY-MM-DD format, `datetime.time` or `datetime.datetime`.
-* `dateMentionStart`: find articles that explicitely mention a date that is equal or greater than `dateMentionStart`.
-* `dateMentionEnd`: find articles that explicitely mention a date that is lower or equal to `dateMentionEnd`.
+* `dateMentionStart`: find articles that explicitly mention a date that is equal or greater than `dateMentionStart`.
+* `dateMentionEnd`: find articles that explicitly mention a date that is lower or equal to `dateMentionEnd`.
 * `ignoreKeywords`: ignore articles that mention all provided keywords
 * `ignoreConceptUri`: ignore articles that mention all provided concepts
 * `ignoreLocationUri`: ignore articles that occured in any of the provided locations. A location can be a city or a place
@@ -92,8 +193,8 @@ The information to be returned about the matching articles is set by calling the
 **RequestArticlesInfo**
 
 ```python
-RequestArticlesInfo(page = 1, 
-        count = 20, 
+RequestArticlesInfo(page = 1,
+        count = 20,
         sortBy = "date", sortByAsc = False,
         returnInfo = ReturnInfo())
 ```
@@ -103,7 +204,7 @@ RequestArticlesInfo(page = 1,
 * `count`: determines the number of articles to return. Max articles that can be returned per call is 200.
 * `sortBy`: sets the order in which the resulting articles are first sorted, before returning. Options: `id` (internal id), `date` (publishing date), `cosSim` (closeness to the event centroid), `fq` (relevance to the query), `socialScore` (total shares on social media), `facebookShares` (Facebook shares), `twitterShares` (Twitter shares)
 * `sortByAsc`: should the results be sorted in ascending order
-* `returnInfo`: sets the properties of various types of data that is returned (concepts, categories, news sources, ...)
+* `returnInfo`: sets the properties of various types of data that is returned (concepts, categories, news sources, ...). See [details](#ReturnInfo-class).
 
 
 **RequestArticlesUriList**
@@ -139,7 +240,8 @@ RequestArticlesInfo(page = 1,
 **RequestArticlesKeywordAggr**
 
 ```python
-RequestArticlesKeywordAggr(lang = "eng", articlesSampleSize = 500)
+RequestArticlesKeywordAggr(lang = "eng",
+        articlesSampleSize = 500)
 ```
 
 `RequestArticlesKeywordAggr` returns the keywords that summarize the best the resulting articles.
@@ -150,9 +252,9 @@ RequestArticlesKeywordAggr(lang = "eng", articlesSampleSize = 500)
 **RequestArticlesConceptGraph**
 
 ```python
-RequestArticlesConceptGraph(conceptCount = 25, 
-        linkCount = 50, 
-        sampleSize = 500, 
+RequestArticlesConceptGraph(conceptCount = 25,
+        linkCount = 50,
+        sampleSize = 500,
         returnInfo = ReturnInfo())
 ```
 
@@ -160,35 +262,36 @@ RequestArticlesConceptGraph(conceptCount = 25,
 * `conceptCount`: number of top concepts (nodes) to return
 * `linkCount`: number of edges in the graph
 * `sampleSize`: on what sample of articles should the graph be computed
-* `returnInfo`: the details about the types of return data to include
+* `returnInfo`: the details about the types of return data to include. See [details](#ReturnInfo-class).
 
 
 **RequestArticlesConceptMatrix**
 
 ```python
-RequestArticlesConceptMatrix(conceptCount = 25, 
-        measure = "pmi", 
-        sampleSize = 500, 
+RequestArticlesConceptMatrix(conceptCount = 25,
+        measure = "pmi",
+        sampleSize = 500,
         returnInfo = ReturnInfo())
 ```
 
-`RequestArticlesConceptMatrix` computes a matrix of concepts and their dependencies. For individual concept pairs 
+`RequestArticlesConceptMatrix` computes a matrix of concepts and their dependencies. For individual concept pairs
 it returns how frequently they co-occur in the resulting articles and how "surprising" this is, based on the frequency of individual concepts.
 * `conceptCount`: the number of concepts on which to compute the matrix
 * `measure`: the measure to be used for computing the "surprise factor". Options: `pmi` (pointwise mutual information), `pairTfIdf` (pair frequence * IDF of individual concepts), `chiSquare`.
 * `sampleSize`: on what sample of articles should the matrix be computed
-* `returnInfo`: the details about the types of return data to include
+* `returnInfo`: the details about the types of return data to include. See [details](#ReturnInfo-class).
 
 
 **RequestArticlesConceptTrends**
 
 ```python
-RequestArticlesConceptTrends(conceptCount = 10, 
+RequestArticlesConceptTrends(conceptCount = 10,
         returnInfo = ReturnInfo())
 ```
 
 `RequestArticlesConceptTrends` provides a list of most popular concepts in the results and how they daily trend over time
 * `conceptCount`: number of top concepts to return
+* `returnInfo`: the details about the types of return data to include. See [details](#ReturnInfo-class).
 
 
 **RequestArticlesDateMentionAggr**
