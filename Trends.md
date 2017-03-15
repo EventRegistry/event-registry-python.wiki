@@ -48,7 +48,7 @@ The parameters that you can specify when constructing the `GetTrendingConcepts()
 * `returnInfo`: details about the concepts to return
 
 
-##Trending categories
+## Trending categories
 
 As for trending concepts, we can also compute the currently top trending categories. The class to use in this case is `GetTrendingCategories()` and it can be used as follows:
 
