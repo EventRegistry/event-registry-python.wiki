@@ -1,5 +1,3 @@
-# Terminology
-
 Event Registry imports news articles with extensive set of meta-data and extracts additional information, such as events and stories. All this information is available to be returned as the result of the various web requests. We will start from the basic to more complex ones.
 
 ## Article
