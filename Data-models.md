@@ -1,6 +1,6 @@
 When making queries in Event Registry, there are different data types that are returned as json objects, such as information about an event, article, concept, category, etc. The amount of details returned for each data type depends on the provided flags specified in the [ReturnInfo class instance](ReturnInfo-class). Below we will provide data models for common data types together with all possible fields.
 
-##Event data model
+## Event data model
 
 Available details about an event.
 
@@ -92,7 +92,7 @@ Available details about an event.
 }
 ```
 
-##Article data model
+## Article data model
 
 Available details about an article.
 
@@ -161,7 +161,7 @@ Available details about an article.
 }
 ```
 
-##Concept data model
+## Concept data model
 
 Events and articles can be associated with a list of concepts. For each concept, here is a list of available details:
 
@@ -263,7 +263,7 @@ Events and articles can be associated with a list of concepts. For each concept,
 }
 ```
 
-##Category data model
+## Category data model
 
 Articles and events are associated with one or more categories. Here are the possible details provided for a category.
 
@@ -326,7 +326,7 @@ Articles and events are associated with one or more categories. Here are the pos
 }
 ```
 
-##News source data model
+## News source data model
 
 News articles are associated with a news source. Below is the available information about a news source.
 
