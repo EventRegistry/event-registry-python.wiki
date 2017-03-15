@@ -2,7 +2,7 @@ Different things and topics are popular on different days. Today it can be refug
 
 The trends in Event Registry are computed by comparing how much is a particular thing appearing in the articles in the last two days compared to the last two weeks.
 
-##Trending concepts
+## Trending concepts
 
 In order to get a list of concepts that are currently trending the most, you can simply use the `GetTrendingConcepts()` class. Here is an example use of this class:
 
