@@ -4,7 +4,7 @@ The class `QueryArticlesIter` is meant to obtain an iterator, that makes it easy
 
 The returned information about articles follows the [Article data model](Data-models#article-data-model).
 
-##QueryArticlesIter
+## QueryArticlesIter
 
 **Example of usage**
 
@@ -99,7 +99,7 @@ execQuery(er,
 * `returnInfo`: sets the properties of various types of data that is returned (events, concepts, categories, ...). See [details](ReturnInfo-class).
 
 
-##QueryArticles
+## QueryArticles
 
 **Example of usage**
 
@@ -184,7 +184,7 @@ The parameters for which you don't specify a value will be ignored. In order for
 
 `setArticleIdList(idList)` is a special method where you can specify the set of article IDs that you want to use as the result. In this case, all query conditions are ignored and this set is used as the resulting set. All the return information about the articles will be based on this set of articles.
 
-###Returned information
+### Returned information
 
 When executing the query, there will be a set of articles that will match the specified criteria. What information about these articles is to be returned however still needs to be determined. Do you want to get the details about these articles? Are you interested in the top concepts mentioned in them? Maybe news sources?
 
