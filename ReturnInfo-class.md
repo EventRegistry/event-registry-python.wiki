@@ -20,7 +20,7 @@ Note that not all specified types are relevant for all requests. For example, if
 
 We will now describe the individual settings that you can set in order to determine which properties to retrieve.
 
-##ArticleInfoFlags
+## ArticleInfoFlags
 
 Specifies what information about an article should be returned by the API call. The default constructor for `ArticleInfoFlags` looks as follows:
 
@@ -59,7 +59,7 @@ ArticleInfoFlags(bodyLen = 300,
 * `details`: potential additional details
 
 
-##EventInfoFlags
+## EventInfoFlags
 
 Specifies what information about an event should be returned by the API call. The default constructor for `EventInfoFlags` looks as follows:
 
@@ -91,7 +91,7 @@ EventInfoFlags(title = True,
 * `imageCount`: number of images to be returned for an event
 
 
-##SourceInfoFlags
+## SourceInfoFlags
 
 Specifies what information about a news source should be returned by the API call. The default constructor for `SourceInfoFlags` looks as follows:
 
@@ -113,7 +113,7 @@ SourceInfoFlags(title = True,
 * `tags`: custom tags assigned to the news source
 
 
-##CategoryInfoFlags
+## CategoryInfoFlags
 
 Specifies what information about a category should be returned by the API call. The default constructor for `CategoryInfoFlags` looks as follows:
 
@@ -133,7 +133,7 @@ CategoryInfoFlags(parentUri = False,
 * `trendingSource`: source of information to be used when computing the trending score for a category. Relevant only if `CategoryInfoFlags.trendingScore` == True or `CategoryInfoFlags.trendingHistory` == True. Valid options: *news*, *social*
 
 
-##ConceptInfoFlags
+## ConceptInfoFlags
 
 Specifies what information about a concept should be returned by the API call. The default constructor for `ConceptInfoFlags` looks as follows:
 
@@ -167,7 +167,7 @@ ConceptInfoFlags(type = "concepts",
 * `trendingSource`: source of information to be used when computing the trending score for a concept. Relevant only if `ConceptInfoFlags.trendingScore` == True or `ConceptInfoFlags.trendingHistory` == True. Valid options: *news*, *social*
 
 
-##LocationInfoFlags
+## LocationInfoFlags
 
 Specifies what information about a geographic location should be returned by the API call.
 Locations are sub-types of concepts so this information is always provided as a `location` property in concept information. `country*` flags are taken into account when the locations represent countries. Similarly `place*` flags are relevant when the location is a place (city, area, ...)
@@ -197,7 +197,7 @@ LocationInfoFlags(label = True,
 * `placeCountry`: return information about the country where the place is located
 
 
-##ConceptClassInfoFlags
+## ConceptClassInfoFlags
 
 Specifies what information about a concept class should be returned by the API call. The default constructor for `ConceptClassInfoFlags` looks as follows:
 
@@ -212,7 +212,7 @@ ConceptClassInfoFlags(parentLabels = True,
 * `details`: return additional details about the concept class
 
 
-##ConceptFolderInfoFlags
+## ConceptFolderInfoFlags
 
 Specifies what information about a concept folder should be returned by the API call. The default constructor for `ConceptFolderInfoFlags` looks as follows:
 
@@ -226,7 +226,7 @@ ConceptFolderInfoFlags(definition = False,
 * `details`: return additional details about the concept folder
 
 
-##StoryInfoFlags
+## StoryInfoFlags
 
 Specifies what information about a story (cluster) should be returned by the API call. The default constructor for `StoryInfoFlags` looks as follows:
 
