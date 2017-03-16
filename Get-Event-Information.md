@@ -1,6 +1,6 @@
 When you want to find detailed information about a specific event you can use the `QueryEventArticlesIter` and `QueryEvent` classes. The classes can be used to obtain all the information that is in the Event Registry shown on the event page (i.e. [http://eventregistry.org/event/eng-2940883](http://eventregistry.org/event/eng-2940883)).
 
-##QueryEventArticlesIter
+## QueryEventArticlesIter
 
 The `QueryEventArticlesIter` class is a helper class that allows one to quickly obtain the list of articles that are associated with a particular event.
 
@@ -48,7 +48,7 @@ The `execQuery` returns an iterator over the articles in the event. The meaning 
 * `articleBatchSize`: number of articles to download at once (we are not downloading article by article) (at most 200).
 
 
-##QueryEvent
+## QueryEvent
 
 The `QueryEvent class` provides a more extended set of functionalities for a given event. The class can be used to obtain not only the list of associated articles but also core event information, a timeline of reporting about the event, list of top news sources reporting about the event, related events, etc.
 
@@ -92,7 +92,7 @@ QueryEvent(eventUriOrList)
 
 The `eventUriOrList` can be a string representing a single event URI or it can be a list of event URIs (at most 200).
 
-###Returned information
+### Returned information
 
 `QueryEvent` class provides a single method `addRequestedResult()` that can be used to specify which details about the event you wish to obtain. The argument in the method call has to be an instance that has a base class `RequestEvent`. Below are the classes that can be specified in the `addRequestedResult` calls:
 
