@@ -4,7 +4,7 @@ The class `QueryEventsIter` is meant to obtain an iterator, that makes it easy t
 
 The returned information about events follows the [Event data model](Data-models#event-data-model).
 
-##QueryEventsIter
+## QueryEventsIter
 
 **Example of usage**
 
@@ -89,7 +89,7 @@ execQuery(er,
 * `returnInfo`: sets the properties of various types of data that is returned (events, concepts, categories, ...). See [details](ReturnInfo-class).
 * `eventBatchSize`: the parameter determines in how large batches will the events be downloaded.
 
-##QueryEvents
+## QueryEvents
 
 **Example of usage**
 
@@ -165,7 +165,7 @@ The parameters for which you don't specify a value will be ignored. In order for
 
 `setEventUriList(uriList)` is a special method where you can specify the set of event URIs that you want to use as the result. In this case, all query conditions are ignored and this set is used as the resulting set. All the return information about the events will be based on this set of events.
 
-###Returned information
+### Returned information
 
 When executing the query, there will be a set of events that will match the specified criteria. What information about these events is to be returned however still needs to be determined. Do you want to get the list of matching events? Maybe just the timeline when they happened? Maybe information where they happened?
 
