@@ -32,7 +32,7 @@ The resulting JSON object contained in `res` will contain:
 
 The returned information about the article follows the [Article data model](Data-models#article-data-model).
 
-##QueryArticle
+## QueryArticle
 
 `QueryArticle` constructor accepts a single argument `articleUriOrUriList`:
 
@@ -50,7 +50,7 @@ The article URIs are provided as results of some queries, such as RequestEventAr
 q = QueryArticle.queryById(range(200))
 ```
 
-###Returned information
+### Returned information
 
 `QueryArticle` class provides a method `addRequestedResult()` that can be used to specify which details about the article you wish to obtain. The argument in the method call has to be an instance that has a base class `RequestArticle`. Below are the classes that can be specified in the `addRequestedResult` calls:
 
