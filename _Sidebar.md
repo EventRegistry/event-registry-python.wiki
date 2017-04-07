@@ -2,7 +2,6 @@
 
 **Core Information**  
 [Terminology](Terminology)  
-[Daily access restrictions](Daily-access-restrictions)  
 [`EventRegistry` class](EventRegistry-class)  
 [`ReturnInfo` class](ReturnInfo-class)  
 [Data models for returned information](Data-models)  

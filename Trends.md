@@ -2,7 +2,7 @@ Different things and topics are popular on different days. Today it can be refug
 
 The trends in Event Registry are computed by comparing how much is a particular thing appearing in the articles in the last two days compared to the last two weeks.
 
-##Trending concepts
+## Trending concepts
 
 In order to get a list of concepts that are currently trending the most, you can simply use the `GetTrendingConcepts()` class. Here is an example use of this class:
 
@@ -48,7 +48,7 @@ The parameters that you can specify when constructing the `GetTrendingConcepts()
 * `returnInfo`: details about the concepts to return
 
 
-##Trending categories
+## Trending categories
 
 As for trending concepts, we can also compute the currently top trending categories. The class to use in this case is `GetTrendingCategories()` and it can be used as follows:
 
