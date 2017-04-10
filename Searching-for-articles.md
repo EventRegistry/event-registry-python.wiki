@@ -301,7 +301,7 @@ RequestArticlesConceptTrends(conceptCount = 10,
 
 ## Advanced query language
 
-For some users, simply providing a list of conepts, keywords, sources etc. is not sufficient and a more complex way of providing a query is required. For such purposes we provide a query language where conditions can be specified in particular JSON object, that resembles the query language used by the MongoDB. The grammar for the language is as follows:
+For some users, simply providing a list of concepts, keywords, sources etc. is not sufficient and a more complex way of providing a query is required. For such purposes we provide a query language where conditions can be specified in particular JSON object, that resembles the query language used by the MongoDB. The grammar for the language is as follows:
 
 ```
 ComplexArticleQuery ::=
@@ -321,7 +321,7 @@ CombinedQuery ::=
 
 CombinedQuery ::=
 {
-	"$and": [ CombinedQuery | BaseQuery, ...	]
+	"$and": [ CombinedQuery | BaseQuery, ... ]
 }
 
 BaseQuery ::=
@@ -335,14 +335,14 @@ BaseQuery ::=
 	"lang": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
 	"startDate": null | string,
 	"endDate": null | string,
-	"dateMention": null | [string, ...]
+	"dateMention": null | [string, ... ]
 
 	"minArticlesInEvent": null | int,
 	"maxArticlesInEvent": null | int
 }
 ```
 
-Using this language you can specify a query that is not possible to express using the constructor parameters in `QueryArticles` or `QueryArticlesIter`. Here are some examples of queries and what they would return:
+Using this language you can specify queries that are not possible to express using the constructor parameters in `QueryArticles` or `QueryArticlesIter`. Here are some examples of queries and what they would return:
 
 A query that would return the list of articles that mention AI or deep learning or machine learning:
 ```
@@ -415,3 +415,5 @@ res = self.er.execQuery(q)
 ```
 
 In this case you need to make sure you're providing a valid query in the JSON.
+
+If you would like to simply iterate through the results that match the query you can of course also use `QueryArticlesIter` instead of `QueryArticles`.
