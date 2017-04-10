@@ -288,3 +288,109 @@ RequestEventsEventClusters(keywordCount = 30,
 **RequestEventsCategoryAggr**
 
 `RequestEventsCategoryAggr` returns information about what categories are the resulting events about.
+
+## Advanced query language
+
+For some users, simply providing a list of conepts, keywords, sources etc. is not sufficient and a more complex way of providing a query is required. For such purposes we provide a query language where conditions can be specified in particular JSON object, that resembles the query language used by the MongoDB. The grammar for the language is as follows:
+
+```
+ComplexEventQuery ::=
+{
+	"include": CombinedQuery | BaseQuery,
+	"exclude": null | CombinedQuery | BaseQuery
+}
+
+CombinedQuery ::=
+{
+        "$or": [ CombinedQuery | BaseQuery, ... ]
+}
+
+CombinedQuery ::=
+{
+	"$and": [ CombinedQuery | BaseQuery, ...	]
+}
+
+BaseQuery ::=
+{
+	"conceptUri": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
+	"keyword": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
+	"categoryUri": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
+	"sourceUri": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
+	"sourceLocationUri": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
+	"locationUri": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
+	"lang": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
+	"startDate": null | string,
+	"endDate": null | string,
+	"dateMention": null | [string, ...]
+
+	"minArticlesInEvent": null | int,
+	"maxArticlesInEvent": null | int
+}
+```
+
+Using this language you can specify a query that is not possible to express using the constructor parameters in `QueryEvents` or `QueryEventsIter`. Here are some examples of queries and what they would return:
+
+A query that would return the list of events that are about Twitter or have been covered by Techcrunch or Arstechnica.
+```
+{
+        "include": {
+                "$or": [
+                        { "conceptUri": "http://en.wikipedia.org/wiki/Twitter" },
+                        {
+                                "sourceUri": {
+                                        "$or": ["techcrunch.com", "arstechnica.com"]
+                                }
+                        }
+                ]
+        }
+}
+```
+
+A query that finds events that happened in London or Berlin and were not reported in Arabic or Spanish language:
+```
+{
+        "include": {
+                "locationUri": [
+                        "http://en.wikipedia.org/wiki/London",
+                        "http://en.wikipedia.org/wiki/Berlin"
+                ]
+        },
+        "exclude": {
+                "lang": {
+                        "$or": ["ara", "spa"]
+                }
+        }
+}
+```
+
+Depending on your preference, you can build such JSONs for these complex queries yourself or you can use the associated classes such as `ComplexEventQuery()`, `CombinedQuery()` and `BaseQuery()`. Below is an example where we search for events that are either about Donald Trump or are in the Politics category, but did not occur in February 2017 or mention Barack Obama:
+
+```
+er = EventRegistry()
+trumpUri = er.getConceptUri("Trump")
+obamaUri = er.getConceptUri("Obama")
+politicsUri = er.getCategoryUri("politics")
+cq = ComplexEventQuery(
+        includeQuery = CombinedQuery.OR([
+                BaseQuery(conceptUri = trumpUri),
+                BaseQuery(categoryUri = politicsUri)
+        ]),
+        excludeQuery = CombinedQuery.OR([
+                BaseQuery(dateStart = "2017-02-01", dateEnd = "2017-02-28"),
+                BaseQuery(conceptUri = obamaUri)]
+        ))
+q = QueryEvents.initWithComplexQuery(cq)
+q.setRequestedResult(RequestEventsInfo())
+res = self.er.execQuery(q)
+```
+
+If you've built the JSON query yourself, you can also use like this:
+
+```
+er = EventRegistry()
+q = QueryEvents.initWithComplexQuery("{ 'include': { ... } }")
+q.setRequestedResult(RequestEventsInfo())
+res = self.er.execQuery(q)
+```
+
+In this case you need to make sure you're providing a valid query in the JSON.

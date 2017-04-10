@@ -297,3 +297,121 @@ RequestArticlesConceptTrends(conceptCount = 10,
 **RequestArticlesDateMentionAggr**
 
 `RequestArticlesDateMentionAggr` provides information about the dates that have been found mentioned in the resulting articles.
+
+
+## Advanced query language
+
+For some users, simply providing a list of conepts, keywords, sources etc. is not sufficient and a more complex way of providing a query is required. For such purposes we provide a query language where conditions can be specified in particular JSON object, that resembles the query language used by the MongoDB. The grammar for the language is as follows:
+
+```
+ComplexArticleQuery ::=
+{
+	"include": CombinedQuery | BaseQuery,
+	"exclude": null | CombinedQuery | BaseQuery,
+
+        "isDuplicateFilter": null | "keepAll" | "skipDuplicates" | "keepOnlyDuplicates",
+	"hasDuplicateFilter": null | "keepAll" | "skipHasDuplicates" | "keepOnlyHasDuplicates",
+	"eventFilter": null | "keepAll" | "skipArticlesWithoutEvent" | "keepOnlyArticlesWithoutEvent"
+}
+
+CombinedQuery ::=
+{
+        "$or": [ CombinedQuery | BaseQuery, ... ]
+}
+
+CombinedQuery ::=
+{
+	"$and": [ CombinedQuery | BaseQuery, ...	]
+}
+
+BaseQuery ::=
+{
+	"conceptUri": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
+	"keyword": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
+	"categoryUri": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
+	"sourceUri": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
+	"sourceLocationUri": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
+	"locationUri": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
+	"lang": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
+	"startDate": null | string,
+	"endDate": null | string,
+	"dateMention": null | [string, ...]
+
+	"minArticlesInEvent": null | int,
+	"maxArticlesInEvent": null | int
+}
+```
+
+Using this language you can specify a query that is not possible to express using the constructor parameters in `QueryArticles` or `QueryArticlesIter`. Here are some examples of queries and what they would return:
+
+A query that would return the list of articles that mention AI or deep learning or machine learning:
+```
+{
+        "include": {
+                "$or": [
+                        { "conceptUri": "http://en.wikipedia.org/wiki/Artificial_Intelligence" },
+                        {
+                                "keywords": {
+                                        $or: [ "deep learning", "machine learning" ]
+                                }
+                        }
+                ]
+        }
+}
+```
+
+A query that would return the list of politics related articles about Donald Trump or Hillary Clinton, or business related news that mention Elon Musk:
+
+```
+{
+        "include": {
+                "$or": [
+                        {
+                                "conceptUri": {
+                                        "$or": [
+                                                "http://en.wikipedia.org/wiki/Donald_Trump",
+                                                "http://en.wikipedia.org/wiki/Hillary_Rodham_Clinton"
+                                        ]
+                                },
+                                "categoryUri": "dmoz/Society/Politics"
+                        },
+                        {
+                                "conceptUri": "http://en.wikipedia.org/wiki/Elon_Musk",
+                                "categoryUri": "dmoz/Business"
+                        }
+                ]
+        }
+}
+```
+
+Depending on your preference, you can build such JSONs for these complex queries yourself or you can use the associated classes such as `ComplexArticleQuery()`, `CombinedQuery()` and `BaseQuery()`. Below is an example where we search for articles that are either about Donald Trump or are in the Politics category, but were not published in February 2017 or mention Barack Obama:
+
+```
+er = EventRegistry()
+trumpUri = er.getConceptUri("Trump")
+obamaUri = er.getConceptUri("Obama")
+politicsUri = er.getCategoryUri("politics")
+cq = ComplexArticleQuery(
+        includeQuery = CombinedQuery.OR([
+                BaseQuery(conceptUri = trumpUri),
+                BaseQuery(categoryUri = politicsUri)
+        ]),
+        excludeQuery = CombinedQuery.OR([
+                BaseQuery(dateStart = "2017-02-01", dateEnd = "2017-02-28"),
+                BaseQuery(conceptUri = obamaUri)]
+        ))
+q = QueryArticles.initWithComplexQuery(cq)
+q.setRequestedResult(RequestArticlesInfo())
+res = self.er.execQuery(q)
+```
+
+If you've built the JSON query yourself, you can also use like this:
+
+```
+er = EventRegistry()
+q = QueryArticles.initWithComplexQuery("{ 'include': { ... } }")
+q.setRequestedResult(RequestArticlesInfo())
+res = self.er.execQuery(q)
+```
+
+In this case you need to make sure you're providing a valid query in the JSON.
