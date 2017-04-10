@@ -416,4 +416,4 @@ res = self.er.execQuery(q)
 
 In this case you need to make sure you're providing a valid query in the JSON.
 
-If you would like to simply iterate through the results that match the query you can of course also use `QueryArticlesIter` instead of `QueryArticles`.
+If you would like to simply iterate through the results that match the query you can of course also use `QueryArticlesIter.initWithComplexQuery()` instead of `QueryArticles.initWithComplexQuery()`.
