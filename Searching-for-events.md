@@ -291,6 +291,8 @@ RequestEventsEventClusters(keywordCount = 30,
 
 ## Advanced query language
 
+NOTE: The advanced query language is currently available in the preview mode and could change in the future.
+
 For some users, simply providing a list of concepts, keywords, sources etc. is not sufficient and a more complex way of providing a query is required. For such purposes we provide a query language where conditions can be specified in particular JSON object, that resembles the query language used by the MongoDB. The grammar for the language is as follows:
 
 ```
