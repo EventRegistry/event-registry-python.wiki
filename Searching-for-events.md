@@ -291,25 +291,24 @@ RequestEventsEventClusters(keywordCount = 30,
 
 ## Advanced query language
 
-NOTE: The advanced query language is currently available in the preview mode and could change in the future.
-
 For some users, simply providing a list of concepts, keywords, sources etc. is not sufficient and a more complex way of providing a query is required. For such purposes we provide a query language where conditions can be specified in particular JSON object, that resembles the query language used by the MongoDB. The grammar for the language is as follows:
 
 ```
 ComplexEventQuery ::=
 {
-	"include": CombinedQuery | BaseQuery,
-	"exclude": null | CombinedQuery | BaseQuery
+        "$query": CombinedQuery | BaseQuery,
 }
 
 CombinedQuery ::=
 {
-        "$or": [ CombinedQuery | BaseQuery, ... ]
+        "$or": [ CombinedQuery | BaseQuery, ... ],
+        "$not": null | CombinedQuery | BaseQuery
 }
 
 CombinedQuery ::=
 {
-	"$and": [ CombinedQuery | BaseQuery, ... ]
+	"$and": [ CombinedQuery | BaseQuery, ... ],
+        "$not": null | CombinedQuery | BaseQuery
 }
 
 BaseQuery ::=
@@ -326,23 +325,23 @@ BaseQuery ::=
 	"dateMention": null | [string, ...]
 
 	"minArticlesInEvent": null | int,
-	"maxArticlesInEvent": null | int
+	"maxArticlesInEvent": null | int,
+
+        "$not": null | CombinedQuery | BaseQuery
 }
 ```
+
+Explanation: Each complex event query needs to be a JSON object that has a `$query` key. The `$query` key must contain another JSON object that should be parsable as a `CombinedQuery` or a `BaseQuery`. A `CombinedQuery` can be used to specify a list of conditions, where all (`$and`) or any (`$or`) conditions should hold. The `CombinedQuery` can also contain a `$not` key containing another `CombinedQuery` or `BaseQuery` defining the results that should be excluded from the results computed by the `$and` or `$or` conditions. The `BaseQuery` represents a JSON object with actual conditions to search for. These (positive) conditions can include concepts, keywords, categories, sources, etc to search for. If multiple conditions are specified, for example, a `conceptUri` as well as a `sourceUri`, then results will have to match all the conditions. The `BaseQuery` can also contain the `$not` key specifying results to exclude from the results matching the positive conditions of the `BaseQuery`. A `BaseQuery` containing only the `$not` key is not a valid query (since it has no positive conditions).
 
 Using this language you can specify queries that are not possible to express using the constructor parameters in `QueryEvents` or `QueryEventsIter`. Here are some examples of queries and what they would return:
 
 A query that would return the list of events that are about Twitter or have been covered by Techcrunch or Arstechnica.
 ```
 {
-        "include": {
+        "$query": {
                 "$or": [
                         { "conceptUri": "http://en.wikipedia.org/wiki/Twitter" },
-                        {
-                                "sourceUri": {
-                                        "$or": ["techcrunch.com", "arstechnica.com"]
-                                }
-                        }
+                        { "sourceUri": { "$or": ["techcrunch.com", "arstechnica.com"] } }
                 ]
         }
 }
@@ -351,15 +350,15 @@ A query that would return the list of events that are about Twitter or have been
 A query that finds events that happened in London or Berlin and were not reported in Arabic or Spanish language:
 ```
 {
-        "include": {
+        "$query": {
                 "locationUri": [
                         "http://en.wikipedia.org/wiki/London",
                         "http://en.wikipedia.org/wiki/Berlin"
-                ]
-        },
-        "exclude": {
-                "lang": {
-                        "$or": ["ara", "spa"]
+                ],
+                "$not": {
+                        "lang": {
+                                "$or": ["ara", "spa"]
+                        }
                 }
         }
 }
@@ -373,13 +372,14 @@ trumpUri = er.getConceptUri("Trump")
 obamaUri = er.getConceptUri("Obama")
 politicsUri = er.getCategoryUri("politics")
 cq = ComplexEventQuery(
-        includeQuery = CombinedQuery.OR([
-                BaseQuery(conceptUri = trumpUri),
-                BaseQuery(categoryUri = politicsUri)
-        ]),
-        excludeQuery = CombinedQuery.OR([
-                BaseQuery(dateStart = "2017-02-01", dateEnd = "2017-02-28"),
-                BaseQuery(conceptUri = obamaUri)]
+        CombinedQuery.OR(
+                [
+                        BaseQuery(conceptUri = trumpUri),
+                        BaseQuery(categoryUri = politicsUri)
+                ],
+                exclude = CombinedQuery.OR([
+                        BaseQuery(dateStart = "2017-02-01", dateEnd = "2017-02-28"),
+                        BaseQuery(conceptUri = obamaUri)])
         ))
 q = QueryEvents.initWithComplexQuery(cq)
 q.setRequestedResult(RequestEventsInfo())
@@ -390,7 +390,7 @@ If you've built the JSON query yourself, you can also use like this:
 
 ```
 er = EventRegistry()
-q = QueryEvents.initWithComplexQuery("{ 'include': { ... } }")
+q = QueryEvents.initWithComplexQuery("{ '$query': { ... } }")
 q.setRequestedResult(RequestEventsInfo())
 res = self.er.execQuery(q)
 ```

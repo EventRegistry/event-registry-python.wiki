@@ -301,29 +301,28 @@ RequestArticlesConceptTrends(conceptCount = 10,
 
 ## Advanced query language
 
-NOTE: The advanced query language is currently available in the preview mode and could change in the future.
-
 For some users, simply providing a list of concepts, keywords, sources etc. is not sufficient and a more complex way of providing a query is required. For such purposes we provide a query language where conditions can be specified in particular JSON object, that resembles the query language used by the MongoDB. The grammar for the language is as follows:
 
 ```
 ComplexArticleQuery ::=
 {
-	"include": CombinedQuery | BaseQuery,
-	"exclude": null | CombinedQuery | BaseQuery,
+        "$query": CombinedQuery | BaseQuery,
 
         "isDuplicateFilter": null | "keepAll" | "skipDuplicates" | "keepOnlyDuplicates",
-	"hasDuplicateFilter": null | "keepAll" | "skipHasDuplicates" | "keepOnlyHasDuplicates",
-	"eventFilter": null | "keepAll" | "skipArticlesWithoutEvent" | "keepOnlyArticlesWithoutEvent"
+        "hasDuplicateFilter": null | "keepAll" | "skipHasDuplicates" | "keepOnlyHasDuplicates",
+        "eventFilter": null | "keepAll" | "skipArticlesWithoutEvent" | "keepOnlyArticlesWithoutEvent"
 }
 
 CombinedQuery ::=
 {
-        "$or": [ CombinedQuery | BaseQuery, ... ]
+        "$or": [ CombinedQuery | BaseQuery, ... ],
+        "$not": null | CombinedQuery | BaseQuery
 }
 
 CombinedQuery ::=
 {
-	"$and": [ CombinedQuery | BaseQuery, ... ]
+        "$and": [ CombinedQuery | BaseQuery, ... ],
+        "$not": null | CombinedQuery | BaseQuery
 }
 
 BaseQuery ::=
@@ -340,16 +339,20 @@ BaseQuery ::=
 	"dateMention": null | [string, ... ]
 
 	"minArticlesInEvent": null | int,
-	"maxArticlesInEvent": null | int
+	"maxArticlesInEvent": null | int,
+
+        "$not": null | CombinedQuery | BaseQuery
 }
 ```
+
+Explanation: Each complex article query needs to be a JSON object that has a `$query` key. The `$query` key must contain another JSON object that should be parsable as a `CombinedQuery` or a `BaseQuery`. A `CombinedQuery` can be used to specify a list of conditions, where all (`$and`) or any (`$or`) conditions should hold. The `CombinedQuery` can also contain a `$not` key containing another `CombinedQuery` or `BaseQuery` defining the results that should be excluded from the results computed by the `$and` or `$or` conditions. The `BaseQuery` represents a JSON object with actual conditions to search for. These (positive) conditions can include concepts, keywords, categories, sources, etc to search for. If multiple conditions are specified, for example, a `conceptUri` as well as a `sourceUri`, then results will have to match all the conditions. The `BaseQuery` can also contain the `$not` key specifying results to exclude from the results matching the positive conditions of the `BaseQuery`. A `BaseQuery` containing only the `$not` key is not a valid query (since it has no positive conditions).
 
 Using this language you can specify queries that are not possible to express using the constructor parameters in `QueryArticles` or `QueryArticlesIter`. Here are some examples of queries and what they would return:
 
 A query that would return the list of articles that mention AI or deep learning or machine learning:
 ```
 {
-        "include": {
+        "$query": {
                 "$or": [
                         { "conceptUri": "http://en.wikipedia.org/wiki/Artificial_Intelligence" },
                         {
@@ -366,7 +369,7 @@ A query that would return the list of politics related articles about Donald Tru
 
 ```
 {
-        "include": {
+        "$query": {
                 "$or": [
                         {
                                 "conceptUri": {
@@ -394,14 +397,16 @@ trumpUri = er.getConceptUri("Trump")
 obamaUri = er.getConceptUri("Obama")
 politicsUri = er.getCategoryUri("politics")
 cq = ComplexArticleQuery(
-        includeQuery = CombinedQuery.OR([
-                BaseQuery(conceptUri = trumpUri),
-                BaseQuery(categoryUri = politicsUri)
-        ]),
-        excludeQuery = CombinedQuery.OR([
-                BaseQuery(dateStart = "2017-02-01", dateEnd = "2017-02-28"),
-                BaseQuery(conceptUri = obamaUri)]
-        ))
+        query = CombinedQuery.OR(
+                [
+                        BaseQuery(conceptUri = trumpUri),
+                        BaseQuery(categoryUri = politicsUri)
+                ],
+                exclude = CombinedQuery.OR([
+                        BaseQuery(dateStart = "2017-02-01", dateEnd = "2017-02-28"),
+                        BaseQuery(conceptUri = obamaUri)])
+                )
+        )
 q = QueryArticles.initWithComplexQuery(cq)
 q.setRequestedResult(RequestArticlesInfo())
 res = self.er.execQuery(q)
@@ -411,7 +416,7 @@ If you've built the JSON query yourself, you can also use like this:
 
 ```
 er = EventRegistry()
-q = QueryArticles.initWithComplexQuery("{ 'include': { ... } }")
+q = QueryArticles.initWithComplexQuery("{ '$query': { ... } }")
 q.setRequestedResult(RequestArticlesInfo())
 res = self.er.execQuery(q)
 ```
