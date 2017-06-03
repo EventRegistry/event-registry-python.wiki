@@ -169,7 +169,7 @@ The parameters for which you don't specify a value will be ignored. In order for
 
 When executing the query, there will be a set of events that will match the specified criteria. What information about these events is to be returned however still needs to be determined. Do you want to get the list of matching events? Maybe just the timeline when they happened? Maybe information where they happened?
 
-The information to be returned by the matching events is determined by calling the `setRequestedResult` method. The `setRequestedResult` accepts as an argument an instance that has a base class `RequestEvents`. Below are the classes that can be specified in the `setRequestedResult` calls:
+The information to be returned by the matching events is determined by calling the `setRequestedResult()` method. The `setRequestedResult()` accepts as an argument an instance that has a base class `RequestEvents`. By calling `setRequestedResult()` method multiple times on a `QueryEvents` instance you can retrieve multiple results with a single query. Free users are only allowed one requested result per call and should instead use the `setRequestedResult()` method. Below are the classes that can be specified in the `addRequestedResult()` and `setRequestedResult()` calls:
 
 **RequestEventsInfo**
 
