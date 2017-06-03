@@ -104,7 +104,7 @@ q.addConcept(er.getConceptUri("Obama"))
 # that have been reported also by BBC
 q.addNewsSource(er.getNewsSourceUri("bbc"))
 # return top 5 locations and organizations mentioned the most in these events
-q.addRequestedResult(RequestEventsConceptAggr(conceptCount = 5,
+q.setRequestedResult(RequestEventsConceptAggr(conceptCount = 5,
     returnInfo = ReturnInfo(conceptInfo = ConceptInfoFlags(type = ["org", "loc"]))))
 # execute the query
 res = er.execQuery(q)
@@ -169,7 +169,7 @@ The parameters for which you don't specify a value will be ignored. In order for
 
 When executing the query, there will be a set of events that will match the specified criteria. What information about these events is to be returned however still needs to be determined. Do you want to get the list of matching events? Maybe just the timeline when they happened? Maybe information where they happened?
 
-The information to be returned by the matching events is determined by calling the `addRequestedResult` method. The `addRequestedResult` accepts as an argument an instance that has a base class `RequestEvents`. Below are the classes that can be specified in the `addRequestedResult` calls:
+The information to be returned by the matching events is determined by calling the `setRequestedResult` method. The `setRequestedResult` accepts as an argument an instance that has a base class `RequestEvents`. Below are the classes that can be specified in the `setRequestedResult` calls:
 
 **RequestEventsInfo**
 
