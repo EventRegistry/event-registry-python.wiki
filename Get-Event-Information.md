@@ -63,7 +63,8 @@ er = EventRegistry(apiKey = YOUR_API_KEY)
 q = QueryEvent("eng-2940883")
 # get core event information (location, date, top concepts, ...)
 q.addRequestedResult(RequestEventInfo())
-# get top 10 articles in English
+# get top 10 articles in English - not that multiple addRequestedResult() calls in a query are
+# allowed only for subscribed customers - free users should use setRequestedResult to set a single return type
 q.addRequestedResult(RequestEventArticles(count = 10, lang = ["eng"]))
 # get top keywords for the event
 q.addRequestedResult(RequestEventKeywordAggr(lang = "eng"))
@@ -94,7 +95,7 @@ The `eventUriOrList` can be a string representing a single event URI or it can b
 
 ### Returned information
 
-`QueryEvent` class provides a single method `addRequestedResult()` that can be used to specify which details about the event you wish to obtain. The argument in the method call has to be an instance that has a base class `RequestEvent`. Below are the classes that can be specified in the `addRequestedResult` calls:
+`QueryEvent` class provides a method `addRequestedResult()` that can be used to specify which details about the event you wish to obtain. The argument in the method call has to be an instance that has a base class `RequestEvent`. Free users are only allowed one requested result per call and should instead use the `setRequestedResult()` method. Below are the classes that can be specified in the `addRequestedResult` or `setRequestedResult()` calls:
 
 **RequestEventInfo**
 

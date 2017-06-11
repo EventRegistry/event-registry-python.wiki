@@ -114,7 +114,7 @@ q.setDateLimit(datetime.date(2014, 4, 16), datetime.date(2014, 4, 28))
 # find articles mentioning the company Apple
 q.addConcept(er.getConceptUri("Apple"))
 # return the list of top 30 articles, including the concepts, categories and article image
-q.addRequestedResult(RequestArticlesInfo(page = 1, count = 30,
+q.setRequestedResult(RequestArticlesInfo(page = 1, count = 30,
     returnInfo = ReturnInfo(articleInfo = ArticleInfoFlags(concepts = True, categories = True, image = True))))
 res = er.execQuery(q)
 ```
@@ -188,7 +188,7 @@ The parameters for which you don't specify a value will be ignored. In order for
 
 When executing the query, there will be a set of articles that will match the specified criteria. What information about these articles is to be returned however still needs to be determined. Do you want to get the details about these articles? Are you interested in the top concepts mentioned in them? Maybe news sources?
 
-The information to be returned about the matching articles is set by calling the `addRequestedResult` method. The `addRequestedResult` accepts as an argument an instance that has a base class `RequestArticles`. Below are the classes that can be specified in the `addRequestedResult` calls:
+The information to be returned about the matching articles is set by calling the `setRequestedResult()` method. The `setRequestedResult()` accepts as an argument an instance that has a base class `RequestArticles`. By calling `setRequestedResult()` method multiple times on a `QueryArticles` instance you can retrieve multiple results with a single query. Free users are only allowed one requested result per call and should instead use the `setRequestedResult()` method. Below are the classes that can be specified in the `addRequestedResult()` and `setRequestedResult()` calls:
 
 **RequestArticlesInfo**
 
