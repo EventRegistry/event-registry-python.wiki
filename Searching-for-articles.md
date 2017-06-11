@@ -356,7 +356,7 @@ A query that would return the list of articles that mention AI or deep learning 
                 "$or": [
                         { "conceptUri": "http://en.wikipedia.org/wiki/Artificial_Intelligence" },
                         {
-                                "keywords": {
+                                "keyword": {
                                         $or: [ "deep learning", "machine learning" ]
                                 }
                         }
