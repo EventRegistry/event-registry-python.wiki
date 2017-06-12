@@ -18,7 +18,7 @@ Available details about an event.
     "concepts": [
         // list of concepts (see Concept data model)
     ],
-    "categories": [  
+    "categories": [
         // list of categories (see Category data model)
     ],
     // event title in available languages
@@ -36,7 +36,7 @@ Available details about an event.
         {
             "date": "2016-04-24",
             "freq": 11
-        }, 
+        },
         // remaining common dates
     ],
     // when the event happened
@@ -83,7 +83,7 @@ Available details about an event.
     },
     "stories": [
         // list of clusters reporting about the event
-    ],        
+    ],
     "details": {
         "geoSpread": 15.32
     },
@@ -139,21 +139,15 @@ Available details about an article.
     "location": null,           // was there explicit location extracted from dateline?
     "originalArticle": null,    // if this is a duplicate, this would be original article's object
     "sim": 0.3906,              // cosine similarity of the article to the centroid of the story
-    "socialScore": {
-        "facebook": 1,          // number of shares on facebook
-        "twitter": 17           // number of shares on twitter
+    "shares": {
+        "facebook": 1,          // number of shares on Facebook
+        "twitter": 17,          // number of shares on Twitter
+        "googlePlus": 5,        // shares on Google Plus
+        "pinterest:" 2,         // shares on Pinterest
+        "linkedIn": 1           // shares on LinkedIn
     },
-    // details about the news source (see Source data model)
     "source": {
-        "articleCount": 1061,
-        "description": "",
-        "details": {},
-        "id": "1102",
-        "importance": 0,
-        "location": null,
-        "tags": [],
-        "title": "www.Newsmax.com",
-        "uri": "www.Newsmax.com"
+        // details about the news source (see Source data model)
     },
     // article's body
     "body": "Highlight the link and press CTRL/Command + C to copy the link to your clipboard.\n As Phil Schiliro arrived at his first meeting last ...",
@@ -185,7 +179,6 @@ Events and articles can be associated with a list of concepts. For each concept,
     "conceptClassMembership": [
         "http://dbpedia.org/ontology/Country"
     ],
-    "conceptFolderMembership": [],
     // if concept is a location, below are location details
     "location": {
         "area": 9629091,
@@ -341,14 +334,15 @@ News articles are associated with a news source. Below is the available informat
     "description": "",
     // meta-info about the source
     "details": {
-        "image": "http://pbs.twimg.com/profile_images/2364324949/4gp59x1puhpspi60jgzn_bigger.jpeg",
-        "thumbImage": "http://pbs.twimg.com/profile_images/2364324949/4gp59x1puhpspi60jgzn_mini.jpeg",
         "twitter": "BBCNews"
     },
     // internal ER id
     "id": "1017",
-    // importance of the source (in range 0-100)
-    "importance": 96,
+    "ranking": {
+          "importanceRank": 23,         // importance of the source (in range 0-100, low value -> high importance)
+          "alexaGlobalRank": 123412,    // global ranking of the website based on Amazon Alexa
+          "alexaCountryRank": 412       // country level ranking of the website based on Amazon Alexa
+    },
     // geographical location of the source
     "location": {
         "country": {
@@ -380,6 +374,9 @@ News articles are associated with a news source. Below is the available informat
         "type": "place",
         "wikiUri": "http://en.wikipedia.org/wiki/London"
     },
-    "tags": []    
+    "sourceGroup": [],
+    // source images
+    "image": "http://www.some-larger-logo-for-the-source.png",
+    "thumbImage": "http://www.some-small-logo-for-the-source.png"
 }
 ```

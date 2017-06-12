@@ -1,9 +1,8 @@
 In order to search for events in Event Registry we provide two classes - `QueryEvents` and `QueryEventsIter`. Both classes can be used to find events using a set of various types of search conditions.
 
-The class `QueryEventsIter` is meant to obtain an iterator, that makes it easy to iterate over all events that match the search conditions. Alternatively, the `QueryEvents` class can be used to obtain a broader range of information about the matching events in various forms. In case of `QueryEvents`, the results can be not only the list of events, but also a timeline distribution of the matching events over time, distribution of matching events into predefined categories, list of top concepts in the matching events, etc.
+The class `QueryEventsIter` is meant to obtain an iterator, that makes it easy to iterate over all events that match the search conditions. Alternatively, the `QueryEvents` class can be used to obtain a broader range of information about the matching events in various forms. In case of `QueryEvents`, the returned results can also be a timeline distribution of the matching events over time, distribution of matching events into predefined categories, list of top concepts in the matching events, etc.
 
 The returned information about events follows the [Event data model](Data-models#event-data-model).
-
 ## QueryEventsIter
 
 **Example of usage**
@@ -23,35 +22,42 @@ for event in q.execQuery(er, sortBy = "date"):
 `QueryEventsIter` is a derived class from `QueryEvents`. It's constructor can accept the following arguments:
 
 ```python
-QueryEventsIter(keywords = "",
-        conceptUri = [],
-        sourceUri = [],
-        locationUri = [],
-        categoryUri = [],
-        lang = [],
-        dateStart = "",
-        dateEnd = "",
+QueryEventsIter(keywords = None,
+        conceptUri = None,
+        categoryUri = None,
+        sourceUri = None,
+        sourceLocationUri = None,
+        sourceGroupUri = None,
+        locationUri = None,
+        lang = None,
+        dateStart = None,
+        dateEnd = None,
         minArticlesInEvent = 0,
         maxArticlesInEvent = sys.maxint,
-        dateMentionStart = "",
-        dateMentionEnd = "",
-        ignoreKeywords = "",
-        ignoreConceptUri = [],
-        ignoreLocationUri = [],
-        ignoreSourceUri = [],
-        ignoreCategoryUri = [],
-        ignoreLang = [],
+        dateMentionStart = None,
+        dateMentionEnd = None,
+        ignoreKeywords = None,
+        ignoreConceptUri = None,
+        ignoreCategoryUri = None,
+        ignoreSourceUri = None,
+        ignoreSourceLocationUri = None,
+        ignoreSourceGroupUri = None,
+        ignoreLocationUri = None,
+        ignoreLang = None,
         categoryIncludeSub = True,
-        ignoreCategoryIncludeSub = True)
+        ignoreCategoryIncludeSub = True,
+        requestedResult = None)
 ```
 
 The parameters for which you don't specify a value will be ignored. In order for the query to be valid (=it can be executed by Event Registry), it has to have at least one positive condition (conditions that start with `ignore*` do not count as positive conditions). The meaning of the arguments is as follows:
 
-* `keywords`: find events where articles mention all the specified keywords. In case of multiple keywords, separate them with space. Example: "apple iphone".
-* `conceptUri`: find events where the concept with the specified concept URI is important. A single concept URI can be provided as a string, while multiple concept URIs can be provided as a list of strings. If multiple concept URIs are provided, resulting events have to be about *all* of them. To obtain a concept URI based on a (partial) concept label use `EventRegistry.getConceptUri()`.
-* `sourceUri`: find events that contain one or more articles that have been written by a news source `sourceUri`. If multiple sources are provided, resulting events have to be contain articles from *all* provided sources. Source URI for a given (partial) news source name can be obtained using `EventRegistry.getNewsSourceUri()`.
+* `keywords`: find events where articles mention the specified keywords. A single keyword/phrase can be provided as a string, multiple keywords/phrases can be provided as a list of strings. Use `QueryItems.AND()` if *all* provided keywords/phrases should be mentioned, or `QueryItems.OR()` if *any* of the keywords/phrases should be mentioned.
+* `conceptUri`: find events where the concept with the specified concept URI is important. A single concept uri can be provided as a string, multiple concept uris can be provided as a list of strings. Use `QueryItems.AND()` if *all* provided concepts should be mentioned, or `QueryItems.OR()` if *any* of the concepts should be mentioned. To obtain a concept URI based on a (partial) concept label use `EventRegistry.getConceptUri()`.
+* `categoryUri`: find events that are assigned into a particular category. A single category URI can be provided as a string, multiple category URIs can be provided as a list of strings. Use `QueryItems.AND()` if *all* provided categories should be mentioned, or `QueryItems.OR()` if *any* of the categories should be mentioned. A category URI can be obtained based on a (partial) category name using `EventRegistry.getCategoryUri()`.
+* `sourceUri`: find events that contain one or more articles that have been written by a news source `sourceUri`. If multiple sources should be considered use `QueryItems.OR()` to provide the list of sources. Source URI for a given (partial) news source name can be obtained using `EventRegistry.getNewsSourceUri()`.
+* `sourceLocationUri`: find events that were reported by news sources located in the given geographic location. If multiple source locations are provided, then put them into a list inside `QueryItems.OR()`. Location URI can either be a city or a country. Location URI for a given (partial) name can be obtained using `EventRegistry.getLocationUri()`.
+* `sourceGroupUri`: find events that were reported by news sources that are assigned to the specified source group(s). If multiple source groups are provided, then put them into a list inside `QueryItems.OR()`. Source group URI for a given name can be obtained using `EventRegistry.getSourceGroupUri()`.
 * `locationUri`: find events that occured at a particular location. Location URI can either be a city or a country. If multiple locations are provided, resulting events have to match *any* of the locations. Location URI for a given name can be obtained using `EventRegistry.getLocationUri()`.
-* `categoryUri`: find events that are assigned into a particular category. If multiple categories are provided, resulting events have to be assigned to *any* of the categories. A category URI can be obtained based on a (partial) category name using `EventRegistry.getCategoryUri()`.
 * `lang`: find events for which we found articles in the specified language. If more than one language is specified, resulting events has to be reported in *any* of the languages.
 * `dateStart`: find events that occured on or after `dateStart`. Date should be provided in YYYY-MM-DD format, `datetime.time` or `datetime.datetime`.
 * `dateEnd`: find events that occured before or on `dateEnd`. Date should be provided in YYYY-MM-DD format, `datetime.time` or `datetime.datetime`.
@@ -59,13 +65,26 @@ The parameters for which you don't specify a value will be ignored. In order for
 * `maxArticlesInEvent`: find events that have not been reported in more than `maxArticlesInEvent` articles (regardless of language).
 * `dateMentionStart`: find events where articles explicitly mention a date that is equal or greater than `dateMentionStart`.
 * `dateMentionEnd`: find events where articles explicitly mention a date that is lower or equal to `dateMentionEnd`.
-* `ignoreKeywords`: ignore events where articles about the event mention all provided keywords.
-* `ignoreConceptUri`: ignore events that are about all provided concepts.
-* `ignoreLang`: ignore events that are reported in any of the provided languages.
-* `ignoreLocationUri`: ignore events that occured in any of the provided locations. A location can be a city or a place
-* `ignoreSourceUri`: ignore events that have have articles which have been written by all specified news sources
+* `ignoreKeywords`: ignore events where articles about the event mention the provided keywords. Specify value as string or list in `QueryItems.OR()` or `QueryItems.AND()`.
+* `ignoreConceptUri`: ignore events that are about all provided concepts. Specify value as string or list in `QueryItems.OR()` or `QueryItems.AND()`.
+* `ignoreCategoryUri`: ignore events that are about the provided set of categories. Specify value as string or list in `QueryItems.OR()` or `QueryItems.AND()`.
+* `ignoreSourceUri`: ignore events that have have articles which have been reported by the specified list of news sources. Specify value as string or list in `QueryItems.OR()`.
+* `ignoreSourceLocationUri`: ignore events that have have articles which have been reported by news sources located at the specified geographic location(s). Specify value as string or list in `QueryItems.OR()`.
+* `ignoreSourceGroupUri`: ignore events that have have articles which have been reported by the news sources assigned to the specified source groups. Specify value as string or list in `QueryItems.OR()`.
+* `ignoreLang`: ignore events that are reported in any of the provided languages. Specify value as string or list in `QueryItems.OR()`.
+* `ignoreLocationUri`: ignore events that occured in any of the provided locations. A location can be a city or a place. Specify value as string or list in `QueryItems.OR()`.
+* `ignoreLang`: ignore events that are reported in *any* of the provided languages.
 * `categoryIncludeSub`: when a category is specified using `categoryUri`, should also all subcategories be included?
 * `ignoreCategoryIncludeSub`: when a category is specified using `ignoreCategoryUri`, should also all subcategories be included?
+* `requestedResult`: the information that should be returned as the result of the query. If `None` then by default we set `RequestEventsInfo()`.
+
+When two or more parameters are specified in the constructor, the results will be computed in a way so that all conditions will be met. For example, if you specify QueryEventsIter(`keywords = "Barack Obama", conceptUri = "http://en.wikipedia.org/wiki/White_House")` then the resulting events will contain articles that mention phrase `Barack Obama` **and** have `White House` as an important concept.
+
+**Creating `QueryEventsIter` using static methods**
+
+The `QueryEventsIter` class can also be initialized in the following way:
+
+`QueryEventsIter.initWithComplexQuery()` is a static method that can be used to create a complex query based on the [advanced query language](#advanced-query-language). You can call the method by providing an instance of `ComplexEventQuery` class. Alternatively, you can also call the method with a python dict or a string containing the JSON object matching the language (see the [examples](https://github.com/EventRegistry/event-registry-python/blob/master/eventregistry/examples/QueryEventsExamples.py)).
 
 **Methods**
 
@@ -80,7 +99,8 @@ execQuery(er,
         sortBy = "rel",
         sortByAsc = False,
         returnInfo = ReturnInfo(),
-        eventBatchSize = 200)
+        eventBatchSize = 200,
+        maxItems = -1)
 ```
 
 * `er`: instance of the `EventRegistry` class.
@@ -88,6 +108,7 @@ execQuery(er,
 * `sortByAsc`: should the results be sorted in ascending order.
 * `returnInfo`: sets the properties of various types of data that is returned (events, concepts, categories, ...). See [details](ReturnInfo-class).
 * `eventBatchSize`: the parameter determines in how large batches will the events be downloaded.
+* `maxItems`: max number of events to return by the iterator. Use default (-1) to simply return all the events.
 
 ## QueryEvents
 
@@ -98,11 +119,9 @@ Before describing the `QueryEvents()` class and the event details that can be re
 ```python
 from eventregistry import *
 er = EventRegistry(apiKey = YOUR_API_KEY)
-q = QueryEvents()
-# get events related to Barack Obama
-q.addConcept(er.getConceptUri("Obama"))
-# that have been reported also by BBC
-q.addNewsSource(er.getNewsSourceUri("bbc"))
+q = QueryEvents(
+        conceptUri = er.getConceptUri("Obama"),     # get events related to Barack Obama
+        sourceUri = er.getNewsSourceUri("bbc"))     # that have been reported also by BBC
 # return top 5 locations and organizations mentioned the most in these events
 q.setRequestedResult(RequestEventsConceptAggr(conceptCount = 5,
     returnInfo = ReturnInfo(conceptInfo = ConceptInfoFlags(type = ["org", "loc"]))))
@@ -112,64 +131,21 @@ res = er.execQuery(q)
 
 **Constructor**
 
-`QueryEvents` constructor accepts the following arguments:
+`QueryEvents` constructor accepts the same arguments as [`QueryEventsIter`](#queryeventsiter)
 
-```python
-QueryEvents(keywords = "",
-        conceptUri = [],
-        sourceUri = [],
-        locationUri = [],
-        categoryUri = [],
-        lang = [],
-        dateStart = "",
-        dateEnd = "",
-        minArticlesInEvent = 0,
-        maxArticlesInEvent = sys.maxint,
-        dateMentionStart = "",
-        dateMentionEnd = "",
-        ignoreKeywords = "",
-        ignoreConceptUri = [],
-        ignoreLocationUri = [],
-        ignoreSourceUri = [],
-        ignoreCategoryUri = [],
-        ignoreLang = [],
-        categoryIncludeSub = True,
-        ignoreCategoryIncludeSub = True)
-```
+**Creating `QueryEvents` using static methods**
 
-The parameters for which you don't specify a value will be ignored. In order for the query to be valid (=it can be executed by Event Registry), it has to have at least one positive condition (conditions that start with `ignore*` do not count as positive conditions). The meaning of the arguments is as follows:
+The `QueryEvents` class can also be initialized in two other ways:
 
-* `keywords`: find events where articles mention all the specified keywords. In case of multiple keywords, separate them with space. Example: "apple iphone".
-* `conceptUri`: find events where the concept with the specified concept URI is important. A single concept URI can be provided as a string, while multiple concept URIs can be provided as a list of strings. If multiple concept URIs are provided, resulting events have to be about *all* of them. To obtain a concept URI based on a (partial) concept label use `EventRegistry.getConceptUri()`.
-* `sourceUri`: find events that contain one or more articles that have been written by a news source `sourceUri`. If multiple sources are provided, resulting events have to be contain articles from *all* provided sources. Source URI for a given (partial) news source name can be obtained using `EventRegistry.getNewsSourceUri()`.
-* `locationUri`: find events that occured at a particular location. Location URI can either be a city or a country. If multiple locations are provided, resulting events have to match *any* of the locations. Location URI for a given name can be obtained using `EventRegistry.getLocationUri()`.
-* `categoryUri`: find events that are assigned into a particular category. If multiple categories are provided, resulting events have to be assigned to *any* of the categories. A category URI can be obtained based on a (partial) category name using `EventRegistry.getCategoryUri()`.
-* `lang`: find events for which we found articles in the specified language. If more than one language is specified, resulting events has to be reported in *any* of the languages.
-* `dateStart`: find events that occured on or after `dateStart`. Date should be provided in YYYY-MM-DD format, `datetime.time` or `datetime.datetime`.
-* `dateEnd`: find events that occured before or on `dateEnd`. Date should be provided in YYYY-MM-DD format, `datetime.time` or `datetime.datetime`.
-* `minArticlesInEvent`: find events that have been reported in at least `minArticlesInEvent` articles (regardless of language).
-* `maxArticlesInEvent`: find events that have not been reported in more than `maxArticlesInEvent` articles (regardless of language).
-* `dateMentionStart`: find events where articles explicitly mention a date that is equal or greater than `dateMentionStart`.
-* `dateMentionEnd`: find events where articles explicitly mention a date that is lower or equal to `dateMentionEnd`.
-* `ignoreKeywords`: ignore events where articles about the event mention all provided keywords.
-* `ignoreConceptUri`: ignore events that are about all provided concepts.
-* `ignoreLang`: ignore events that are reported in any of the provided languages.
-* `ignoreLocationUri`: ignore events that occured in any of the provided locations. A location can be a city or a place
-* `ignoreSourceUri`: ignore events that have have articles which have been written by all specified news sources
-* `categoryIncludeSub`: when a category is specified using `categoryUri`, should also all subcategories be included?
-* `ignoreCategoryIncludeSub`: when a category is specified using `ignoreCategoryUri`, should also all subcategories be included?
+`QueryEvents.initWithEventUriList()` is a static method that can be used to specify the set of event URIs that you want to use as the result. In this case, no query conditions are used and this set is used as the resulting set. All the return information about the events will be based on this set of events.
 
-**Methods**
-
-`QueryEvents` class provides additional methods that can be used to specify relevant query information. Conditons can also be added using methods such as `addConcept(conceptUri)`, `addLocation(locationUri)`, `addCategory(categoryUri)`, `addNewsSource(sourceUri)`, `addKeyword(keyword)` and `setDateLimit(startDate, endDate)`.
-
-`setEventUriList(uriList)` is a special method where you can specify the set of event URIs that you want to use as the result. In this case, all query conditions are ignored and this set is used as the resulting set. All the return information about the events will be based on this set of events.
+`QueryEvents.initWithComplexQuery()` is another static method that can be used to create a complex query based on the [advanced query language](#advanced-query-language). You can call the method by providing an instance of `ComplexEventQuery` class. Alternatively, you can also call the method with a python dict or a string containing the JSON object matching the language (see the [examples](https://github.com/EventRegistry/event-registry-python/blob/master/eventregistry/examples/QueryEventsExamples.py)).
 
 ### Returned information
 
 When executing the query, there will be a set of events that will match the specified criteria. What information about these events is to be returned however still needs to be determined. Do you want to get the list of matching events? Maybe just the timeline when they happened? Maybe information where they happened?
 
-The information to be returned by the matching events is determined by calling the `setRequestedResult()` method. The `setRequestedResult()` accepts as an argument an instance that has a base class `RequestEvents`. By calling `setRequestedResult()` method multiple times on a `QueryEvents` instance you can retrieve multiple results with a single query. Free users are only allowed one requested result per call and should instead use the `setRequestedResult()` method. Below are the classes that can be specified in the `addRequestedResult()` and `setRequestedResult()` calls:
+The information to be returned by the matching events is determined by calling the `setRequestedResult()` method. The `setRequestedResult()` accepts as an argument an instance that has a base class `RequestEvents`. Customers subscribed to a plan can additionally also use the `addRequestedResult()` method which also accepts the same arguments. The only difference between the methods is that by calling `addRequestedResult()` multiple times on a `QueryEvents` instance, you can retrieve multiple results with a single query. Free users are only allowed one requested result per call and should just use the `setRequestedResult()` method. Below are the classes that can be specified in the `addRequestedResult()` and `setRequestedResult()` calls:
 
 **RequestEventsInfo**
 
@@ -190,7 +166,7 @@ RequestEventsInfo(page = 1,
 
 **RequestEventsUriList**
 
-`RequestEventsUriList` returns a simple list of event uris that match criteria. Useful if you wish to obtain the full list in a single query.
+`RequestEventsUriList` returns a simple list of event uris that match criteria. Useful if you wish to obtain the full list of event URIs in a single query.
 
 
 **RequestEventsTimeAggr**
@@ -200,12 +176,12 @@ RequestEventsInfo(page = 1,
 
 **RequestEventsKeywordAggr**
 
-`RequestEventsKeywordAggr` returns the keywords that summarize the best the resulting events.
+`RequestEventsKeywordAggr` returns the keywords that best summarize the content the resulting events.
 
 
 **RequestEventsLocAggr**
 
-`RequestEventsLocAggr` returns the information about the locations of the resulting events.
+`RequestEventsLocAggr` returns the information about the geographic locations where the resulting events happened.
 
 
 **RequestEventsLocTimeAggr**
@@ -222,7 +198,7 @@ RequestEventsConceptGraph(conceptCount = 25,
         returnInfo = ReturnInfo())
 ```
 
-`RequestEventsConceptGraph` returns a graph of concepts. Concepts are connected if they frequently occuring in the same events.
+`RequestEventsConceptGraph` returns a graph of concepts. Concepts are connected if they are frequently occuring in the same events.
 * `conceptCount`: number of top concepts (nodes) to return.
 * `linkCount`: number of edges in the graph.
 * `eventsSampleSize`: on what sample of events should the graph be computed.
@@ -238,7 +214,7 @@ RequestEventsConceptMatrix(conceptCount = 25,
         returnInfo = ReturnInfo())
 ```
 
-`RequestEventsConceptGraph` computes a matrix of concepts and their dependencies. For individual concept pairs it returns how frequently they co-occur in the resulting events and how "surprising" this is, based on the frequency of individual concepts.
+`RequestEventsConceptGraph` computes a matrix of concepts and their dependencies. For individual concept pairs it returns how frequently they co-occur in the resulting events and how *surprising* this is, based on the frequency of individual concepts.
 * `measure`: the measure to be used for computing the "surprise factor". Options: `pmi` (pointwise mutual information), `pairTfIdf` (pair frequence * IDF of individual concepts), `chiSquare`.
 * `eventsSampleSize`: on what sample of events should the graph be computed.
 * `returnInfo`: the details about the types of return data to include. See [details](ReturnInfo-class).
@@ -280,7 +256,7 @@ RequestEventsEventClusters(keywordCount = 30,
         returnInfo = ReturnInfo())
 ```
 
-`RequestEventsEventClusters` clusters the resulting events based on the event concepts. The resulting events are clustered repeatedly using 2-means clustering in order to provide a hierarchical view of the data.
+`RequestEventsEventClusters` clusters the resulting events based on the event concepts. The resulting events are clustered repeatedly using 2-means clustering in order to provide a hierarchical view of the events split into smaller parts.
 * `keywordCount`: sets the number of keywords that will be returned for each cluster on each level.
 * `maxEventsToCluster`: determines the maximum number of events that will be clustered.
 
@@ -291,7 +267,7 @@ RequestEventsEventClusters(keywordCount = 30,
 
 ## Advanced query language
 
-For some users, simply providing a list of concepts, keywords, sources etc. is not sufficient and a more complex way of providing a query is required. For such purposes we provide a query language where conditions can be specified in particular JSON object, that resembles the query language used by the MongoDB. The grammar for the language is as follows:
+For many users, simply providing a list of concepts, keywords, sources etc. is not sufficient and a more complex way of specifying a query is required. For such purposes we provide a query language where conditions can be specified in particular JSON object, that resembles the query language used by the MongoDB. The grammar for the language is as follows:
 
 ```
 ComplexEventQuery ::=

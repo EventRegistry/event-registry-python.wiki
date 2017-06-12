@@ -38,7 +38,7 @@ ArticleInfoFlags(bodyLen = 300,
     location = False,
     image = False,
     extractedDates = False,
-    socialScore = False,
+    shares = False,
     details = False)
 ```
 
@@ -55,7 +55,7 @@ ArticleInfoFlags(bodyLen = 300,
 * `location`: the geographic location that the event mentioned in the article is about. Properties are set by `LocationInfoFlags()`.
 * `image`: url to the image associated with the article
 * `extractedDates`: the list of dates found mentioned in the article
-* `socialScore`: information about the number of times the article was shared on Facebook and Twitter
+* `shares`: information about the number of times the article was shared on different social media
 * `details`: potential additional details
 
 
@@ -99,18 +99,20 @@ Specifies what information about a news source should be returned by the API cal
 SourceInfoFlags(title = True,
     description = False,
     location = False,
-    importance = False,
+    ranking = False,
+    image = False,
     articleCount = False,
-    tags = False,
+    sourceGroups = False,
     details = False)
 ```
 
 * `title`: title of the news source
 * `description`: description of the news source
 * `location`: geographic location of the news source. Properties are set by `LocationInfoFlags()`.
-* `importance`: a score of importance assigned to the news source
+* `ranking`: obtain various rankings of the news source
+* `image`: image and thumb image for the news source
 * `articleCount`: the number of articles from this news source that are stored in Event Registry
-* `tags`: custom tags assigned to the news source
+* `sourceGroups`: source groups to which the source belongs
 
 
 ## CategoryInfoFlags
@@ -147,7 +149,6 @@ ConceptInfoFlags(type = "concepts",
     details = False,
     conceptClassMembership = False,
     conceptClassMembershipFull = False,
-    conceptFolderMembership = False,
     trendingScore = False,
     trendingHistory = False,
     trendingSource = "news")
@@ -160,8 +161,7 @@ ConceptInfoFlags(type = "concepts",
 * `image`: provide an image associated with the concept
 * `description`: description of the concept
 * `conceptClassMembership`: provide a list of concept classes where the concept is a member
-* `conceptClassMembership`: provide a list of concept classes and their parents where the concept is a member
-* `conceptFolderMembership`: provide a list of publicly visible concept folders where the concept is a member
+* `conceptClassMembershipFull`: provide a list of concept classes and their parents where the concept is a member
 * `trendingScore`: information about how the concept is currently trending. The score is computed as Pearson residual by comparing the trending of the concept in last 2 days compared to last 14 days
 * `trendingHistory`: information about the number of times articles were assigned to the concept in last 30 days
 * `trendingSource`: source of information to be used when computing the trending score for a concept. Relevant only if `ConceptInfoFlags.trendingScore` == True or `ConceptInfoFlags.trendingHistory` == True. Valid options: *news*, *social*
