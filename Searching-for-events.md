@@ -44,6 +44,8 @@ QueryEventsIter(keywords = None,
         ignoreSourceGroupUri = None,
         ignoreLocationUri = None,
         ignoreLang = None,
+        keywordsLoc = "body"
+        ignoreKeywordsLoc = "body",
         categoryIncludeSub = True,
         ignoreCategoryIncludeSub = True,
         requestedResult = None)
@@ -73,7 +75,8 @@ The parameters for which you don't specify a value will be ignored. In order for
 * `ignoreSourceGroupUri`: ignore events that have have articles which have been reported by the news sources assigned to the specified source groups. Specify value as string or list in `QueryItems.OR()`.
 * `ignoreLang`: ignore events that are reported in any of the provided languages. Specify value as string or list in `QueryItems.OR()`.
 * `ignoreLocationUri`: ignore events that occured in any of the provided locations. A location can be a city or a place. Specify value as string or list in `QueryItems.OR()`.
-* `ignoreLang`: ignore events that are reported in *any* of the provided languages.
+* `keywordsLoc`: where should we look when searching using the keywords provided by `keywords` parameter. "body" (default), "title", or "body,title"
+* `ignoreKeywordsLoc`: where should we look when data should be used when searching using the keywords provided by `ignoreKeywords` parameter. "body" (default), "title", or "body,title"
 * `categoryIncludeSub`: when a category is specified using `categoryUri`, should also all subcategories be included?
 * `ignoreCategoryIncludeSub`: when a category is specified using `ignoreCategoryUri`, should also all subcategories be included?
 * `requestedResult`: the information that should be returned as the result of the query. If `None` then by default we set `RequestEventsInfo()`.
@@ -292,13 +295,20 @@ BaseQuery ::=
 	"conceptUri": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
 	"keyword": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
 	"categoryUri": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
-	"sourceUri": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
-	"sourceLocationUri": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
-	"locationUri": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
-	"lang": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
+        "lang": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
+
+	"sourceUri": null | string | { "$or": [ string, ... ]},
+	"sourceLocationUri": null | string | { "$or": [ string, ... ]},
+        "sourceGroupUri": null | string | { "$or": [ string, ... ]},
+
+	"locationUri": null | string | { "$or": [ string, ... ]},
+
 	"startDate": null | string,
 	"endDate": null | string,
-	"dateMention": null | [string, ...]
+	"dateMention": null | [string, ...],
+
+        "categoryIncludeSub": null | bool,
+        "keywordLoc": null | "body" | "title" | "title,body",
 
 	"minArticlesInEvent": null | int,
 	"maxArticlesInEvent": null | int,

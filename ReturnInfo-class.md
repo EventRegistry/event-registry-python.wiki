@@ -25,7 +25,7 @@ We will now describe the individual settings that you can set in order to determ
 Specifies what information about an article should be returned by the API call. The default constructor for `ArticleInfoFlags` looks as follows:
 
 ```python
-ArticleInfoFlags(bodyLen = 300,
+ArticleInfoFlags(bodyLen = -1,
     basicInfo = True,
     title = True,
     body = True,
@@ -42,7 +42,7 @@ ArticleInfoFlags(bodyLen = 300,
     details = False)
 ```
 
-* `bodyLen`: determines the maximum length of the article body (use -1 for full body, 0 for empty)
+* `bodyLen`: determines the maximum length of the article body (use -1 for full body (default), 0 for empty)
 * `basicInfo`: core article information
 * `title`: article title
 * `body`: article body

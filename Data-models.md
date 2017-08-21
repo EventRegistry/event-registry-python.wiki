@@ -104,21 +104,33 @@ Available details about an article.
     "url": "http://www.Newsmax.com/Newsfront/obama-staff-veterans-revamp/2013/12/18/id/542478",
     // article's title
     "title": "Desperate Obama Tries to Reset Agenda with New Staff",
+    // article's full body
+    "body": "Highlight the link and press CTRL/Command + C to copy the link to your clipboard.\n As Phil Schiliro arrived at his first meeting last ...",
+    // date and time of publishing
+    "date": "2013-12-18",
+    "time": "11:40:00",
+    // event URI to which the article is assigned to (if any)
+    "eventUri": "20588",
+    // cluster/story URI to which the article is assigned to (if any)
+    "storyUri": "850f305d-14db-4c75-b547-79470a557ea3-4134",
+    "source": {
+        // details about the news source (see Source data model)
+    },
     "categories": [
         // list of categories (see Category data model)
     ],
     "concepts": [
         // list of concepts (see Concept data model)
     ],
-    // date and time of publishing
-    "date": "2013-12-18",
-    "time": "11:40:00",
+    "videos": [
+        {
+            "uri": "https://www.youtube.com/embed/Phtb6nZWiW0",
+            "label": "GoPro on a Cat Left Home Alone"
+        },
+        ...
+    ]
     // if an article is a duplicate, this list will contain them
     "duplicateList": [],
-    // event URI to which the article is assigned to (if any)
-    "eventUri": "20588",
-    // cluster/story URI to which the article is assigned to (if any)
-    "storyUri": "850f305d-14db-4c75-b547-79470a557ea3-4134",
     // dates that were extracted from the article
     "extractedDates": [
         {
@@ -146,11 +158,6 @@ Available details about an article.
         "pinterest:" 2,         // shares on Pinterest
         "linkedIn": 1           // shares on LinkedIn
     },
-    "source": {
-        // details about the news source (see Source data model)
-    },
-    // article's body
-    "body": "Highlight the link and press CTRL/Command + C to copy the link to your clipboard.\n As Phil Schiliro arrived at his first meeting last ...",
     "details": {},
 }
 ```
