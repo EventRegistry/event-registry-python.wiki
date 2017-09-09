@@ -46,8 +46,6 @@ QueryEventsIter(keywords = None,
         ignoreLang = None,
         keywordsLoc = "body"
         ignoreKeywordsLoc = "body",
-        categoryIncludeSub = True,
-        ignoreCategoryIncludeSub = True,
         requestedResult = None)
 ```
 
@@ -77,8 +75,6 @@ The parameters for which you don't specify a value will be ignored. In order for
 * `ignoreLocationUri`: ignore events that occured in any of the provided locations. A location can be a city or a place. Specify value as string or list in `QueryItems.OR()`.
 * `keywordsLoc`: where should we look when searching using the keywords provided by `keywords` parameter. "body" (default), "title", or "body,title"
 * `ignoreKeywordsLoc`: where should we look when data should be used when searching using the keywords provided by `ignoreKeywords` parameter. "body" (default), "title", or "body,title"
-* `categoryIncludeSub`: when a category is specified using `categoryUri`, should also all subcategories be included?
-* `ignoreCategoryIncludeSub`: when a category is specified using `ignoreCategoryUri`, should also all subcategories be included?
 * `requestedResult`: the information that should be returned as the result of the query. If `None` then by default we set `RequestEventsInfo()`.
 
 When two or more parameters are specified in the constructor, the results will be computed in a way so that all conditions will be met. For example, if you specify QueryEventsIter(`keywords = "Barack Obama", conceptUri = "http://en.wikipedia.org/wiki/White_House")` then the resulting events will contain articles that mention phrase `Barack Obama` **and** have `White House` as an important concept.
@@ -307,7 +303,6 @@ BaseQuery ::=
 	"endDate": null | string,
 	"dateMention": null | [string, ...],
 
-        "categoryIncludeSub": null | bool,
         "keywordLoc": null | "body" | "title" | "title,body",
 
 	"minArticlesInEvent": null | int,

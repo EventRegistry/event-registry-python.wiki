@@ -45,8 +45,6 @@ QueryArticlesIter(keywords = None,
         ignoreLang = None,
         keywordsLoc = "body"
         ignoreKeywordsLoc = "body",
-        categoryIncludeSub = True,
-        ignoreCategoryIncludeSub = True,
         requestedResult = None)
 ```
 
@@ -74,8 +72,6 @@ The parameters for which you don't specify a value will be ignored. In order for
 * `ignoreLang`: ignore articles that are written in *any* of the provided languages
 * `keywordsLoc`: where should we look when searching using the keywords provided by `keywords` parameter. "body" (default), "title", or "body,title"
 * `ignoreKeywordsLoc`: where should we look when data should be used when searching using the keywords provided by `ignoreKeywords` parameter. "body" (default), "title", or "body,title"
-* `categoryIncludeSub`: when a category is specified using `categoryUri`, should also all subcategories be included?
-* `ignoreCategoryIncludeSub`: when a category is specified using `ignoreCategoryUri`, should also all subcategories be included?
 * `requestedResult`: the information that should be returned as the result of the query. If `None` then by default we set `RequestEventsInfo()`.
 
 When two or more parameters are specified in the constructor, the results will be computed in a way so that all conditions will be met. For example, if you specify QueryArticlesIter(`keywords = "Barack Obama", conceptUri = "http://en.wikipedia.org/wiki/White_House")` then the resulting articles will mention phrase `Barack Obama` **and** will be annotated with concept `White House`.
@@ -299,7 +295,6 @@ BaseQuery ::=
 	"endDate": null | string,
 	"dateMention": null | [string, ... ],
 
-        "categoryIncludeSub": null | bool,
         "keywordLoc": null | "body" | "title" | "title,body",
 
 	"minArticlesInEvent": null | int,
