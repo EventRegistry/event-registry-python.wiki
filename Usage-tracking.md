@@ -1,0 +1,1 @@
+When using Event Registry using the API, your actions consume so called tokens. Different queries that you make can use a different number of tokens. The tokens and their use is described in details on the [Usage tracking](http://eventregistry.org/usage-tracking) page.
