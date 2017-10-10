@@ -1,6 +1,7 @@
 [Home](Home)
 
 **Core Information**  
+[Usage tracking](Usage-tracking)  
 [Terminology](Terminology)  
 [`EventRegistry` class](EventRegistry-class)  
 [`ReturnInfo` class](ReturnInfo-class)  
