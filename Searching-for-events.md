@@ -98,7 +98,7 @@ execQuery(er,
         sortBy = "rel",
         sortByAsc = False,
         returnInfo = ReturnInfo(),
-        eventBatchSize = 200,
+        eventBatchSize = 50,
         maxItems = -1)
 ```
 
@@ -157,7 +157,7 @@ RequestEventsInfo(page = 1,
 
 `RequestEventsInfo` class provides detailed information about the resulting events.
 * `page`: determines the page of the results to return (starting from 1).
-* `count`: determines the number of events to return. Max events that can be returned per call is 200.
+* `count`: determines the number of events to return. Max events that can be returned per call is 50.
 * `sortBy`: sets the order in which the resulting events are first sorted, before returning. Options: `date` (by event date), `rel` (relevance to the query), `size` (number of articles), `socialScore` (amount of shares in social media).
 * `sortByAsc`: should the results be sorted in ascending order.
 * `returnInfo`: sets the properties of various types of data that is returned (events, concepts, categories, ...). See [details](ReturnInfo-class).
