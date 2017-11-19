@@ -90,7 +90,7 @@ execQuery(er,
         sortBy = "rel",
         sortByAsc = False,
         returnInfo = ReturnInfo(),
-        articleBatchSize = 200,
+        articleBatchSize = 100,
         maxItems = -1)
 ```
 
@@ -154,7 +154,7 @@ RequestArticlesInfo(page = 1,
 
 `RequestArticlesInfo` class provides detailed information about the resulting articles.
 * `page`: determines the page of the results to return (starting from 1)
-* `count`: determines the number of articles to return. Max articles that can be returned per call is 200.
+* `count`: determines the number of articles to return. Max articles that can be returned per call is 100.
 * `sortBy`: sets the order in which the resulting articles are sorted, before returning. Options: `id` (internal id), `date` (publishing date), `cosSim` (closeness to the centroid of the associated event), `rel` (relevance to the query), `sourceImportance` (manually curated score of source importance - high value, high importance), `sourceImportanceRank` (reverse of `sourceImportance`), `sourceAlexaGlobalRank` (global rank of the news source), `sourceAlexaCountryRank` (country rank of the news source), `socialScore` (total shares on social media), `facebookShares` (shares on Facebook only).
 * `sortByAsc`: should the results be sorted in ascending order
 * `returnInfo`: sets the properties of various types of data that is returned (concepts, categories, news sources, ...). See [details](ReturnInfo-class).
