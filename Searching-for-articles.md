@@ -259,46 +259,46 @@ For many users, simply providing a list of concepts, keywords, sources etc. is n
 ```
 ComplexArticleQuery ::=
 {
-        "$query": CombinedQuery | BaseQuery,
+    "$query": CombinedQuery | BaseQuery,
 
-        "isDuplicateFilter": null | "keepAll" | "skipDuplicates" | "keepOnlyDuplicates",
-        "hasDuplicateFilter": null | "keepAll" | "skipHasDuplicates" | "keepOnlyHasDuplicates",
-        "eventFilter": null | "keepAll" | "skipArticlesWithoutEvent" | "keepOnlyArticlesWithoutEvent"
+    "isDuplicateFilter": null | "keepAll" | "skipDuplicates" | "keepOnlyDuplicates",
+    "hasDuplicateFilter": null | "keepAll" | "skipHasDuplicates" | "keepOnlyHasDuplicates",
+    "eventFilter": null | "keepAll" | "skipArticlesWithoutEvent" | "keepOnlyArticlesWithoutEvent"
 }
 
 CombinedQuery ::=
 {
-        "$or": [ CombinedQuery | BaseQuery, ... ],
-        "$not": null | CombinedQuery | BaseQuery
+    "$or": [ CombinedQuery | BaseQuery, ... ],
+    "$not": null | CombinedQuery | BaseQuery
 }
 
 CombinedQuery ::=
 {
-        "$and": [ CombinedQuery | BaseQuery, ... ],
-        "$not": null | CombinedQuery | BaseQuery
+    "$and": [ CombinedQuery | BaseQuery, ... ],
+    "$not": null | CombinedQuery | BaseQuery
 }
 
 BaseQuery ::=
 {
-	"conceptUri": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
-	"keyword": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
-	"categoryUri": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
+    "conceptUri": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
+    "keyword": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
+    "categoryUri": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
     "lang": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
 
-	"sourceUri": null | string | { "$or": [ string, ... ]},
-	"sourceLocationUri": null | string | { "$or": [ string, ... ]},
+    "sourceUri": null | string | { "$or": [ string, ... ]},
+    "sourceLocationUri": null | string | { "$or": [ string, ... ]},
     "sourceGroupUri": null | string | { "$or": [ string, ... ]},
 
     "locationUri": null | string | { "$or": [ string, ... ]},
 
-	"dateStart": null | string,
-	"dateEnd": null | string,
-	"dateMention": null | [string, ... ],
+    "dateStart": null | string,
+    "dateEnd": null | string,
+    "dateMention": null | [string, ... ],
 
     "keywordLoc": null | "body" | "title" | "title,body",
 
-	"minArticlesInEvent": null | int,
-	"maxArticlesInEvent": null | int,
+    "minArticlesInEvent": null | int,
+    "maxArticlesInEvent": null | int,
 
     "$not": null | CombinedQuery | BaseQuery
 }
@@ -311,16 +311,16 @@ Using this language you can specify queries that are not possible to express usi
 A query that would return the list of articles that mention AI or deep learning or machine learning:
 ```
 {
-        "$query": {
-                "$or": [
-                        { "conceptUri": "http://en.wikipedia.org/wiki/Artificial_Intelligence" },
-                        {
-                                "keyword": {
-                                        $or: [ "deep learning", "machine learning" ]
-                                }
-                        }
-                ]
-        }
+    "$query": {
+        "$or": [
+            { "conceptUri": "http://en.wikipedia.org/wiki/Artificial_Intelligence" },
+            {
+                "keyword": {
+                    $or: [ "deep learning", "machine learning" ]
+                }
+            }
+        ]
+    }
 }
 ```
 
@@ -328,23 +328,23 @@ A query that would return the list of politics related articles about Donald Tru
 
 ```
 {
-        "$query": {
-                "$or": [
-                        {
-                                "conceptUri": {
-                                        "$or": [
-                                                "http://en.wikipedia.org/wiki/Donald_Trump",
-                                                "http://en.wikipedia.org/wiki/Hillary_Rodham_Clinton"
-                                        ]
-                                },
-                                "categoryUri": "dmoz/Society/Politics"
-                        },
-                        {
-                                "conceptUri": "http://en.wikipedia.org/wiki/Elon_Musk",
-                                "categoryUri": "dmoz/Business"
-                        }
-                ]
-        }
+    "$query": {
+        "$or": [
+            {
+                "conceptUri": {
+                    "$or": [
+                        "http://en.wikipedia.org/wiki/Donald_Trump",
+                        "http://en.wikipedia.org/wiki/Hillary_Rodham_Clinton"
+                    ]
+                },
+                "categoryUri": "dmoz/Society/Politics"
+            },
+            {
+                "conceptUri": "http://en.wikipedia.org/wiki/Elon_Musk",
+                "categoryUri": "dmoz/Business"
+            }
+        ]
+    }
 }
 ```
 
@@ -356,16 +356,16 @@ trumpUri = er.getConceptUri("Trump")
 obamaUri = er.getConceptUri("Obama")
 politicsUri = er.getCategoryUri("politics")
 cq = ComplexArticleQuery(
-        query = CombinedQuery.OR(
-                [
-                        BaseQuery(conceptUri = trumpUri),
-                        BaseQuery(categoryUri = politicsUri)
-                ],
-                exclude = CombinedQuery.OR([
-                        BaseQuery(dateStart = "2017-02-01", dateEnd = "2017-02-28"),
-                        BaseQuery(conceptUri = obamaUri)])
-                )
+    query = CombinedQuery.OR(
+        [
+            BaseQuery(conceptUri = trumpUri),
+            BaseQuery(categoryUri = politicsUri)
+        ],
+        exclude = CombinedQuery.OR([
+            BaseQuery(dateStart = "2017-02-01", dateEnd = "2017-02-28"),
+            BaseQuery(conceptUri = obamaUri)])
         )
+    )
 q = QueryArticles.initWithComplexQuery(cq)
 q.setRequestedResult(RequestArticlesInfo())
 res = self.er.execQuery(q)

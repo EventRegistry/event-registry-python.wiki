@@ -282,33 +282,33 @@ CombinedQuery ::=
 
 CombinedQuery ::=
 {
-	"$and": [ CombinedQuery | BaseQuery, ... ],
+    "$and": [ CombinedQuery | BaseQuery, ... ],
     "$not": null | CombinedQuery | BaseQuery
 }
 
 BaseQuery ::=
 {
-	"conceptUri": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
-	"keyword": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
-	"categoryUri": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
+    "conceptUri": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
+    "keyword": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
+    "categoryUri": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
     "lang": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
 
-	"sourceUri": null | string | { "$or": [ string, ... ]},
-	"sourceLocationUri": null | string | { "$or": [ string, ... ]},
+    "sourceUri": null | string | { "$or": [ string, ... ]},
+    "sourceLocationUri": null | string | { "$or": [ string, ... ]},
     "sourceGroupUri": null | string | { "$or": [ string, ... ]},
 
-	"locationUri": null | string | { "$or": [ string, ... ]},
+    "locationUri": null | string | { "$or": [ string, ... ]},
 
-	"dateStart": null | string,
-	"dateEnd": null | string,
-	"dateMention": null | [string, ...],
+    "dateStart": null | string,
+    "dateEnd": null | string,
+    "dateMention": null | [string, ...],
 
     "keywordLoc": null | "body" | "title" | "title,body",
 
-	"minArticlesInEvent": null | int,
-	"maxArticlesInEvent": null | int,
+    "minArticlesInEvent": null | int,
+    "maxArticlesInEvent": null | int,
 
-    "$not": null | CombinedQuery | BaseQuery
+"$not": null | CombinedQuery | BaseQuery
 }
 ```
 
@@ -319,29 +319,29 @@ Using this language you can specify queries that are not possible to express usi
 A query that would return the list of events that are about Twitter or have been covered by Techcrunch or Arstechnica.
 ```
 {
-        "$query": {
-                "$or": [
-                        { "conceptUri": "http://en.wikipedia.org/wiki/Twitter" },
-                        { "sourceUri": { "$or": ["techcrunch.com", "arstechnica.com"] } }
-                ]
-        }
+    "$query": {
+        "$or": [
+            { "conceptUri": "http://en.wikipedia.org/wiki/Twitter" },
+            { "sourceUri": { "$or": ["techcrunch.com", "arstechnica.com"] } }
+        ]
+    }
 }
 ```
 
 A query that finds events that happened in London or Berlin and were not reported in Arabic or Spanish language:
 ```
 {
-        "$query": {
-                "locationUri": [
-                        "http://en.wikipedia.org/wiki/London",
-                        "http://en.wikipedia.org/wiki/Berlin"
-                ],
-                "$not": {
-                        "lang": {
-                                "$or": ["ara", "spa"]
-                        }
-                }
+    "$query": {
+        "locationUri": [
+            "http://en.wikipedia.org/wiki/London",
+            "http://en.wikipedia.org/wiki/Berlin"
+        ],
+        "$not": {
+            "lang": {
+                "$or": ["ara", "spa"]
+            }
         }
+    }
 }
 ```
 
@@ -353,15 +353,15 @@ trumpUri = er.getConceptUri("Trump")
 obamaUri = er.getConceptUri("Obama")
 politicsUri = er.getCategoryUri("politics")
 cq = ComplexEventQuery(
-        CombinedQuery.OR(
-                [
-                        BaseQuery(conceptUri = trumpUri),
-                        BaseQuery(categoryUri = politicsUri)
-                ],
-                exclude = CombinedQuery.OR([
-                        BaseQuery(dateStart = "2017-02-01", dateEnd = "2017-02-28"),
-                        BaseQuery(conceptUri = obamaUri)])
-        ))
+    CombinedQuery.OR(
+        [
+            BaseQuery(conceptUri = trumpUri),
+            BaseQuery(categoryUri = politicsUri)
+        ],
+        exclude = CombinedQuery.OR([
+            BaseQuery(dateStart = "2017-02-01", dateEnd = "2017-02-28"),
+            BaseQuery(conceptUri = obamaUri)])
+    ))
 q = QueryEvents.initWithComplexQuery(cq)
 q.setRequestedResult(RequestEventsInfo())
 res = self.er.execQuery(q)
