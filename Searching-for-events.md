@@ -271,19 +271,19 @@ For many users, simply providing a list of concepts, keywords, sources etc. is n
 ```
 ComplexEventQuery ::=
 {
-        "$query": CombinedQuery | BaseQuery,
+    "$query": CombinedQuery | BaseQuery,
 }
 
 CombinedQuery ::=
 {
-        "$or": [ CombinedQuery | BaseQuery, ... ],
-        "$not": null | CombinedQuery | BaseQuery
+    "$or": [ CombinedQuery | BaseQuery, ... ],
+    "$not": null | CombinedQuery | BaseQuery
 }
 
 CombinedQuery ::=
 {
 	"$and": [ CombinedQuery | BaseQuery, ... ],
-        "$not": null | CombinedQuery | BaseQuery
+    "$not": null | CombinedQuery | BaseQuery
 }
 
 BaseQuery ::=
@@ -291,24 +291,24 @@ BaseQuery ::=
 	"conceptUri": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
 	"keyword": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
 	"categoryUri": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
-        "lang": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
+    "lang": null | string | { "$or": [ string, ... ]} | { "$and": [ string, ... ]},
 
 	"sourceUri": null | string | { "$or": [ string, ... ]},
 	"sourceLocationUri": null | string | { "$or": [ string, ... ]},
-        "sourceGroupUri": null | string | { "$or": [ string, ... ]},
+    "sourceGroupUri": null | string | { "$or": [ string, ... ]},
 
 	"locationUri": null | string | { "$or": [ string, ... ]},
 
-	"startDate": null | string,
-	"endDate": null | string,
+	"dateStart": null | string,
+	"dateEnd": null | string,
 	"dateMention": null | [string, ...],
 
-        "keywordLoc": null | "body" | "title" | "title,body",
+    "keywordLoc": null | "body" | "title" | "title,body",
 
 	"minArticlesInEvent": null | int,
 	"maxArticlesInEvent": null | int,
 
-        "$not": null | CombinedQuery | BaseQuery
+    "$not": null | CombinedQuery | BaseQuery
 }
 ```
 
