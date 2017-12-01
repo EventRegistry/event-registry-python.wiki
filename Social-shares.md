@@ -1,6 +1,6 @@
 ## Shares of articles/events in social media
 
-In Event Registry we also store information how much individual articles are being shared on social networks, such as Facebook and Twitter. When requesting article information, you can set the `socialScore = True` flag in `ArticleInfoFlags` and the resulting articles will contain information about the number of shares of the article.
+In Event Registry we also store information how much individual articles are being shared on social networks, such as Facebook and LinkedIn, Google Plus and others. When requesting article information, you can set the `socialScore = True` flag in `ArticleInfoFlags` and the resulting articles will contain information about the number of shares of the article.
 
 An example where articles about Apple with the most shares on social media would be:
 
@@ -38,7 +38,7 @@ The results in `ret` are partially shown below. The shares on Facebook and Twitt
                     "facebook": 4,
                     "twitter": 44576
                 },
-                //
+                // ...
             }
         ],
     ...

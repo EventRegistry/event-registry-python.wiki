@@ -1,5 +1,83 @@
 When making queries in Event Registry, there are different data types that are returned as json objects, such as information about an event, article, concept, category, etc. The amount of details returned for each data type depends on the provided flags specified in the [ReturnInfo class instance](ReturnInfo-class). Below we will provide data models for common data types together with all possible fields.
 
+
+## Article data model
+
+Available details about an article.
+
+```javascript
+{
+    // article's URI (newsfeed id)
+    "uri": "143701955",
+    // web url
+    "url": "http://www.Newsmax.com/Newsfront/obama-staff-veterans-revamp/2013/12/18/id/542478",
+    // article's title
+    "title": "Desperate Obama Tries to Reset Agenda with New Staff",
+    // article's full body
+    "body": "Highlight the link and press CTRL/Command + C to copy the link to your clipboard.\n As Phil Schiliro arrived at his first meeting last ...",
+    // date and time of publishing
+    "date": "2013-12-18",
+    "time": "11:40:00",
+    "datetime": "2013-12-18T11:40:00Z",
+    // sentiment of the article (can be null if value is not set)
+    "sentiment": -0.2,
+    // event URI to which the article is assigned to (if any)
+    "eventUri": "20588",
+    // cluster/story URI to which the article is assigned to (if any)
+    "storyUri": "850f305d-14db-4c75-b547-79470a557ea3-4134",
+    "source": {
+        // details about the news source (see Source data model)
+    },
+    "categories": [
+        // list of categories (see Category data model)
+    ],
+    "concepts": [
+        // list of concepts (see Concept data model)
+    ],
+    "links": [
+        "https://techcrunch.com/2017/11/29/coinbase-internal-revenue-service-taxation/",
+        ...
+    ],
+    "videos": [
+        {
+            "uri": "https://www.youtube.com/embed/Phtb6nZWiW0",
+            "label": "GoPro on a Cat Left Home Alone"
+        },
+        ...
+    ],
+    // article's image
+    "image": "https://cdn.arstechnica.net/wp-content/uploads/2013/07/you-slow.jpg",
+    // if an article is a duplicate, this list will contain them
+    "duplicateList": [],
+    // dates that were extracted from the article
+    "extractedDates": [
+        {
+            "amb": false,               // ambiguous?
+            "date": "2013-12-03",       // normalized date
+            "dateEnd": "2013-12-08",
+            "detectedDate": "Dec. 3-8", // detected string
+            "imp": true,                // was the year value imputed?
+            "posInText": 6164,          // location in text
+            "textSnippet": "ublican attacks.  A Dec. 3-8 poll of 86 competit"
+        },
+        // remaining list of extracted dates
+    ],
+    "id": "565",                // internal ER id - do not use!
+    "isDuplicate": false,       // is article a duplicate of another article?
+    "lang": "eng",              // language of the article
+    "location": null,           // was there explicit location extracted from dateline?
+    "originalArticle": null,    // if this is a duplicate, this would be original article's object
+    "sim": 0.3906,              // cosine similarity of the article to the centroid of the story
+    "shares": {
+        "facebook": 1,          // number of shares on Facebook
+        "twitter": 17,          // number of shares on Twitter
+        "googlePlus": 5,        // shares on Google Plus
+        "pinterest:" 2,         // shares on Pinterest
+        "linkedIn": 1           // shares on LinkedIn
+    }
+}
+```
+
 ## Event data model
 
 Available details about an event.
@@ -84,81 +162,8 @@ Available details about an event.
     "stories": [
         // list of clusters reporting about the event
     ],
-    "details": {
-        "geoSpread": 15.32
-    },
     // if event is provided as a result of a query, wgt represent relevance to the query (in range 0-100)
     "wgt": 98
-}
-```
-
-## Article data model
-
-Available details about an article.
-
-```javascript
-{
-    // article's URI (newsfeed id)
-    "uri": "143701955",
-    // web url
-    "url": "http://www.Newsmax.com/Newsfront/obama-staff-veterans-revamp/2013/12/18/id/542478",
-    // article's title
-    "title": "Desperate Obama Tries to Reset Agenda with New Staff",
-    // article's full body
-    "body": "Highlight the link and press CTRL/Command + C to copy the link to your clipboard.\n As Phil Schiliro arrived at his first meeting last ...",
-    // date and time of publishing
-    "date": "2013-12-18",
-    "time": "11:40:00",
-    // event URI to which the article is assigned to (if any)
-    "eventUri": "20588",
-    // cluster/story URI to which the article is assigned to (if any)
-    "storyUri": "850f305d-14db-4c75-b547-79470a557ea3-4134",
-    "source": {
-        // details about the news source (see Source data model)
-    },
-    "categories": [
-        // list of categories (see Category data model)
-    ],
-    "concepts": [
-        // list of concepts (see Concept data model)
-    ],
-    "videos": [
-        {
-            "uri": "https://www.youtube.com/embed/Phtb6nZWiW0",
-            "label": "GoPro on a Cat Left Home Alone"
-        },
-        ...
-    ]
-    // if an article is a duplicate, this list will contain them
-    "duplicateList": [],
-    // dates that were extracted from the article
-    "extractedDates": [
-        {
-            "amb": false,               // ambiguous?
-            "date": "2013-12-03",       // normalized date
-            "dateEnd": "2013-12-08",
-            "detectedDate": "Dec. 3-8", // detected string
-            "imp": true,                // was the year value imputed?
-            "posInText": 6164,          // location in text
-            "textSnippet": "ublican attacks.  A Dec. 3-8 poll of 86 competit"
-        },
-        // remaining list of extracted dates
-    ],
-    "id": "565",                // internal ER id
-    "image": null,              // article's image
-    "isDuplicate": false,       // is article a duplicate of another article?
-    "lang": "eng",              // language of the article
-    "location": null,           // was there explicit location extracted from dateline?
-    "originalArticle": null,    // if this is a duplicate, this would be original article's object
-    "sim": 0.3906,              // cosine similarity of the article to the centroid of the story
-    "shares": {
-        "facebook": 1,          // number of shares on Facebook
-        "twitter": 17,          // number of shares on Twitter
-        "googlePlus": 5,        // shares on Google Plus
-        "pinterest:" 2,         // shares on Pinterest
-        "linkedIn": 1           // shares on LinkedIn
-    },
-    "details": {},
 }
 ```
 
@@ -173,8 +178,6 @@ Events and articles can be associated with a list of concepts. For each concept,
     "uri": "http://en.wikipedia.org/wiki/United_States",
     // concept type - person, loc, org or wiki
     "type": "loc",
-    // internal ER id
-    "id": "233",
     // image of the concept
     "image": "http://upload.wikimedia.org/wikipedia/commons/thumb/0/03/USA-satellite.jpg/1280px-USA-satellite.jpg",
     // concept labels in requested languages
@@ -259,7 +262,8 @@ Events and articles can be associated with a list of concepts. For each concept,
     },
     // textual description of the concept
     "description": "<p>The United States of America (USA), commonly referred to as the United States (U.S.), America, and sometimes the States, is a federal republic consisting of 50 states, 16 territories, and a federal district. The 48 contiguous states and Washington, D.C., are in central North America between Canada and Mexico. The state of Alaska is located in the northwestern part of North America and the state of Hawaii is an archipelago in the mid-Pacific.</p>",
-    "details": {}
+    // internal ER id - do not use
+    "id": "233"
 }
 ```
 
@@ -277,8 +281,6 @@ Articles and events are associated with one or more categories. Here are the pos
     "label": "Society/Issues/Warfare_and_Conflict",
     // URIs of children categories
     "childrenUris": [],
-    // internal ER id
-    "id": 283,
     // how much was the category trending in the last days
     "trendingHistory": {
         "latestArticleTimestamp": "2016-03-17 03:44:00",
@@ -322,7 +324,9 @@ Articles and events are associated with one or more categories. Here are the pos
             "score": -3.386597994967876,
             "testPopFq": 5785
         }
-    }
+    },
+    // internal ER id - do not use!
+    "id": 283
 }
 ```
 
@@ -333,18 +337,16 @@ News articles are associated with a news source. Below is the available informat
 ```javascript
 {
     // URI of the news source
-    "uri": "www.bbc.co.uk"
+    "uri": "bbc.co.uk"
     // title
     "title": "BBC News",
     // total nr. of articles from this source
     "articleCount": 266228,
     "description": "",
-    // meta-info about the source
-    "details": {
+    // social media accounts of the media
+    "socialMedia": {
         "twitter": "BBCNews"
     },
-    // internal ER id
-    "id": "1017",
     "ranking": {
           "importanceRank": 23,         // importance of the source (in range 0-100, low value -> high importance)
           "alexaGlobalRank": 123412,    // global ranking of the website based on Amazon Alexa
@@ -384,6 +386,8 @@ News articles are associated with a news source. Below is the available informat
     "sourceGroup": [],
     // source images
     "image": "http://www.some-larger-logo-for-the-source.png",
-    "thumbImage": "http://www.some-small-logo-for-the-source.png"
+    "thumbImage": "http://www.some-small-logo-for-the-source.png",
+    // internal ER id - do not use
+    "id": "1017"
 }
 ```

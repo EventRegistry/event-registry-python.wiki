@@ -87,4 +87,4 @@ Depending on your interest and existing knowledge of the `eventregistry` package
 
 ## Data access and usage restrictions
 
-Access to the data in Event Registry depends on your account. If you are a free user without a paid license, you can perform a limited number of daily requests and are allowed to use a limited set of functionalities. Once your daily limit of requests is achieved, no more requests can be made that day. The daily counts are restarted each day at midnight CET time. The users without a paid license are also not allowed to use the obtained data for commercial purposes (see the details on our [Terms of Service page](http://eventregistry.org/terms)). In order to discuss pricing options, contact us at gregor@eventregistry.org.
+Event Registry is a commerical service but it allows also unsubscribed users to perform a certain number of operations. Free users are not allowed to use the obtained data for any commercial purposes (see the details on our [Terms of Service page](http://eventregistry.org/terms)). In order to avoid these restrictions please contact us about the [available plans](http://eventregistry.org/pricing).

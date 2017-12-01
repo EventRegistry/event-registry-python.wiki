@@ -6,10 +6,10 @@ er = EventRegistry(apiKey = YOUR_API_KEY)
 ```
 
 The constructor accepts several relevant parameters, that you can modify:
-* `apiKey` [default: None]. The API key for your account that should be used when making the requests. If API key is not provided, we will try to load the key from the `settings.json` file. See the [Authorization](#authorization) section to see how to obtain the API key and how to use the ´settings.json´ file.
+* `apiKey` [default: None]. The API key for your account that should be used when making the requests. If API key is not provided, we will try to load the key from the `settings.json` file. See the [Authorization](#authorization) section to see how to obtain the API key and how to use the `settings.json` file.
 * `host` [default: "http://eventregistry.org"]. The URL where the Event Registry is available. When testing some new features, you might need to specify a different URL.
 * `logging` [default: False]. Should the executed web requests be logged in the requests_log.txt file in the package directory?
-* `minDelayBetweenRequests` [default: 0.5]. What should be the minimum delay in seconds between two requests sent to Event Registry. Remember that each user has a daily request limit so don't spend the requests too fast.
+* `minDelayBetweenRequests` [default: 0.5]. What should be the minimum delay in seconds between two requests sent to Event Registry. If a user will be sending requests too often, his/her account might get temporarily disabled.
 * `repeatFailedRequestCount` [default: -1]. In case a request fails (for example, timeout), how many times should it be repeated before giving up. Use -1 to repeat indefinitely.
 * `settingsFName` [default: None]. If provided it should be a full path to 'settings.json' file where apiKey an/or host can be loaded from. If `None`, we will look for the settings file in the eventregistry module folder.
 
@@ -17,9 +17,9 @@ The constructor accepts several relevant parameters, that you can modify:
 
 When accessing data in Event Registry you have to specify an API key so that we know how many requests you have made. To obtain the API key, you have to first [register for an account](http://eventregistry.org/register) (registration is free). Once you activate your account and login to ER, visit your [profile page](http://eventregistry.org/me?tab=settings) where you can find you API key.
 
-Since you will likely create multiple instances of Event Registry class in your various scripts, it makes sense that you don't specify the `apiKey` parameter explicitly each time in case you decide to generate a new key. To avoid having to specify the `apiKey` you can also create a `settings.json` file in the `eventregistry` package directory. The content of the file should be a simple JSON object:
+Since you will likely create multiple instances of Event Registry class in your various scripts, it makes sense that you don't specify the `apiKey` parameter explicitly each time in case you decide to generate a new key. To avoid having to specify the `apiKey` in your scripts you can also create a `settings.json` file in the `eventregistry` package directory. The content of the file should be a simple JSON object:
 
-```json
+```javascript
 {
 	"apiKey": YOUR_API_KEY
 }
@@ -32,7 +32,7 @@ Since you will likely create multiple instances of Event Registry class in your 
 ```
 EventRegistry.execQuery(query)
 ```
-This is the method that you will use the most since it is used for executing all types of queries (e.g `QueryEvents`, `QueryArticles`, `GetCounts`, ...). The returned JSON object will be parsed into a Python object.
+This is the method that you will use the most since it is used for executing all types of queries (e.g `QueryEvents`, `QueryArticles`, `GetCounts`, ...). The method returns data as a Python object.
 
 ## Autosuggestion methods
 
@@ -55,7 +55,7 @@ EventRegistry.suggestConcepts(prefix,
 Example:
 
     >>>er.suggestConcepts("obama", lang = "eng", conceptLang= ["deu", "eng"], sources = "person")
-```json
+```javascript
 [
     {
         "id": "18952",
