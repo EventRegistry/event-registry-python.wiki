@@ -8,6 +8,9 @@
 [Data models for returned information](Data-models)  
 [Finding concepts for keywords](Finding-concepts-for-keywords)  
 
+**Text analytics**  
+[Semantic annotation, categorization, sentiment](Text-analytics)
+
 **Searching**  
 [Searching for events](Searching-for-events)  
 [Searching for articles](Searching-for-articles)  
