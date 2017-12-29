@@ -29,34 +29,42 @@ ArticleInfoFlags(bodyLen = -1,
     basicInfo = True,
     title = True,
     body = True,
+    url = True,
     eventUri = True,
     concepts = False,
-    storyUri = False,
+    categories = False,
+    links = False,
+    videos = False,
+    image = False,
+    socailScore = False,
+    sentiment = False,
+    location = False,
+    dates = False,
+    extractedDates = False,
     duplicateList = False,
     originalArticle = False,
-    categories = False,
-    location = False,
-    image = False,
-    extractedDates = False,
-    shares = False,
-    details = False)
+    storyUri = False)
 ```
 
 * `bodyLen`: determines the maximum length of the article body (use -1 for full body (default), 0 for empty)
 * `basicInfo`: core article information
 * `title`: article title
 * `body`: article body
+* `url`: article URL
 * `eventUri`: uri of the event to which the article belongs
 * `concepts`: the list of concepts mentioned in the article. Properties are set by `ConceptInfoFlags()`.
-* `storyUri`: uri of the story (cluster) to which the article belongs
+* `categories`: the list of categories assigned to the article. Properties are set by `CategoryInfoFlags()`.
+* `links`: links identified in the news article
+* `videos`: urls to the videos idnetified in the article
+* `image`: url to the image associated with the article
+* `socialScore`: information about the number of times the article was shared on different social media
+* `sentiment`: article sentiment
+* `location`: the geographic location that the event mentioned in the article is about. Properties are set by `LocationInfoFlags()`.
+* `dates`: different dates associated with the crawling of the news article
+* `extractedDates`: the list of dates found mentioned in the article
 * `duplicateList`: the list of articles that are a copy of this article. Properties are set by `ArticleInfoFlags()`.
 * `originalArticle`: if the article is a duplicate, this will provide information about the original article. Properties are set by `ArticleInfoFlags()`.
-* `categories`: the list of categories assigned to the article. Properties are set by `CategoryInfoFlags()`.
-* `location`: the geographic location that the event mentioned in the article is about. Properties are set by `LocationInfoFlags()`.
-* `image`: url to the image associated with the article
-* `extractedDates`: the list of dates found mentioned in the article
-* `shares`: information about the number of times the article was shared on different social media
-* `details`: potential additional details
+* `storyUri`: uri of the story (cluster) to which the article belongs
 
 
 ## EventInfoFlags
@@ -74,7 +82,6 @@ EventInfoFlags(title = True,
     commonDates = False,
     stories = False,
     socialScore = False,
-    details = False,
     imageCount = 0)
 ```
 
@@ -102,8 +109,8 @@ SourceInfoFlags(title = True,
     ranking = False,
     image = False,
     articleCount = False,
-    sourceGroups = False,
-    details = False)
+    socialMedia = False,
+    sourceGroups = False)
 ```
 
 * `title`: title of the news source
@@ -112,6 +119,7 @@ SourceInfoFlags(title = True,
 * `ranking`: obtain various rankings of the news source
 * `image`: image and thumb image for the news source
 * `articleCount`: the number of articles from this news source that are stored in Event Registry
+* `socialMedia`: social media accounts for the news source
 * `sourceGroups`: source groups to which the source belongs
 
 
@@ -124,7 +132,6 @@ CategoryInfoFlags(parentUri = False,
     childrenUris = False,
     trendingScore = False,
     trendingHistory = False,
-    details = False,
     trendingSource = "news")
 ```
 
@@ -146,7 +153,6 @@ ConceptInfoFlags(type = "concepts",
     synonyms = False,
     image = False,
     description = False,
-    details = False,
     conceptClassMembership = False,
     conceptClassMembershipFull = False,
     trendingScore = False,
@@ -203,13 +209,11 @@ Specifies what information about a concept class should be returned by the API c
 
 ```python
 ConceptClassInfoFlags(parentLabels = True,
-    concepts = False,
-    details = False)
+    concepts = False)
 ```
 
 * `parentLabels`: return the list of labels of the parent concept classes
 * `concepts`: return the list of concepts assigned to the concept class
-* `details`: return additional details about the concept class
 
 
 ## ConceptFolderInfoFlags
@@ -218,12 +222,10 @@ Specifies what information about a concept folder should be returned by the API 
 
 ```python
 ConceptFolderInfoFlags(definition = False,
-    owner = False,
-    details = False)
+    owner = False)
 ```
 * `definition`: return the complete definition of the concept folder
 * `owner`: return information about the owner of the concept folder
-* `details`: return additional details about the concept folder
 
 
 ## StoryInfoFlags
@@ -241,7 +243,6 @@ StoryInfoFlags(basicStats = True,
     medoidArticle = False,
     commonDates = False,
     socialScore = False,
-    details = False,
     imageCount = 0)
 ```
 
