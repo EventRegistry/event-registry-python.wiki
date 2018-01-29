@@ -32,13 +32,14 @@ When making queries to Event Registry you will have to use an API key that you c
 
 ## Three simple examples to make you interested
 
-**Print a list of recently added articles mentioning George Clooney**
+**Print a list of recently added articles mentioning phrases "George Clooney" or "Sandra Bullock"**
 
 ```python
 from eventregistry import *
 er = EventRegistry(apiKey = YOUR_API_KEY)
-q = QueryArticlesIter(conceptUri = er.getConceptUri("George Clooney"))
-for art in q.execQuery(er, sortBy = "date"):
+q = QueryArticlesIter(keywords = QueryItems.OR(["George Clooney", "Sandra Bullock"]))
+# obtain at most 500 newest articles
+for art in q.execQuery(er, sortBy = "date", maxItems = 500):
     print art
 ```
 
@@ -47,10 +48,25 @@ for art in q.execQuery(er, sortBy = "date"):
 ```python
 from eventregistry import *
 er = EventRegistry(apiKey = YOUR_API_KEY)
-q = QueryEvents()
-q.addConcept(er.getConceptUri("Star Wars"))
-q.addRequestedResult(RequestEventsInfo(sortBy = "date", count=10))   # return event details for last 10 events
+q = QueryEvents(keywords = "Star Wars")
+q.setRequestedResult(RequestEventsInfo(sortBy = "date", count = 50))   # request event details for latest 50 events
+# get the full list of 50 events at once
 print er.execQuery(q)
+```
+
+**Search for articles that (a) mention immigration, (b) are related to business, and (c) were published by news sources located in New York City**
+
+```python
+from eventregistry import *
+er = EventRegistry(apiKey = YOUR_API_KEY)
+q = QueryArticlesIter(
+    # here we don't use keywords so we will also get articles that mention immigration using various synonyms
+    conceptUri = er.getConceptUri("immigration"),
+    categoryUri = er.getCategoryUri("business"),
+    sourceLocationUri = er.getLocationUri("New York City"))
+# obtain at most 500 newest articles
+for art in q.execQuery(er, sortBy = "socialScore", maxItems = 500):
+    print art
 ```
 
 **What are the currently trending topics**

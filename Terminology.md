@@ -12,6 +12,8 @@ As mentioned, concepts are assigned to articles, stories and events. A concept i
 
 Available information that can be provided about a concept is described in the [Concept data model page](Data-models#concept-data-model).
 
+In order to get concept's URI for a given label, you can use the utility method `EventRegistry.getConceptUri()`. In case the method returns `None` you have to perform the search using the label as a keyword.
+
 ## Category
 
 Event Registry uses a taxonomy of categories from [DMOZ](http://www.dmoz.org/). The DMOZ taxonomy has over 1 million categories organized into several levels. In Event Registry we use only the top 3 levels of taxonomy which amounts to about 50.000 categories. Each category has a unique identified (URI) that can be used when querying. Available information that can be provided about a category is described in the [Category data model page](Data-models#category-data-model).
