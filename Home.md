@@ -30,7 +30,7 @@ As features are added to the package you will need at some point to update it. I
 
 When making queries to Event Registry you will have to use an API key that you can obtain for free. The details how to obtain and use the key are described in the [Authorization](EventRegistry-class#authorization) section.
 
-## Three simple examples to make you interested
+## Four simple examples to get you interested
 
 **Print a list of recently added articles mentioning phrases "George Clooney" or "Sandra Bullock"**
 
@@ -64,7 +64,7 @@ q = QueryArticlesIter(
     conceptUri = er.getConceptUri("immigration"),
     categoryUri = er.getCategoryUri("business"),
     sourceLocationUri = er.getLocationUri("New York City"))
-# obtain at most 500 newest articles
+# obtain 500 articles that have were shared the most on social media (Facebook, G+, LinkedIn, ...)
 for art in q.execQuery(er, sortBy = "socialScore", maxItems = 500):
     print art
 ```
