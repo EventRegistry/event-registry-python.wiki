@@ -252,6 +252,25 @@ RequestArticlesConceptTrends(conceptCount = 10,
 `RequestArticlesDateMentionAggr` provides information about the dates that have been found mentioned in the resulting articles.
 
 
+**RequestArticlesRecentActivity**
+
+```python
+RequestArticlesRecentActivity(maxArticleCount = 100,
+        updatesAfterTm = None,
+        updatesAfterMinsAgo = None,
+        lang = None,
+        mandatorySourceLocation = False,
+        returnInfo = ReturnInfo())
+```
+
+`RequestArticlesRecentActivity` is to be used to get the articles that match the particular set of search conditions and were added to Event Registry after the specified time.
+* `maxArticleCount`: maximum number of articles to return (max 2000). If more than 100 articles are requested then the correspondingly higher number of tokens will be used with a single call
+* `updatesAfterTm`: starting time after which the resulting articles should be imported into Event Registry. Specify a datetime instance or a string in format 'YYYY-MM-DDTHH:MM:SS.SSSS' that represents time in ISO format. When making consecutive calls, you can use value `currTime` returned from a previous call.
+* `lang`: limit resulting articles to the single language or a list of valid languages.
+* `mandatorySourceLocation`: should we return just the articles that have a known source location?
+* `returnInfo`: the details about the types of return data to include. See [details](ReturnInfo-class).
+
+
 ## Advanced query language
 
 For many users, simply providing a list of concepts, keywords, sources etc. is not sufficient and a more complex way of specifying a query is required. For such purposes we provide a query language where conditions can be specified in particular JSON object, that resembles the query language used by the MongoDB. The grammar for the language is as follows:
@@ -261,9 +280,12 @@ ComplexArticleQuery ::=
 {
     "$query": CombinedQuery | BaseQuery,
 
-    "isDuplicateFilter": null | "keepAll" | "skipDuplicates" | "keepOnlyDuplicates",
-    "hasDuplicateFilter": null | "keepAll" | "skipHasDuplicates" | "keepOnlyHasDuplicates",
-    "eventFilter": null | "keepAll" | "skipArticlesWithoutEvent" | "keepOnlyArticlesWithoutEvent"
+    "$filter": {
+        "dataType": null | "news" | "blogs" | "pr" | ["news", ...]
+        "isDuplicate": null | "keepAll" | "skipDuplicates" | "keepOnlyDuplicates",
+        "hasDuplicate": null | "keepAll" | "skipHasDuplicates" | "keepOnlyHasDuplicates",
+        "hasEvent": null | "keepAll" | "skipArticlesWithoutEvent" | "keepOnlyArticlesWithoutEvent"
+    }
 }
 
 CombinedQuery ::=
@@ -305,6 +327,8 @@ BaseQuery ::=
 ```
 
 Explanation: Each complex article query needs to be a JSON object that has a `$query` key. The `$query` key must contain another JSON object that should be parsable as a `CombinedQuery` or a `BaseQuery`. A `CombinedQuery` can be used to specify a list of conditions, where all (`$and`) or any (`$or`) conditions should hold. The `CombinedQuery` can also contain a `$not` key containing another `CombinedQuery` or `BaseQuery` defining the results that should be excluded from the results computed by the `$and` or `$or` conditions. The `BaseQuery` represents a JSON object with actual conditions to search for. These (positive) conditions can include concepts, keywords, categories, sources, etc to search for. If multiple conditions are specified, for example, a `conceptUri` as well as a `sourceUri`, then results will have to match all the conditions. The `BaseQuery` can also contain the `$not` key specifying results to exclude from the results matching the positive conditions of the `BaseQuery`. A `BaseQuery` containing only the `$not` key is not a valid query (since it has no positive conditions).
+
+The complex article query can also have a `$filter` object. It can contain information about wich data types to search for - `dataType` property - which can be a simple string value or an array of values. You can also specify what should happen with articles that are (a) duplicates of other articles, (b) were later copied by other sources, and (c) are describing an event.
 
 Using this language you can specify queries that are not possible to express using the constructor parameters in `QueryArticles` or `QueryArticlesIter`. Here are some examples of queries and what they would return:
 
