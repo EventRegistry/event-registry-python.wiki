@@ -266,6 +266,7 @@ RequestArticlesRecentActivity(maxArticleCount = 100,
 `RequestArticlesRecentActivity` is to be used to get the articles that match the particular set of search conditions and were added to Event Registry after the specified time.
 * `maxArticleCount`: maximum number of articles to return (max 2000). If more than 100 articles are requested then the correspondingly higher number of tokens will be used with a single call
 * `updatesAfterTm`: starting time after which the resulting articles should be imported into Event Registry. Specify a datetime instance or a string in format 'YYYY-MM-DDTHH:MM:SS.SSSS' that represents time in ISO format. When making consecutive calls, you can use value `currTime` returned from a previous call.
+* `updatesAfterMinsAgo`: instead of specifying the `updatesAfterTm` you can also simply ask to get content that was published after some minutes ago. You can use this is you are calling the API in regular time intervals.
 * `lang`: limit resulting articles to the single language or a list of valid languages.
 * `mandatorySourceLocation`: should we return just the articles that have a known source location?
 * `returnInfo`: the details about the types of return data to include. See [details](ReturnInfo-class).
