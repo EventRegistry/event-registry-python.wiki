@@ -62,7 +62,6 @@ Available details about an article.
         },
         // remaining list of extracted dates
     ],
-    "id": "565",                // internal ER id - do not use!
     "isDuplicate": false,       // is article a duplicate of another article?
     "lang": "eng",              // language of the article
     "location": null,           // was there explicit location extracted from dateline?
@@ -261,9 +260,7 @@ Events and articles can be associated with a list of concepts. For each concept,
         }
     },
     // textual description of the concept
-    "description": "<p>The United States of America (USA), commonly referred to as the United States (U.S.), America, and sometimes the States, is a federal republic consisting of 50 states, 16 territories, and a federal district. The 48 contiguous states and Washington, D.C., are in central North America between Canada and Mexico. The state of Alaska is located in the northwestern part of North America and the state of Hawaii is an archipelago in the mid-Pacific.</p>",
-    // internal ER id - do not use
-    "id": "233"
+    "description": "<p>The United States of America (USA), commonly referred to as the United States (U.S.), America, and sometimes the States, is a federal republic consisting of 50 states, 16 territories, and a federal district. The 48 contiguous states and Washington, D.C., are in central North America between Canada and Mexico. The state of Alaska is located in the northwestern part of North America and the state of Hawaii is an archipelago in the mid-Pacific.</p>"    
 }
 ```
 
@@ -324,9 +321,7 @@ Articles and events are associated with one or more categories. Here are the pos
             "score": -3.386597994967876,
             "testPopFq": 5785
         }
-    },
-    // internal ER id - do not use!
-    "id": 283
+    }
 }
 ```
 
@@ -386,8 +381,6 @@ News articles are associated with a news source. Below is the available informat
     "sourceGroup": [],
     // source images
     "image": "http://www.some-larger-logo-for-the-source.png",
-    "thumbImage": "http://www.some-small-logo-for-the-source.png",
-    // internal ER id - do not use
-    "id": "1017"
+    "thumbImage": "http://www.some-small-logo-for-the-source.png"
 }
 ```
