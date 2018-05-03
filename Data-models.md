@@ -7,7 +7,7 @@ Available details about an article.
 
 ```javascript
 {
-    // article's URI (newsfeed id)
+    // article's URI (unique article's ID - not necessarily a number)
     "uri": "143701955",
     // web url
     "url": "http://www.Newsmax.com/Newsfront/obama-staff-veterans-revamp/2013/12/18/id/542478",
