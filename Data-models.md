@@ -18,7 +18,9 @@ Available details about an article.
     // date and time of publishing
     "date": "2013-12-18",
     "time": "11:40:00",
-    "datetime": "2013-12-18T11:40:00Z",
+    "dateTime": "2013-12-18T11:40:00Z",
+    // type of the article (news, blog, pr)
+    "dataType": "news",
     // sentiment of the article (can be null if value is not set)
     "sentiment": -0.2,
     // event URI to which the article is assigned to (if any)
