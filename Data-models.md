@@ -71,7 +71,6 @@ Available details about an article.
     "sim": 0.3906,              // cosine similarity of the article to the centroid of the story
     "shares": {
         "facebook": 1,          // number of shares on Facebook
-        "twitter": 17,          // number of shares on Twitter
         "googlePlus": 5,        // shares on Google Plus
         "pinterest:" 2,         // shares on Pinterest
         "linkedIn": 1           // shares on LinkedIn
