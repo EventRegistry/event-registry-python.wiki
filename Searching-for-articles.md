@@ -35,6 +35,7 @@ QueryArticlesIter(keywords = None,
         dateEnd = None,
         dateMentionStart = None,
         dateMentionEnd = None,
+        keywordsLoc = "body",
         ignoreKeywords = None,
         ignoreConceptUri = None,
         ignoreCategoryUri = None,
@@ -43,8 +44,11 @@ QueryArticlesIter(keywords = None,
         ignoreSourceGroupUri = None,
         ignoreLocationUri = None,
         ignoreLang = None,
-        keywordsLoc = "body"
         ignoreKeywordsLoc = "body",
+        isDuplicateFilter = "keepAll",
+        hasDuplicateFilter = "keepAll",
+        eventFilter = "keepAll",
+        dataType = "news",
         requestedResult = None)
 ```
 
@@ -62,6 +66,7 @@ The parameters for which you don't specify a value will be ignored. In order for
 * `dateEnd`: find articles that occured before or on dateEnd. Date should be provided in YYYY-MM-DD format, `datetime.time` or `datetime.datetime`.
 * `dateMentionStart`: find articles that explicitly mention a date that is equal or greater than `dateMentionStart`.
 * `dateMentionEnd`: find articles that explicitly mention a date that is lower or equal to `dateMentionEnd`.
+* `keywordsLoc`: where should we look when searching using the keywords provided by `keywords` parameter. "body" (default), "title", or "body,title"
 * `ignoreKeywords`: ignore articles that mention the provided keywords. Specify value as string or list in `QueryItems.OR()` or `QueryItems.AND()`.
 * `ignoreConceptUri`: ignore articles that mention the provided concepts. Specify value as string or list in `QueryItems.OR()` or `QueryItems.AND()`.
 * `ignoreCategoryUri`: ignore articles that are about the provided set of categories. Specify value as string or list in `QueryItems.OR()` or `QueryItems.AND()`.
@@ -70,11 +75,32 @@ The parameters for which you don't specify a value will be ignored. In order for
 * `ignoreSourceGroupUri`: ignore articles which have been written by the news sources assigned to the specified source groups. Specify value as string or list in `QueryItems.OR()`.
 * `ignoreLocationUri`: ignore articles that occured in any of the provided locations. A location can be a city or a place. Specify value as string or list in `QueryItems.OR()`.
 * `ignoreLang`: ignore articles that are written in *any* of the provided languages
-* `keywordsLoc`: where should we look when searching using the keywords provided by `keywords` parameter. "body" (default), "title", or "body,title"
 * `ignoreKeywordsLoc`: where should we look when data should be used when searching using the keywords provided by `ignoreKeywords` parameter. "body" (default), "title", or "body,title"
+* `isDuplicateFilter`: some articles can be duplicates of other articles. What should be done with them. Possible values are:
+    "skipDuplicates" (skip the resulting articles that are duplicates of other articles)
+    "keepOnlyDuplicates" (return only the duplicate articles)
+    "keepAll" (no filtering, default)
+* `hasDuplicateFilter`: some articles are later copied by others. What should be done with such articles. Possible values are:
+    "skipHasDuplicates" (skip the resulting articles that have been later copied by others).
+    "keepOnlyHasDuplicates" (return only the articles that have been later copied by others).
+    "keepAll" (no filtering, default).
+* `eventFilter`: some articles describe a known event and some don't. This filter allows you to filter the resulting articles based on this criteria. Possible values are:
+    "skipArticlesWithoutEvent" (skip articles that are not describing any known event in ER).
+    "keepOnlyArticlesWithoutEvent" (return only the articles that are not describing any known event in ER). "keepAll" (no filtering, default).
+* `dataType`: what data types should we search? "news" (news content, default), "pr" (press releases), or "blog".
+    If you want to use multiple data types, put them in an array (e.g. ["news", "pr"])
 * `requestedResult`: the information that should be returned as the result of the query. If `None` then by default we set `RequestEventsInfo()`.
 
 When two or more parameters are specified in the constructor, the results will be computed in a way so that all conditions will be met. For example, if you specify QueryArticlesIter(`keywords = "Barack Obama", conceptUri = "http://en.wikipedia.org/wiki/White_House")` then the resulting articles will mention phrase `Barack Obama` **and** will be annotated with concept `White House`.
+
+
+**Creating `QueryArticlesIter` using static methods**
+
+The `QueryArticlesIter` class can also be initialized in two other ways:
+
+`QueryArticlesIter.initWithArticleUriList(uriList)` is a static method that can be used to specify the set of article URIs that you want to use as the result. In this case, no query conditions are used and this set is used as the resulting set. All the return information about the articles will be based on this set of articles.
+
+`QueryArticlesIter.initWithComplexQuery(query, dataType)` is another static method that can be used to create a complex query based on the [advanced query language](#advanced-query-language). You can call the method by providing an instance of `ComplexArticleQuery` class. Alternatively, you can also call the method with a python dict or a string containing the JSON object matching the language (see the [examples](https://github.com/EventRegistry/event-registry-python/blob/master/eventregistry/examples/QueryArticlesExamples.py)).
 
 **Methods**
 
@@ -133,7 +159,7 @@ The returned information about articles in `ret` follows the [Article data model
 
 The `QueryArticles` class can also be initialized in two other ways:
 
-`QueryArticles.initWithEventUriList()` is a static method that can be used to specify the set of article URIs that you want to use as the result. In this case, no query conditions are used and this set is used as the resulting set. All the return information about the articles will be based on this set of articles.
+`QueryArticles.initWithArticleUriList()` is a static method that can be used to specify the set of article URIs that you want to use as the result. In this case, no query conditions are used and this set is used as the resulting set. All the return information about the articles will be based on this set of articles.
 
 `QueryArticles.initWithComplexQuery()` is another static method that can be used to create a complex query based on the [advanced query language](#advanced-query-language). You can call the method by providing an instance of `ComplexArticleQuery` class. Alternatively, you can also call the method with a python dict or a string containing the JSON object matching the language (see the [examples](https://github.com/EventRegistry/event-registry-python/blob/master/eventregistry/examples/QueryArticlesExamples.py)).
 
@@ -215,7 +241,7 @@ RequestArticlesConceptGraph(conceptCount = 25,
 * `conceptCount`: number of top concepts (nodes) to return
 * `linkCount`: number of edges in the graph
 * `sampleSize`: on what sample of articles should the graph be computed
-* `returnInfo`: the details about the types of return data to include. See [details](ReturnInfo-class).
+* `returnInfo`: the details about the types of returned data to include. See [details](ReturnInfo-class).
 
 
 **RequestArticlesConceptMatrix**
@@ -232,7 +258,7 @@ it returns how frequently they co-occur in the resulting articles and how "surpr
 * `conceptCount`: the number of concepts on which to compute the matrix
 * `measure`: the measure to be used for computing the "surprise factor". Options: `pmi` (pointwise mutual information), `pairTfIdf` (pair frequence * IDF of individual concepts), `chiSquare`.
 * `sampleSize`: on what sample of articles should the matrix be computed
-* `returnInfo`: the details about the types of return data to include. See [details](ReturnInfo-class).
+* `returnInfo`: the details about the types of returned data to include. See [details](ReturnInfo-class).
 
 
 **RequestArticlesConceptTrends**
@@ -244,7 +270,7 @@ RequestArticlesConceptTrends(conceptCount = 10,
 
 `RequestArticlesConceptTrends` provides a list of most popular concepts in the results and how they daily trend over time
 * `conceptCount`: number of top concepts to return
-* `returnInfo`: the details about the types of return data to include. See [details](ReturnInfo-class).
+* `returnInfo`: the details about the types of returned data to include. See [details](ReturnInfo-class).
 
 
 **RequestArticlesDateMentionAggr**
@@ -266,10 +292,10 @@ RequestArticlesRecentActivity(maxArticleCount = 100,
 `RequestArticlesRecentActivity` is to be used to get the articles that match the particular set of search conditions and were added to Event Registry after the specified time.
 * `maxArticleCount`: maximum number of articles to return (max 2000). If more than 100 articles are requested then the correspondingly higher number of tokens will be used with a single call
 * `updatesAfterTm`: starting time after which the resulting articles should be imported into Event Registry. Specify a datetime instance or a string in format 'YYYY-MM-DDTHH:MM:SS.SSSS' that represents time in ISO format. When making consecutive calls, you can use value `currTime` returned from a previous call.
-* `updatesAfterMinsAgo`: instead of specifying the `updatesAfterTm` you can also simply ask to get content that was published after some minutes ago. You can use this is you are calling the API in regular time intervals.
+* `updatesAfterMinsAgo`: instead of specifying the `updatesAfterTm` you can also simply ask to get content that was published after some minutes ago. You can use this if you are calling the API in regular time intervals.
 * `lang`: limit resulting articles to the single language or a list of valid languages.
 * `mandatorySourceLocation`: should we return just the articles that have a known source location?
-* `returnInfo`: the details about the types of return data to include. See [details](ReturnInfo-class).
+* `returnInfo`: the details about the types of returned data to include. See [details](ReturnInfo-class).
 
 
 ## Advanced query language

@@ -201,7 +201,7 @@ RequestEventsConceptGraph(conceptCount = 25,
 * `conceptCount`: number of top concepts (nodes) to return.
 * `linkCount`: number of edges in the graph.
 * `eventsSampleSize`: on what sample of events should the graph be computed.
-* `returnInfo`: the details about the types of return data to include. See [details](ReturnInfo-class).
+* `returnInfo`: the details about the types of returned data to include. See [details](ReturnInfo-class).
 
 
 **RequestEventsConceptMatrix**
@@ -216,7 +216,7 @@ RequestEventsConceptMatrix(conceptCount = 25,
 `RequestEventsConceptGraph` computes a matrix of concepts and their dependencies. For individual concept pairs it returns how frequently they co-occur in the resulting events and how *surprising* this is, based on the frequency of individual concepts.
 * `measure`: the measure to be used for computing the "surprise factor". Options: `pmi` (pointwise mutual information), `pairTfIdf` (pair frequence * IDF of individual concepts), `chiSquare`.
 * `eventsSampleSize`: on what sample of events should the graph be computed.
-* `returnInfo`: the details about the types of return data to include. See [details](ReturnInfo-class).
+* `returnInfo`: the details about the types of returned data to include. See [details](ReturnInfo-class).
 
 
 **RequestEventsConceptTrends**
@@ -239,7 +239,7 @@ RequestEventsSourceAggr(sourceCount = 30,
 
 `RequestEventsSourceAggr` provides a list of top news sources that have written the most articles in the resulting events.
 * `sourceCount`: number of top news sources to return.
-* `returnInfo`: the details about the types of return data to include. See [details](ReturnInfo-class).
+* `returnInfo`: the details about the types of returned data to include. See [details](ReturnInfo-class).
 
 
 **RequestEventsDateMentionAggr**
@@ -263,6 +263,28 @@ RequestEventsEventClusters(keywordCount = 30,
 **RequestEventsCategoryAggr**
 
 `RequestEventsCategoryAggr` returns information about what categories are the resulting events about.
+
+
+**RequestEventsRecentActivity**
+
+```python
+RequestEventsRecentActivity(maxEventCount = 50,
+        updatesAfterTm = None,
+        updatesAfterMinsAgo = None,
+        mandatoryLocation = True,
+        lang = None,
+        minAvgCosSim = 0,
+        returnInfo = ReturnInfo())
+```
+
+`RequestEventsRecentActivity` is to be used to get the events that match the particular set of search conditions and were identified/updated in Event Registry after the specified time.
+* `maxEventCount`: maximum number of events to return (max 2000). If more than 50 events are requested then the correspondingly higher number of tokens will be used with a single call.
+* `updatesAfterTm`: starting time after which the resulting events should be identified/updated in Event Registry. Specify a datetime instance or a string in format 'YYYY-MM-DDTHH:MM:SS.SSSS' that represents time in ISO format. When making consecutive calls, you can use value `currTime` returned from a previous call.
+* `updatesAfterMinsAgo`: instead of specifying the `updatesAfterTm` you can also simply ask to get content that was identified/updated after some minutes ago. You can use this if you are calling the API in regular time intervals.
+* `mandatoryLocation`: should we limit events to only those for which we were able to identify it's geographical location?
+* `lang`: limit resulting events to the ones that are reported in the selected language(s).
+* `minAvgCosSim`: what should be the minimum similarity of the articles in the returned events? Higher value will only return events with articles with similar content. Valid values are between 0 and 1.
+* `returnInfo`: the details about the types of returned data to include. See [details](ReturnInfo-class).
 
 ## Advanced query language
 
