@@ -32,13 +32,15 @@ When making queries to Event Registry you will have to use an API key that you c
 
 ## Four simple examples to get you interested
 
-**Print a list of recently added articles mentioning phrases "George Clooney" or "Sandra Bullock"**
+**Print a list of recently added news articles or blog posts mentioning phrases "George Clooney" or "Sandra Bullock"**
 
 ```python
 from eventregistry import *
 er = EventRegistry(apiKey = YOUR_API_KEY)
-q = QueryArticlesIter(keywords = QueryItems.OR(["George Clooney", "Sandra Bullock"]))
-# obtain at most 500 newest articles
+q = QueryArticlesIter(
+    keywords = QueryItems.OR(["George Clooney", "Sandra Bullock"]),
+    dataType = ["news", "blog"])
+# obtain at most 500 newest articles or blog posts
 for art in q.execQuery(er, sortBy = "date", maxItems = 500):
     print art
 ```
