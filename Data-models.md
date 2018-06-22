@@ -7,7 +7,7 @@ Available details about an article.
 
 ```javascript
 {
-    // article's URI (newsfeed id)
+    // article's URI (unique article's ID - not necessarily a number)
     "uri": "143701955",
     // web url
     "url": "http://www.Newsmax.com/Newsfront/obama-staff-veterans-revamp/2013/12/18/id/542478",
@@ -18,7 +18,9 @@ Available details about an article.
     // date and time of publishing
     "date": "2013-12-18",
     "time": "11:40:00",
-    "datetime": "2013-12-18T11:40:00Z",
+    "dateTime": "2013-12-18T11:40:00Z",
+    // type of the article (news, blog, pr)
+    "dataType": "news",
     // sentiment of the article (can be null if value is not set)
     "sentiment": -0.2,
     // event URI to which the article is assigned to (if any)
@@ -69,7 +71,6 @@ Available details about an article.
     "sim": 0.3906,              // cosine similarity of the article to the centroid of the story
     "shares": {
         "facebook": 1,          // number of shares on Facebook
-        "twitter": 17,          // number of shares on Twitter
         "googlePlus": 5,        // shares on Google Plus
         "pinterest:" 2,         // shares on Pinterest
         "linkedIn": 1           // shares on LinkedIn

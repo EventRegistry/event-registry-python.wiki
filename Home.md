@@ -32,13 +32,15 @@ When making queries to Event Registry you will have to use an API key that you c
 
 ## Four simple examples to get you interested
 
-**Print a list of recently added articles mentioning phrases "George Clooney" or "Sandra Bullock"**
+**Print a list of recently added news articles or blog posts mentioning phrases "George Clooney" or "Sandra Bullock"**
 
 ```python
 from eventregistry import *
 er = EventRegistry(apiKey = YOUR_API_KEY)
-q = QueryArticlesIter(keywords = QueryItems.OR(["George Clooney", "Sandra Bullock"]))
-# obtain at most 500 newest articles
+q = QueryArticlesIter(
+    keywords = QueryItems.OR(["George Clooney", "Sandra Bullock"]),
+    dataType = ["news", "blog"])
+# obtain at most 500 newest articles or blog posts
 for art in q.execQuery(er, sortBy = "date", maxItems = 500):
     print art
 ```
@@ -103,4 +105,4 @@ Depending on your interest and existing knowledge of the `eventregistry` package
 
 ## Data access and usage restrictions
 
-Event Registry is a commerical service but it allows also unsubscribed users to perform a certain number of operations. Free users are not allowed to use the obtained data for any commercial purposes (see the details on our [Terms of Service page](http://eventregistry.org/terms)). In order to avoid these restrictions please contact us about the [available plans](http://eventregistry.org/pricing).
+Event Registry is a commercial service but it allows also unsubscribed users to perform a certain number of operations. Non-paying users are not allowed to use the obtained data for any commercial purposes (see the details on our [Terms of Service page](http://eventregistry.org/terms)) and have access to only last 30 days of content. In order to avoid these restrictions please contact us about the [available plans](http://eventregistry.org/pricing).
