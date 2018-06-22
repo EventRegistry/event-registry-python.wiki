@@ -20,6 +20,7 @@
 [Get article information](Get-article-information)
 
 **Other**  
+[Supported languages](Supported-languages)  
 [Feed of new articles/events](Feed-of-new-articles-events)  
 [Social media shares](Social-shares)  
 [Daily trends](Trends)  
