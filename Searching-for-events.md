@@ -408,6 +408,7 @@ Using this language you can specify queries that are not possible to express usi
 Here are some examples of queries and what they would return:
 
 A query that would return the list of events that are about Twitter or have been covered by Techcrunch and Arstechnica.
+
 ```
 {
     "$query": {
@@ -420,6 +421,7 @@ A query that would return the list of events that are about Twitter or have been
 ```
 
 A query that finds events that happened in London or Berlin and were not reported in Arabic or Spanish language:
+
 ```
 {
     "$query": {
@@ -438,7 +440,7 @@ A query that finds events that happened in London or Berlin and were not reporte
 
 Depending on your preference, you can build such JSONs for these complex queries yourself or you can use the associated classes such as `ComplexEventQuery()`, `CombinedQuery()` and `BaseQuery()`. Below is an example where we search for events that are either about Donald Trump or are in the Politics category, but did not occur in February 2017 or mention Barack Obama:
 
-```
+```python
 er = EventRegistry()
 trumpUri = er.getConceptUri("Trump")
 obamaUri = er.getConceptUri("Obama")
@@ -460,7 +462,7 @@ res = self.er.execQuery(q)
 
 If you've built the JSON query yourself, you can also use like this:
 
-```
+```python
 er = EventRegistry()
 q = QueryEvents.initWithComplexQuery("{ '$query': { ... } }")
 q.setRequestedResult(RequestEventsInfo())
@@ -471,7 +473,7 @@ In this case you need to make sure you're providing a valid query in the JSON.
 
 Similarly, if you would  like to use the `QueryEventsIter` to quickly iterate over the results, you can also use the `initWithComplexQuery` method like this:
 
-```
+```python
 er = EventRegistry()
 q = QueryEventsIter.initWithComplexQuery("{ '$query': { ... } }")
 for event in q.execQuery(er):

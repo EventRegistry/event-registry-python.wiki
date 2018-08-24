@@ -8,12 +8,16 @@ The returned information about articles follows the [Article data model](Data-mo
 
 **Example of usage**
 
-Before describing the class, here is a simple full example that prints the list of all articles that mention George Clooney:
+Before describing the class, here is a simple full example that prints the list of articles from New York Times that mention Elon Musk in the title, but don't mention SpaceX in the article body:
 
 ```python
 from eventregistry import *
 er = EventRegistry(apiKey = YOUR_API_KEY)
-q = QueryArticlesIter(conceptUri = er.getConceptUri("George Clooney"))
+q = QueryArticlesIter(
+    keywords = "Elon Musk",
+    keywordsLoc = "title",
+    ignoreKeywords = "SpaceX",
+    sourceUri = "nytimes.com")
 for article in q.execQuery(er, sortBy = "rel", maxItems = 500):
     print article
 ```
@@ -481,7 +485,7 @@ A query that would return the list of politics related articles about Donald Tru
 
 Depending on your preference, you can build such JSONs for these complex queries yourself or you can use the associated classes such as `ComplexArticleQuery()`, `CombinedQuery()` and `BaseQuery()`. Below is an example where we search for articles that are either about Donald Trump or are in the Politics category, but were not published in February 2017 or mention Barack Obama:
 
-```
+```python
 er = EventRegistry()
 trumpUri = er.getConceptUri("Trump")
 obamaUri = er.getConceptUri("Obama")
@@ -504,7 +508,7 @@ res = er.execQuery(q)
 
 If you've built the JSON query yourself and have it as a string, you can also use like this:
 
-```
+```python
 er = EventRegistry()
 q = QueryArticles.initWithComplexQuery("{ '$query': { ... } }")
 q.setRequestedResult(RequestArticlesInfo())
@@ -515,7 +519,7 @@ In this case you need to make sure you're providing a valid query parameters in 
 
 Similarly, if you would  like to use the `QueryArticlesIter` to quickly iterate over the results, you can also use the `initWithComplexQuery` method like this:
 
-```
+```python
 er = EventRegistry()
 q = QueryArticlesIter.initWithComplexQuery("{ '$query': { ... } }")
 for article in q.execQuery(er):
