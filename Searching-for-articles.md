@@ -8,7 +8,7 @@ The returned information about articles follows the [Article data model](Data-mo
 
 **Example of usage**
 
-Before describing the class, here is a simple full example that prints the list of articles from New York Times that mention Elon Musk in the title, but don't mention SpaceX in the article body:
+Before describing the class, here is an example of use that prints the list of articles from New York Times that mention Elon Musk in the title, but don't mention SpaceX anywhere in the article body:
 
 ```python
 from eventregistry import *
