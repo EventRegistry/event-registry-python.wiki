@@ -76,22 +76,22 @@ It is expected that you will want sometimes to combine different types of source
 With other filters that you provide in the `QueryArticles` and `QueryEvents`, the effect that you achieve with multiple conditions is that you get an *intersection* of matching results. For example, if you do
 
 ```python
-q = QueryArticles(keywords = "Trump",
+q = QueryArticles(keywords = "iphone",
     sourceUri = "nytimes.com")
 ```
 
-you would get as a result the list of articles that are published by New York Times *and* that mention the keyword Trump.
+you would get as a result the list of articles that are published by New York Times *and* that mention the keyword iphone.
 
 When providing the `sourceUri`, `sourceLocationUri` and `sourceGroupUri` we however compute an *union* of news sources provided by these filters. For example, if you do
 
 ```python
-q = QueryArticles(keywords = "Trump",
+q = QueryArticles(keywords = "iphone",
     sourceUri = "nytimes.com",
     sourceLocationUri = er.getLocationUri("Germany"),
     sourceGroupUri = er.getSourceGroupUri("science top 15"))
 ```
 
-we would first compute what is the union of all matching sources. In this case the sources would be nytimes.com, all sources from Germany and the list of top 15 science related sources. In these sources we would then find the articles that mention the keyword Trump and return them.
+we would first compute what is the union of all matching sources. In this case the sources would be nytimes.com, all sources from Germany and the list of top 15 science related sources. In these sources we would then find the articles that mention the keyword iphone and return them.
 
 In case you would want to ignore some of the sources when using `sourceLocationUri` or `sourceGroupUri` you can, of course, do that by using the `ignoreSourceUri` parameter.
 
@@ -102,3 +102,12 @@ The final way how you can restrict your number of returned results based on the 
 The default values of the `startSourceRankPercentile` and `endSourceRankPercentile` parameters are 0 and 100 correspondingly. The valid values that you can set for them have to be between 0 and 10, they have to be divisible by 10 and `startSourceRankPercentile` should be smaller than `endSourceRankPercentile`.
 
 By setting the `startSourceRankPercentile = 0` and `endSourceRankPercentile = 30` you would limit the sources used in the search to the *top ranked news sources* that would return approximately *30% of content* compared to not using the percentile filter. In other words, 10 percentiles of the news sources don't necessarily represent 10% of all news sources in Event Registry. Instead the boundaries between the percentiles are set so that the top 10 percentiles of news sources generates approximately the same amount of news content compared to next 10 percentiles. The reason for this choice is the fact that top 10% of news sources generate about 30% of all collected content, while the 10% of worst-ranked news sources contribute only about 2% of news content.
+
+In the bottom example, the query would return articles that mention keyword iphone and were published by a subset of German media sources that are ranked among top 50% global sources.
+
+```python
+q = QueryArticles(keywords = "iphone",
+    sourceLocationUri = er.getLocationUri("Germany"),
+    startSourceRankPercentile = 0,
+    endSourceRankPercentile = 50)
+```
