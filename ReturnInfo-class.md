@@ -31,6 +31,7 @@ ArticleInfoFlags(bodyLen = -1,
     body = True,
     url = True,
     eventUri = True,
+    authors = True,
     concepts = False,
     categories = False,
     links = False,
@@ -52,6 +53,7 @@ ArticleInfoFlags(bodyLen = -1,
 * `body`: article body
 * `url`: article URL
 * `eventUri`: uri of the event to which the article belongs
+* `authors`: the list of authors of the news article
 * `concepts`: the list of concepts mentioned in the article. Properties are set by `ConceptInfoFlags()`.
 * `categories`: the list of categories assigned to the article. Properties are set by `CategoryInfoFlags()`.
 * `links`: links identified in the news article
