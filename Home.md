@@ -81,6 +81,20 @@ q = GetTrendingConcepts(source = "news", count = 10)
 print er.execQuery(q)
 ```
 
+## Learning from examples
+
+We believe that it's easiest to learn how to use our service by looking at examples. For this reason we have prepared examples of various most used features. View the examples grouped by main search actions:
+
+[View examples of searching for articles](https://github.com/EventRegistry/event-registry-python/blob/master/eventregistry/examples/QueryArticlesExamples.py)
+
+[View examples of searching for emails](https://github.com/EventRegistry/event-registry-python/blob/master/eventregistry/examples/QueryEventsExamples.py)
+
+[View examples of obtaining information about an individual event](https://github.com/EventRegistry/event-registry-python/blob/master/eventregistry/examples/QueryEventExamples.py)
+
+[Examples of how to obtain the full feed of articles](https://github.com/EventRegistry/event-registry-python/blob/master/eventregistry/examples/FeedOfNewArticlesExamples.py)
+
+[Examples of how to obtain the full feed of events](https://github.com/EventRegistry/event-registry-python/blob/master/eventregistry/examples/FeedOfNewEventsExamples.py)
+
 ## Where to next?
 
 Depending on your interest and existing knowledge of the `eventregistry` package you can check different things:
