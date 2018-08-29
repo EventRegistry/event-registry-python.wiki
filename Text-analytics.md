@@ -53,6 +53,50 @@ analytics = ER.Analytics(er)
 langInfo = analytics.detectLanguage("Microsoft released a new version of Windows OS.")
 ```
 
+## Train a custom topic
+
+By analyzing several tens of documents you can identify what are the common concepts and categories associated with
+the documents. Below is sample code to demonstrate the usage of the API:
+
+```python
+import eventregistry as ER
+er = ER.EventRegistry()
+analytics = ER.Analytics(er)
+ret = analytics.trainTopicCreateTopic("my topic")
+uri = ret["uri"]
+# add the documents relevant for your topic of interest
+analytics.trainTopicAddDocument(uri, "Facebook has removed 18 accounts and 52 pages associated with the Myanmar military, including the page of its commander-in-chief, after a UN report accused the armed forces of genocide and war crimes.")
+analytics.trainTopicAddDocument(uri, "Emmanuel Macron’s climate commitment to “make this planet great again” has come under attack after his environment minister dramatically quit, saying the French president was not doing enough on climate and other environmental goals.")
+analytics.trainTopicAddDocument(uri, "Theresa May claimed that a no-deal Brexit “wouldn’t be the end of the world” as she sought to downplay a controversial warning made by Philip Hammond last week that it would cost £80bn in extra borrowing and inhibit long-term economic growth.")
+# finish training of the topic
+ret = analytics.trainTopicFinishTraining(uri)
+assert "topic" in ret
+# use the "concepts" and "categories" properties in the topic. They represent what your documents are mostly about
+topic = ret["topic"]
+```
+
+## Train a topic based on the tweets
+
+You can analyze a larger number of tweets matching search criteria and build a topic with common concepts and categories associated with the tweets.
+You can determine the set of tweets to analyze by either identifying tweets based on the username (using @ as a prefix), using a hashtag (using # as a prefix)
+or using a regular keyword. You can choose to analyze the content of the tweets or to just analyze the links provided in the tweets.
+
+```python
+import eventregistry as ER
+er = ER.EventRegistry()
+analytics = ER.Analytics(er)
+# enqueue the task of building a topic based on the tweets from a user
+ret = analytics.trainTopicOnTweets("@SeanEllis", useTweetText = True, maxConcepts = 50, maxCategories = 20, maxTweets = 400)
+assert ret and "uri" in ret
+uri = ret["uri"]
+# the training of the topic can take several minutes. For this reason you have to use the uri provided in the response and
+# get the topic after a while
+time.sleep(5)
+# retrieve the topic definition. If the topic is not built yet, it will not be returned
+ret = analytics.trainTopicGetTrainedTopic(uri)
+```
+
+
 # Returned data format
 
 ## Text categorization
@@ -99,6 +143,33 @@ langInfo = analytics.detectLanguage("Microsoft released a new version of Windows
             "score": 1321
         },
         ...
+    ]
+}
+```
+
+## Train topic and train topic on Twitter
+
+```javascript
+{
+    "name": "@SeanEllis",
+    "topic": [
+        "concepts": [
+            {
+                "uri": "https://en.wikipedia.org/wiki/Amazon_(company)",
+                "type": "org",
+                "label": "Amazon (company)",
+                "wgt": 50
+            },
+            ...
+        ],
+        "categories": [
+            {
+                "uri": "dmoz:Business/Investing",
+                "label": "Business/Investing",
+                "wgt": 42
+            },
+            ...
+        ]
     ]
 }
 ```
