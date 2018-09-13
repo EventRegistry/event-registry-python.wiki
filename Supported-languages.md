@@ -37,3 +37,7 @@ Below is the list of languages in which we are currently providing content. For 
 * Bengali (`ben`)
 * Malayalam (`mal`)
 * Marathi (`mar`)
+* Tamil (`tam`)
+* Panjabi (`pan`)
+* Gujarati (`guj`)
+
