@@ -21,7 +21,7 @@ Available details about an article.
     "dateTime": "2013-12-18T11:40:00Z",
     // type of the article (news, blog, pr)
     "dataType": "news",
-    // sentiment of the article (can be null if value is not set)
+    // sentiment of the article (can be null if value is not set). Between -1 and 1.
     "sentiment": -0.2,
     // event URI to which the article is assigned to (if any)
     "eventUri": "20588",
@@ -69,6 +69,7 @@ Available details about an article.
     "location": null,           // was there explicit location extracted from dateline?
     "originalArticle": null,    // if this is a duplicate, this would be original article's object
     "sim": 0.3906,              // cosine similarity of the article to the centroid of the story
+    "wgt": 12341243,            // parameter used internally for sorting purposes
     "shares": {
         "facebook": 1,          // number of shares on Facebook
         "googlePlus": 5,        // shares on Google Plus
@@ -121,6 +122,7 @@ Available details about an event.
     "eventDate": "2016-04-24",
     // how much impact on social media did articles about the event get
     "socialScore": 91.4,
+    "wgt": 12341243,            // parameter used internally for sorting purposes
     // images about the event
     "images": [
         "https://s.yimg.com/iu/api/res/1.2/6UFJrRnyw2A6g2AluS0rsw--/YXBwaWQ9eXZpZGVvO2ZpPXVsY3JvcDt3PTY5NjtoPTM1NDtkeD0xO2R5PTE7Y3c9NTExO2NoPTI4ODtxPTcwO249MTtyb3RhdGU9YXV0bw--/https://s.yimg.com/ea/img/-/151231/9c2c262efe2356511db7197c9881586532ebe450-1b88bu9.jpg",
