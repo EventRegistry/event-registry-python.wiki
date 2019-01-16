@@ -28,6 +28,7 @@ Below is the list of languages in which we are currently providing content. For 
 * Arabic (`ara`)
 * Turkish (`tur`)
 * Indonesian (`ind`)
+* Vietnamese (`vie`)
 * Chinese (`zho`)
 * Ukrainian (`ukr`)
 * Persian (`fas`)
