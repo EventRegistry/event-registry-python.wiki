@@ -15,7 +15,7 @@ Available details about an article.
     "title": "Desperate Obama Tries to Reset Agenda with New Staff",
     // article's full body
     "body": "Highlight the link and press CTRL/Command + C to copy the link to your clipboard.\n As Phil Schiliro arrived at his first meeting last ...",
-    // date and time of publishing
+    // date and time of publishing in UTC timezone
     "date": "2013-12-18",
     "time": "11:40:00",
     "dateTime": "2013-12-18T11:40:00Z",
