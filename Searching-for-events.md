@@ -1,4 +1,4 @@
-In order to search for events in Event Registry we provide two classes - `QueryEvents` and `QueryEventsIter`. Both classes can be used to find events using a set of various types of search conditions.
+In order to search for events in Event Registry, we provide two classes - `QueryEvents` and `QueryEventsIter`. Both classes can be used to find events using a set of various types of search conditions.
 
 The class `QueryEventsIter` is meant to obtain an iterator, that makes it easy to iterate over all events that match the search conditions. Alternatively, the `QueryEvents` class can be used to obtain a broader range of information about the matching events in various forms. In case of `QueryEvents`, the returned results can also be a timeline distribution of the matching events over time, distribution of matching events into predefined categories, list of top concepts in the matching events, etc.
 
@@ -55,14 +55,14 @@ QueryEventsIter(keywords = None,
 The parameters for which you don't specify a value will be ignored. In order for the query to be valid (=it can be executed by Event Registry), it has to have at least one positive condition (conditions that start with `ignore*` do not count as positive conditions). The meaning of the arguments is as follows:
 
 * `keywords`: find events where articles mention the specified keywords. A single keyword/phrase can be provided as a string, multiple keywords/phrases can be provided as a list of strings. Use `QueryItems.AND()` if *all* provided keywords/phrases should be mentioned, or `QueryItems.OR()` if *any* of the keywords/phrases should be mentioned.
-* `conceptUri`: find events where the concept with the specified concept URI is important. A single concept uri can be provided as a string, multiple concept uris can be provided as a list of strings. Use `QueryItems.AND()` if *all* provided concepts should be mentioned, or `QueryItems.OR()` if *any* of the concepts should be mentioned. To obtain a concept URI based on a (partial) concept label use `EventRegistry.getConceptUri()`.
+* `conceptUri`: find events where the concept with the specified concept URI is important. A single concept URI can be provided as a string, multiple concept URIs can be provided as a list of strings. Use `QueryItems.AND()` if *all* provided concepts should be mentioned, or `QueryItems.OR()` if *any* of the concepts should be mentioned. To obtain a concept URI based on a (partial) concept label use `EventRegistry.getConceptUri()`.
 * `categoryUri`: find events that are assigned into a particular category. A single category URI can be provided as a string, multiple category URIs can be provided as a list of strings. Use `QueryItems.AND()` if *all* provided categories should be mentioned, or `QueryItems.OR()` if *any* of the categories should be mentioned. A category URI can be obtained based on a (partial) category name using `EventRegistry.getCategoryUri()`.
-* `sourceUri`: find events that contain one or more articles that have been written by a news source `sourceUri`. If multiple sources should be considered use `QueryItems.OR()` if *any* of the sources should report about the event, or `QueryItems.AND()` if *all* of them need to report about that event. Source URI for a given (partial) news source name can be obtained using `EventRegistry.getNewsSourceUri()`.
+* `sourceUri`: find events that contain one or more articles that have been written by a news source `sourceUri`. If multiple sources should be considered, use `QueryItems.OR()` if *any* of the sources should report about the event, or `QueryItems.AND()` if *all* of them need to report about that event. Source URI for a given (partial) news source name can be obtained using `EventRegistry.getNewsSourceUri()`.
 * `sourceLocationUri`: find events that were reported by news sources located in the given geographic location. If multiple source locations are provided, then put them into a list inside `QueryItems.OR()`. Location URI can either be a city or a country. Location URI for a given (partial) name can be obtained using `EventRegistry.getLocationUri()`.
 * `sourceGroupUri`: find events that were reported by news sources that are assigned to the predefined source group(s). If multiple source groups are provided, then put them into a list inside `QueryItems.OR()`. Source group URI for a given name can be obtained using `EventRegistry.getSourceGroupUri()`.
 * `authorUri`: find events that contain authors, which were written by a specific author. If multiple sources should be considered, use `QueryItems.OR()` if *any* of the authors should report about the event, or `QueryItems.AND()` if *all* of them need to report about that event. To obtain the author URI based on a (partial) author name and potential source domain name use `EventRegistry.getAuthorUri()`.
 * `locationUri`: find events that occurred at a particular location. Location URI can either be a city or a country. If multiple locations are provided, resulting events have to match *any* of the locations. Location URI for a given name can be obtained using `EventRegistry.getLocationUri()`.
-* `lang`: find events for which we found articles in the specified language. If more than one language is specified, resulting events has to be reported in *any* of the languages. See [supported languages](Supported-languages) for the list of language codes to use.
+* `lang`: find events for which we found articles in the specified language. If more than one language is specified, resulting events have to be reported in *any* of the languages. See [supported languages](Supported-languages) for the list of language codes to use.
 * `dateStart`: find events that occurred on or after `dateStart`. The date should be provided in YYYY-MM-DD format, `datetime.time` or `datetime.datetime`.
 * `dateEnd`: find events that occurred before or on `dateEnd`. The date should be provided in YYYY-MM-DD format, `datetime.time` or `datetime.datetime`.
 * `minArticlesInEvent`: find events that have been reported in at least `minArticlesInEvent` articles (regardless of language).
@@ -106,7 +106,7 @@ execQuery(er,
     maxItems = -1)
 ```
 
-* `er`: instance of the `EventRegistry` class.
+* `er`: an instance of the `EventRegistry` class.
 * `sortBy`: sets the order in which the resulting events are sorted, before returning. Options: `date` (by event date), `rel` (relevance to the query), `size` (number of articles), `socialScore` (amount of shares in social media).
 * `sortByAsc`: should the results be sorted in ascending order.
 * `returnInfo`: sets the properties of various types of data that is returned (events, concepts, categories, ...). See [details](ReturnInfo-class).
@@ -248,8 +248,8 @@ RequestEventsConceptMatrix(conceptCount = 25,
     returnInfo = ReturnInfo())
 ```
 
-`RequestEventsConceptGraph` computes a matrix of concepts and their dependencies. For individual concept pairs it returns how frequently they co-occur in the resulting events and how *surprising* this is, based on the frequency of individual concepts.
-* `measure`: the measure to be used for computing the "surprise factor". Options: `pmi` (pointwise mutual information), `pairTfIdf` (pair frequence * IDF of individual concepts), `chiSquare`.
+`RequestEventsConceptGraph` computes a matrix of concepts and their dependencies. For individual concept pairs, it returns how frequently they co-occur in the resulting events and how *surprising* this is, based on the frequency of individual concepts.
+* `measure`: the measure to be used for computing the "surprise factor". Options: `pmi` (pointwise mutual information), `pairTfIdf` (pair frequency * IDF of individual concepts), `chiSquare`.
 * `eventsSampleSize`: on what sample of events should the aggregate be computed (at most 100.000).
 * `returnInfo`: the details about the types of returned data to include. See [details](ReturnInfo-class).
 
@@ -340,7 +340,7 @@ RequestEventsRecentActivity(maxEventCount = 50,
 * `updatesAfterMinsAgo`: instead of specifying the `updatesAfterTm` you can also simply ask to get content that was identified/updated after some minutes ago. You can use this if you are calling the API in regular time intervals.
 * `updatesUntilTm`: ending time before which the resulting events should be created/updated in Event Registry. Specify a datetime instance or a string in the format 'YYYY-MM-DDTHH:MM:SS.SSSS' that represents time in ISO format.
 * `updatesUntilMinsAgo`: instead of specifying the `updatesUntilTm` you can also simply ask to get events that were created/updated before this number of minutes ago.
-* `mandatoryLocation`: should we limit events to only those for which we were able to identify it's geographical location?
+* `mandatoryLocation`: should we limit events to only those for which we were able to identify its geographical location?
 * `lang`: limit resulting events to the ones that are reported in the selected language(s).
 * `minAvgCosSim`: what should be the minimum similarity of the articles in the returned events? A high value will only return events with articles with similar content. Valid values are between 0 and 1.
 * `returnInfo`: the details about the types of returned data to include. See [details](ReturnInfo-class).
