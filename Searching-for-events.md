@@ -60,24 +60,24 @@ The parameters for which you don't specify a value will be ignored. In order for
 * `sourceUri`: find events that contain one or more articles that have been written by a news source `sourceUri`. If multiple sources should be considered use `QueryItems.OR()` if *any* of the sources should report about the event, or `QueryItems.AND()` if *all* of them need to report about that event. Source URI for a given (partial) news source name can be obtained using `EventRegistry.getNewsSourceUri()`.
 * `sourceLocationUri`: find events that were reported by news sources located in the given geographic location. If multiple source locations are provided, then put them into a list inside `QueryItems.OR()`. Location URI can either be a city or a country. Location URI for a given (partial) name can be obtained using `EventRegistry.getLocationUri()`.
 * `sourceGroupUri`: find events that were reported by news sources that are assigned to the predefined source group(s). If multiple source groups are provided, then put them into a list inside `QueryItems.OR()`. Source group URI for a given name can be obtained using `EventRegistry.getSourceGroupUri()`.
-* `authorUri`: find events that contain authors, which were written by a specific author. If multiple sources should be considered use `QueryItems.OR()` if *any* of the authors should report about the event, or `QueryItems.AND()` if *all* of them need to report about that event. To obtain the author URI based on a (partial) author name and potentially source domain name use `EventRegistry.getAuthorUri()`.
-* `locationUri`: find events that occured at a particular location. Location URI can either be a city or a country. If multiple locations are provided, resulting events have to match *any* of the locations. Location URI for a given name can be obtained using `EventRegistry.getLocationUri()`.
+* `authorUri`: find events that contain authors, which were written by a specific author. If multiple sources should be considered, use `QueryItems.OR()` if *any* of the authors should report about the event, or `QueryItems.AND()` if *all* of them need to report about that event. To obtain the author URI based on a (partial) author name and potential source domain name use `EventRegistry.getAuthorUri()`.
+* `locationUri`: find events that occurred at a particular location. Location URI can either be a city or a country. If multiple locations are provided, resulting events have to match *any* of the locations. Location URI for a given name can be obtained using `EventRegistry.getLocationUri()`.
 * `lang`: find events for which we found articles in the specified language. If more than one language is specified, resulting events has to be reported in *any* of the languages. See [supported languages](Supported-languages) for the list of language codes to use.
-* `dateStart`: find events that occured on or after `dateStart`. Date should be provided in YYYY-MM-DD format, `datetime.time` or `datetime.datetime`.
-* `dateEnd`: find events that occured before or on `dateEnd`. Date should be provided in YYYY-MM-DD format, `datetime.time` or `datetime.datetime`.
+* `dateStart`: find events that occurred on or after `dateStart`. The date should be provided in YYYY-MM-DD format, `datetime.time` or `datetime.datetime`.
+* `dateEnd`: find events that occurred before or on `dateEnd`. The date should be provided in YYYY-MM-DD format, `datetime.time` or `datetime.datetime`.
 * `minArticlesInEvent`: find events that have been reported in at least `minArticlesInEvent` articles (regardless of language).
 * `maxArticlesInEvent`: find events that have not been reported in more than `maxArticlesInEvent` articles (regardless of language).
 * `dateMentionStart`: find events where articles explicitly mention a date that is equal or greater than `dateMentionStart`.
 * `dateMentionEnd`: find events where articles explicitly mention a date that is lower or equal to `dateMentionEnd`.
-* `ignoreKeywords`: ignore events where articles about the event mention the provided keywords. Specify value as string or list in `QueryItems.OR()` or `QueryItems.AND()`.
-* `ignoreConceptUri`: ignore events that are about all provided concepts. Specify value as string or list in `QueryItems.OR()` or `QueryItems.AND()`.
-* `ignoreCategoryUri`: ignore events that are about the provided set of categories. Specify value as string or list in `QueryItems.OR()` or `QueryItems.AND()`.
-* `ignoreSourceUri`: ignore events that have have articles which have been reported by the specified list of news sources. Specify value as string or list in `QueryItems.OR()`.
-* `ignoreSourceLocationUri`: ignore events that have have articles which have been reported by news sources located at the specified geographic location(s). Specify value as string or list in `QueryItems.OR()`.
-* `ignoreSourceGroupUri`: ignore events that have have articles which have been reported by the news sources assigned to the specified source groups. Specify value as string or list in `QueryItems.OR()`.
-* `ignoreAuthorUri`: ignore events that contain articles that were reported by the specified author(s). Specify value as string or list in `QueryItems.OR()`.
-* `ignoreLang`: ignore events that are reported in any of the provided languages. Specify value as string or list in `QueryItems.OR()`. See [supported languages](Supported-languages) for the list of language codes to use.
-* `ignoreLocationUri`: ignore events that occured in any of the provided locations. A location can be a city or a place. Specify value as string or list in `QueryItems.OR()`.
+* `ignoreKeywords`: ignore events where articles about the event mention the provided keywords. Specify the value as string or list in `QueryItems.OR()` or `QueryItems.AND()`.
+* `ignoreConceptUri`: ignore events that are about all provided concepts. Specify the value as string or list in `QueryItems.OR()` or `QueryItems.AND()`.
+* `ignoreCategoryUri`: ignore events that are about the provided set of categories. Specify the value as string or list in `QueryItems.OR()` or `QueryItems.AND()`.
+* `ignoreSourceUri`: ignore events that have articles which have been reported by the specified list of news sources. Specify the value as string or list in `QueryItems.OR()`.
+* `ignoreSourceLocationUri`: ignore events that have articles which have been reported by news sources located at the specified geographic location(s). Specify the value as string or list in `QueryItems.OR()`.
+* `ignoreSourceGroupUri`: ignore events that have articles which have been reported by the news sources assigned to the specified source groups. Specify the value as string or list in `QueryItems.OR()`.
+* `ignoreAuthorUri`: ignore events that contain articles that were reported by the specified author(s). Specify the value as string or list in `QueryItems.OR()`.
+* `ignoreLang`: ignore events that are reported in any of the provided languages. Specify the value as string or list in `QueryItems.OR()`. See [supported languages](Supported-languages) for the list of language codes to use.
+* `ignoreLocationUri`: ignore events that occurred in any of the provided locations. A location can be a city or a place. Specify value as string or list in `QueryItems.OR()`.
 * `keywordsLoc`: where should we look when searching using the keywords provided by `keywords` parameter. "body" (default), "title", or "body,title"
 * `ignoreKeywordsLoc`: where should we look when data should be used when searching using the keywords provided by `ignoreKeywords` parameter. "body" (default), "title", or "body,title"
 * `requestedResult`: the information that should be returned as the result of the query. If `None` then by default we set `RequestEventsInfo()`.
@@ -174,7 +174,7 @@ RequestEventsUriWgtList(page = 1,
     sortBy = "rel", sortByAsc = False)
 ```
 
-`RequestEventsUriWgtList` returns a simple list of event uris and their weights that match criteria. Useful if you wish to obtain the full list of event URIs in a single query.
+`RequestEventsUriWgtList` returns a simple list of event URIs and their weights that match criteria. Useful if you wish to obtain the full list of event URIs in a single query.
 * `page`: determines the page of the results to return (starting from 1).
 * `count`: determines the number of events to return. Max events that can be returned per call is 100.000.
 * `sortBy`: sets the order in which the resulting events are first sorted, before returning. Options: `date` (by event date), `rel` (relevance to the query), `size` (number of articles), `socialScore` (amount of shares in social media).
@@ -232,7 +232,7 @@ RequestEventsConceptGraph(conceptCount = 50,
     returnInfo = ReturnInfo())
 ```
 
-`RequestEventsConceptGraph` returns a graph of concepts. Concepts are connected if they are frequently occuring in the same events.
+`RequestEventsConceptGraph` returns a graph of concepts. Concepts are connected if they are frequently occurring in the same events.
 * `conceptCount`: number of top concepts (nodes) to return (at most 1,000).
 * `linkCount`: number of edges in the graph (at most 2,000).
 * `eventsSampleSize`: on what sample of events should the graph be computed (at most 50.000).
@@ -336,25 +336,30 @@ RequestEventsRecentActivity(maxEventCount = 50,
 
 `RequestEventsRecentActivity` is to be used to get the events that match the particular set of search conditions and were identified/updated in Event Registry after the specified time.
 * `maxEventCount`: maximum number of events to return (max 2000). If more than 50 events are requested then the correspondingly higher number of tokens will be used with a single call.
-* `updatesAfterTm`: starting time after which the resulting events should be identified/updated in Event Registry. Specify a datetime instance or a string in format 'YYYY-MM-DDTHH:MM:SS.SSSS' that represents time in ISO format. When making consecutive calls, you can use value `currTime` returned from a previous call.
+* `updatesAfterTm`: starting time after which the resulting events should be identified/updated in Event Registry. Specify a datetime instance or a string in the format 'YYYY-MM-DDTHH:MM:SS.SSSS' that represents time in ISO format. When making consecutive calls, you can use value `currTime` returned from a previous call.
 * `updatesAfterMinsAgo`: instead of specifying the `updatesAfterTm` you can also simply ask to get content that was identified/updated after some minutes ago. You can use this if you are calling the API in regular time intervals.
-* `updatesUntilTm`: ending time before which the resulting events should be created/updated in Event Registry. Specify a datetime instance or a string in format 'YYYY-MM-DDTHH:MM:SS.SSSS' that represents time in ISO format.
+* `updatesUntilTm`: ending time before which the resulting events should be created/updated in Event Registry. Specify a datetime instance or a string in the format 'YYYY-MM-DDTHH:MM:SS.SSSS' that represents time in ISO format.
 * `updatesUntilMinsAgo`: instead of specifying the `updatesUntilTm` you can also simply ask to get events that were created/updated before this number of minutes ago.
 * `mandatoryLocation`: should we limit events to only those for which we were able to identify it's geographical location?
 * `lang`: limit resulting events to the ones that are reported in the selected language(s).
-* `minAvgCosSim`: what should be the minimum similarity of the articles in the returned events? Higher value will only return events with articles with similar content. Valid values are between 0 and 1.
+* `minAvgCosSim`: what should be the minimum similarity of the articles in the returned events? A high value will only return events with articles with similar content. Valid values are between 0 and 1.
 * `returnInfo`: the details about the types of returned data to include. See [details](ReturnInfo-class).
 
 
 
 ## Advanced query language
 
-For many users, simply providing a list of concepts, keywords, sources etc. is not sufficient and a more complex way of specifying a query is required. For such purposes we provide a query language where conditions can be specified in particular JSON object, that resembles the query language used by the MongoDB. The grammar for the language is as follows:
+For many users, simply providing a list of concepts, keywords, sources etc. is not sufficient and a more complex way of specifying a query is required. For such purposes, we provide a query language where conditions can be specified in a particular JSON object, that resembles the query language used by the MongoDB. The grammar for the language is as follows:
 
 ```
 ComplexEventQuery ::=
 {
     "$query": CombinedQuery | BaseQuery,
+
+    "$filter": {
+        "minSentiment": null | float([-1,1]),
+        "maxSentiment": null | float([-1,1])
+    }
 }
 
 CombinedQuery ::=
@@ -469,7 +474,7 @@ q.setRequestedResult(RequestEventsInfo())
 res = self.er.execQuery(q)
 ```
 
-In this case you need to make sure you're providing a valid query in the JSON.
+In this case, you need to make sure you're providing a valid query in the JSON.
 
 Similarly, if you would  like to use the `QueryEventsIter` to quickly iterate over the results, you can also use the `initWithComplexQuery` method like this:
 
