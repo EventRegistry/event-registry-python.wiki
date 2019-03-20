@@ -25,7 +25,7 @@ Each call to the `recentQ.getUpdates(er)` will provide you with a list of articl
 
 ## Feed of new/updated events
 
-Similarly as for the articles, we can also ask Event Registry for a feed of new events. In this case, the list will also include the events that were just updated (for example with a new article about this event). An example code to get the list of new or updated events would be:
+As for the articles, we can also ask Event Registry for a feed of new events. In this case, the list will also include the events that were just updated (for example with a new article about this event). An example code to get the list of new or updated events would be:
 
 ```python
 from eventregistry import *
