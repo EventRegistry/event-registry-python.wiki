@@ -46,35 +46,34 @@ QueryEventArticlesIter(eventUri,
     A single keyword/phrase can be provided as a string, multiple keywords/phrases can be provided as a list of strings.
     Use `QueryItems.AND()` if *all* provided keywords/phrases should be mentioned, or `QueryItems.OR()` if *any* of the keywords/phrases should be mentioned.
     or `QueryItems.OR()` to specify a list of keywords where any of the keywords have to appear
-* `conceptUri`: limit the event articles to those where the concept with concept uri is mentioned.
-    A single concept uri can be provided as a string, multiple concept uris can be provided as a list of strings.
+* `conceptUri`: limit the event articles to those where the concept with concept URI is mentioned.
+    A single concept URI can be provided as a string, multiple concept URIs can be provided as a list of strings.
     Use `QueryItems.AND()` if *all* provided concepts should be mentioned, or `QueryItems.OR()` if *any* of the concepts should be mentioned.
-    To obtain a concept uri using a concept label use `EventRegistry.getConceptUri()`.
+    To obtain a concept URI using a concept label use `EventRegistry.getConceptUri()`.
 * `categoryUri`: limit the event articles to those that are assigned into a particular category.
     A single category can be provided as a string, while multiple categories can be provided as a list in `QueryItems.AND()` or `QueryItems.OR()`.
-    A category uri can be obtained from a category name using `EventRegistry.getCategoryUri()`.
+    A category URI can be obtained from a category name using `EventRegistry.getCategoryUri()`.
 * `sourceUri`: limit the event articles to those that were written by a news source sourceUri.
-    If multiple sources should be considered use `QueryItems.OR()` to provide the list of sources.
-    Source uri for a given news source name can be obtained using `EventRegistry.getNewsSourceUri()`.
+    If multiple sources should be considered, use `QueryItems.OR()` to provide a list of sources.
+    Source URI for a given news source name can be obtained using `EventRegistry.getNewsSourceUri()`.
 * `sourceLocationUri`: limit the event articles to those that were written by news sources located in the given geographic location.
     If multiple source locations are provided, then put them into a list inside `QueryItems.OR()`
-    Location uri can either be a city or a country. Location uri for a given name can be obtained using `EventRegistry.getLocationUri()`.
+    Location URI can either be a city or a country. Location URI for a given name can be obtained using `EventRegistry.getLocationUri()`.
 * `sourceGroupUri`: limit the event articles to those that were written by news sources that are assigned to the specified source group.
     If multiple source groups are provided, then put them into a list inside `QueryItems.OR()`
-    Source group uri for a given name can be obtained using `EventRegistry.getSourceGroupUri()`.
+    Source group URI for a given name can be obtained using `EventRegistry.getSourceGroupUri()`.
 * `authorUri`: find articles that were written by a specific author.
-    If multiple authors should be considered use `QueryItems.OR()` to provide the list of authors.
-    Author uri for a given author name can be obtained using `EventRegistry.getAuthorUri()`.
-* `locationUri`: find articles that describe something that occured at a particular location.
-    If value can be a string or a list of strings provided in `QueryItems.OR()`.
-    Location uri can either be a city or a country. Location uri for a given name can be obtained using `EventRegistry.getLocationUri()`.
-* `dateStart`: find articles that were written on or after dateStart. Date should be provided in YYYY-MM-DD format, datetime.time or datetime.datetime.
-* `dateEnd`: find articles that occured before or on dateEnd. Date should be provided in YYYY-MM-DD format, datetime.time or datetime.datetime.
+    If multiple authors should be considered, use `QueryItems.OR()` to provide a list of authors.
+    Author URI for a given author name can be obtained using `EventRegistry.getAuthorUri()`.
+* `locationUri`: find articles that describe something that occurred at a particular location. The value can be a string or a list of strings provided in `QueryItems.OR()`.
+    Location URI can either be a city or a country. Location URI for a given name can be obtained using `EventRegistry.getLocationUri()`.
+* `dateStart`: find articles that were written on or after dateStart. The date should be provided in YYYY-MM-DD format, datetime.time or datetime.datetime.
+* `dateEnd`: find articles that occurred before or on dateEnd. The date should be provided in YYYY-MM-DD format, datetime.time or datetime.datetime.
 * `dateMentionStart`: limit the event articles to those that explicitly mention a date that is equal or greater than dateMentionStart.
 * `dateMentionEnd`: limit the event articles to those that explicitly mention a date that is lower or equal to dateMentionEnd.
 * `keywordsLoc`: where should we look when searching using the keywords provided by "keywords" parameter. "body" (default), "title", or "body,title"
-* `startSourceRankPercentile`: starting percentile of the sources to consider in the results (default: 0). Value should be in range 0-100 and divisible by 10.
-* `endSourceRankPercentile`: ending percentile of the sources to consider in the results (default: 100). Value should be in range 0-100 and divisible by 10.
+* `startSourceRankPercentile`: starting percentile of the sources to consider in the results (default: 0). The value should be in range 0-100 and divisible by 10.
+* `endSourceRankPercentile`: ending percentile of the sources to consider in the results (default: 100). The value should be in range 0-100 and divisible by 10.
 
 * `sortBy`: how should the articles be sorted before we decide which ones to return. Options: `id` (internal id), `date` (published date), `cosSim` (closeness to event centroid), `socialScore` (total shares in social media).
 * `returnInfo`: sets the properties of various types of data that is returned (articles, concepts, categories, news sources, ...)
@@ -98,9 +97,9 @@ execQuery(er,
     returnInfo = ReturnInfo(articleInfo = ArticleInfoFlags(bodyLen = -1)),
     maxItems = -1)
 ```
-The `execQuery` returns an iterator over the articles in the event. The meaning of the parameters the `execQuery` method accepts is as follows: Most commonly, the parameters set are the `er`, `sortBy`, `returnInfo` and potentially `maxItems`, but the class also supports limiting results to a subset of articles about the event by specifying parameters that are otherwise available when searching for articles in general. Full list of parameters is described below:
-* `er`: instance of EventRegistry class that should be used to obtain the necessary data.
-* `sortBy`: order in which event articles are sorted. Options: `id` (internal id), `date` (published date), `cosSim` (closeness to event centroid), `sourceImportance` (importance of the news source), `socialScore` (total shares in social media).
+The `execQuery` returns an iterator over the articles in the event. The meaning of the parameters the `execQuery` method accepts is as follows: Most commonly, the parameters set are the `er`, `sortBy`, `returnInfo` and potentially `maxItems`, but the class also supports limiting results to a subset of articles about the event by specifying parameters that are otherwise available when searching for articles in general. A full list of parameters is described below:
+* `er`: an instance of EventRegistry class that should be used to obtain the necessary data.
+* `sortBy`: the order in which event articles are sorted. Options: `id` (internal id), `date` (published date), `cosSim` (closeness to event centroid), `sourceImportance` (importance of the news source), `socialScore` (total shares in social media).
 * `sortByAsc`: should the results be sorted in ascending order (`True`) or descending (`False`).
 * `returnInfo`: what details should be included in the returned information. See [details](ReturnInfo-class).
 * `maxItems`: max number of about the event to return by the iterator. Use default (-1) to simply return all the articles.
@@ -201,35 +200,34 @@ RequestEventArticles(page = 1,
     A single keyword/phrase can be provided as a string, multiple keywords/phrases can be provided as a list of strings.
     Use `QueryItems.AND()` if *all* provided keywords/phrases should be mentioned, or `QueryItems.OR()` if *any* of the keywords/phrases should be mentioned.
     or `QueryItems.OR()` to specify a list of keywords where any of the keywords have to appear
-* `conceptUri`: limit the event articles to those where the concept with concept uri is mentioned.
-    A single concept uri can be provided as a string, multiple concept uris can be provided as a list of strings.
+* `conceptUri`: limit the event articles to those where the concept with concept URI is mentioned.
+    A single concept URI can be provided as a string, multiple concept URIs can be provided as a list of strings.
     Use `QueryItems.AND()` if *all* provided concepts should be mentioned, or `QueryItems.OR()` if *any* of the concepts should be mentioned.
-    To obtain a concept uri using a concept label use `EventRegistry.getConceptUri()`.
+    To obtain a concept URI using a concept label use `EventRegistry.getConceptUri()`.
 * `categoryUri`: limit the event articles to those that are assigned into a particular category.
     A single category can be provided as a string, while multiple categories can be provided as a list in `QueryItems.AND()` or `QueryItems.OR()`.
-    A category uri can be obtained from a category name using `EventRegistry.getCategoryUri()`.
+    A category URI can be obtained from a category name using `EventRegistry.getCategoryUri()`.
 * `sourceUri`: limit the event articles to those that were written by a news source sourceUri.
-    If multiple sources should be considered use `QueryItems.OR()` to provide the list of sources.
-    Source uri for a given news source name can be obtained using `EventRegistry.getNewsSourceUri()`.
+    If multiple sources should be considered, use `QueryItems.OR()` to provide a list of sources.
+    Source URI for a given news source name can be obtained using `EventRegistry.getNewsSourceUri()`.
 * `sourceLocationUri`: limit the event articles to those that were written by news sources located in the given geographic location.
     If multiple source locations are provided, then put them into a list inside `QueryItems.OR()`
-    Location uri can either be a city or a country. Location uri for a given name can be obtained using `EventRegistry.getLocationUri()`.
+    Location URI can either be a city or a country. Location URI for a given name can be obtained using `EventRegistry.getLocationUri()`.
 * `sourceGroupUri`: limit the event articles to those that were written by news sources that are assigned to the specified source group.
     If multiple source groups are provided, then put them into a list inside `QueryItems.OR()`
-    Source group uri for a given name can be obtained using `EventRegistry.getSourceGroupUri()`.
+    Source group URI for a given name can be obtained using `EventRegistry.getSourceGroupUri()`.
 * `authorUri`: find articles that were written by a specific author.
-    If multiple authors should be considered use `QueryItems.OR()` to provide the list of authors.
-    Author uri for a given author name can be obtained using `EventRegistry.getAuthorUri()`.
-* `locationUri`: find articles that describe something that occured at a particular location.
-    If value can be a string or a list of strings provided in `QueryItems.OR()`.
-    Location uri can either be a city or a country. Location uri for a given name can be obtained using `EventRegistry.getLocationUri()`.
-* `dateStart`: find articles that were written on or after dateStart. Date should be provided in YYYY-MM-DD format, datetime.time or datetime.datetime.
-* `dateEnd`: find articles that occured before or on dateEnd. Date should be provided in YYYY-MM-DD format, datetime.time or datetime.datetime.
+    If multiple authors should be considered, use `QueryItems.OR()` to provide a list of authors.
+    Author URI for a given author name can be obtained using `EventRegistry.getAuthorUri()`.
+* `locationUri`: find articles that describe something that occurred at a particular location. The value can be a string or a list of strings provided in `QueryItems.OR()`.
+    Location URI can either be a city or a country. Location URI for a given name can be obtained using `EventRegistry.getLocationUri()`.
+* `dateStart`: find articles that were written on or after dateStart. The date should be provided in YYYY-MM-DD format, datetime.time or datetime.datetime.
+* `dateEnd`: find articles that occurred before or on dateEnd. The date should be provided in YYYY-MM-DD format, datetime.time or datetime.datetime.
 * `dateMentionStart`: limit the event articles to those that explicitly mention a date that is equal or greater than dateMentionStart.
 * `dateMentionEnd`: limit the event articles to those that explicitly mention a date that is lower or equal to dateMentionEnd.
 * `keywordsLoc`: where should we look when searching using the keywords provided by "keywords" parameter. "body" (default), "title", or "body,title"
-* `startSourceRankPercentile`: starting percentile of the sources to consider in the results (default: 0). Value should be in range 0-100 and divisible by 10.
-* `endSourceRankPercentile`: ending percentile of the sources to consider in the results (default: 100). Value should be in range 0-100 and divisible by 10.
+* `startSourceRankPercentile`: starting percentile of the sources to consider in the results (default: 0). The value should be in range 0-100 and divisible by 10.
+* `endSourceRankPercentile`: ending percentile of the sources to consider in the results (default: 100). The value should be in range 0-100 and divisible by 10.
 
 * `sortBy`: how should the articles be sorted before we decide which ones to return. Options: `id` (internal id), `date` (published date), `cosSim` (closeness to event centroid), `socialScore` (total shares in social media).
 * `returnInfo`: sets the properties of various types of data that is returned (articles, concepts, categories, news sources, ...)
