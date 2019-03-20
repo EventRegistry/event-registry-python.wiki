@@ -6,7 +6,7 @@ er = EventRegistry(apiKey = YOUR_API_KEY)
 ```
 
 The constructor accepts several relevant parameters, that you can modify:
-* `apiKey` [default: None]. The API key for your account that should be used when making the requests. If API key is not provided, we will try to load the key from the `settings.json` file. See the [Authorization](#authorization) section to see how to obtain the API key and how to use the `settings.json` file.
+* `apiKey` [default: None]. The API key for your account that should be used when making the requests. If the API key is not provided, we will try to load the key from the `settings.json` file. See the [Authorization](#authorization) section to see how to obtain the API key and how to use the `settings.json` file.
 * `host` [default: "http://eventregistry.org"]. The URL where the Event Registry is available. When testing some new features, you might need to specify a different URL.
 * `logging` [default: False]. Should the executed web requests be logged in the requests_log.txt file in the package directory?
 * `minDelayBetweenRequests` [default: 0.5]. What should be the minimum delay in seconds between two requests sent to Event Registry. If a user will be sending requests too often, his/her account might get temporarily disabled.
@@ -15,7 +15,7 @@ The constructor accepts several relevant parameters, that you can modify:
 
 ## Authorization
 
-When accessing data in Event Registry you have to specify an API key so that we know how many requests you have made. To obtain the API key, you have to first [register for an account](http://eventregistry.org/register) (registration is free). Once you activate your account and login to ER, visit your [profile page](http://eventregistry.org/me?tab=settings) where you can find you API key.
+When accessing data in Event Registry you have to specify an API key so that we know how many requests you have made. To obtain the API key, you have to first [register for an account](http://eventregistry.org/register) (registration is free). Once you activate your account and login to ER, visit your [profile page](http://eventregistry.org/me?tab=settings) where you can find your API key.
 
 Since you will likely create multiple instances of Event Registry class in your various scripts, it makes sense that you don't specify the `apiKey` parameter explicitly each time in case you decide to generate a new key. To avoid having to specify the `apiKey` in your scripts you can also create a `settings.json` file in the `eventregistry` package directory. The content of the file should be a simple JSON object:
 
@@ -25,7 +25,7 @@ Since you will likely create multiple instances of Event Registry class in your 
 }
 ```
 
-`YOUR_API_KEY` should in this case be a string containing the value provided to you on your [profile page](http://eventregistry.org/me?tab=settings). When creating the `EventRegistry` instance without specifying the `apiKey` parameter, we will try to locate this file and read the `apiKey` from it.
+`YOUR_API_KEY` should be a string containing the value provided to you on your [profile page](http://eventregistry.org/me?tab=settings). When creating the `EventRegistry` instance without specifying the `apiKey` parameter, we will try to locate this file and read the `apiKey` from it.
 
 ## Execute query method
 
@@ -36,7 +36,7 @@ This is the method that you will use the most since it is used for executing all
 
 ## Autosuggestion methods
 
-As mentioned in the [terminology](Terminology) page, Event Registry operates with concepts, categories and news sources which all have their unique identifiers (URIs). When using the concepts/categories/news sources in search you will refer to them by their URI. As a user you will likely not know these URIs but will instead know the label or part of the label by which it is known. In order to find the URI that you need, Event Registry provides various autosuggest methods. The group of methods `suggest*()` provides a list of items that best match the input text, while the group of methods `get*Uri()` return only the URI of the best candidate based on the input text.
+As mentioned in the [terminology](Terminology) page, Event Registry operates with concepts, categories and news sources which all have their unique identifiers (URIs). When using the concepts/categories/news sources in search you will refer to them by their URI. As a user, you will likely not know these URIs but will instead know the label or part of the label by which it is known. In order to find the URI that you need, Event Registry provides various autosuggest methods. The group of methods `suggest*()` provides a list of items that best match the input text, while the group of methods `get*Uri()` return only the URI of the best candidate based on the input text.
 
 ### Suggest a list of items
 
@@ -81,7 +81,7 @@ EventRegistry.suggestCategories(prefix, page = 1, count = 20)
 
 **Suggest news sources**
 
-`EventRegistry.suggestNewsSources` method provides the list of news sources that match the prefix in the sources's title or host url.
+`EventRegistry.suggestNewsSources` method provides the list of news sources that match the prefix in the sources' title or host URL.
 
 ```python
 EventRegistry.suggestNewsSources(prefix, page = 1, count = 20)
@@ -89,7 +89,7 @@ EventRegistry.suggestNewsSources(prefix, page = 1, count = 20)
 
 ### Suggest the single best item URI
 
-Methods below provide the single best item's URI that matches the given input text. You will use this method if you will be sure that the autosuggest will return as the first item the one that you want to use in your query.
+Methods below provide the single best item's URI that matches the given input text. You will use this method if you will be sure that the auto suggest will return as the first item the one that you want to use in your query.
 
 **Get concept URI**
 
@@ -123,7 +123,7 @@ EventRegistry.getNewsSourceUri(sourceName)
 
 ## Utility methods
 
-`EventRegistry.format(obj)` will generate a string with pretty formating of the python object (dict or list). Useful for printing.
+`EventRegistry.format(obj)` will generate a string with pretty formatting of the python object (dict or list). Useful for printing.
 
 `EventRegistry.getRecentStats()` will return statistics about the data imported in the Event Registry.
 
