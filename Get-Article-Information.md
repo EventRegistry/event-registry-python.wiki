@@ -44,7 +44,7 @@ The `articleUriOrUriList` can be a string representing a single article URI (new
 
 **Methods**
 
-The article URIs are provided as results of some queries, such as RequestEventArticleUris() result in the [QueryEvent()](Query-event). In some cases we would simply like to iterate over some larger set of articles and in this cases, a possible solution is also to use a static method `queryById`. Article IDs in Event Registry start at 0 and end at the current number of imported news articles (which can be seen in the statistics table on [ER Homepage](http://eventregistry.org/searchEvents)). To get information about first 200 Event Registry articles, one can use the following constructor for `QueryArticle()`:
+The article URIs are provided as results of some queries, such as RequestEventArticleUris() result in the [QueryEvent()](Query-event). In some cases we would simply like to iterate over some larger set of articles and in this cases, a possible solution is also to use a static method `queryById`. Article IDs in Event Registry start at 0 and end at the current number of imported news articles (which can be seen in the statistics table on [ER Homepage](http://eventregistry.org/searchEvents)). To get information about the first 200 Event Registry articles, one can use the following constructor for `QueryArticle()`:
 
 ```python
 q = QueryArticle.queryById(range(200))
