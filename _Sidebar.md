@@ -25,6 +25,5 @@
 [Feed of new articles/events](Feed-of-new-articles-events)  
 [Social media shares](Social-shares)  
 [Daily trends](Trends)  
-[Mentions in news or social media](Number-of-mentions-in-news-or-social-media)  
-[Find event for your own text](Event-for-your-text)  
+[Find the event for your own text](Event-for-your-text)  
 [Article URL to URI mapping](Article-URL-to-URI-mappings)
