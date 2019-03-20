@@ -1,6 +1,6 @@
 When you make a query and ask for a list of articles or events, you will see a parameter named `returnInfo` which expects an instance of a class of type `ReturnInfo`. Similarly, the parameter appears for several other query types, such as trending concepts or info about sources or categories.
 
-`ReturnInfo` is a class that can be used to specify which properties should be returned for each returned data type (events, articles, concepts, ...). The format in which different properties for individual data types are returned are described in detail in the [Data Models](Data-models) page. The `ReturnInfo` class is just used to specify if a certain property should be included in the returned output or not. The constructor of the class accepts the following arguments:
+`ReturnInfo` is a class that can be used to specify which properties should be returned for each returned data type (events, articles, concepts, ...). The format in which different properties for individual data types are returned is described in detail in the [Data Models](Data-models) page. The `ReturnInfo` class is just used to specify if a certain property should be included in the returned output or not. The constructor of the class accepts the following arguments:
 
 ```python
 ReturnInfo(
@@ -52,13 +52,13 @@ ArticleInfoFlags(bodyLen = -1,
 * `title`: article title
 * `body`: article body
 * `url`: article URL
-* `eventUri`: uri of the event to which the article belongs
+* `eventUri`: URI of the event to which the article belongs
 * `authors`: the list of authors of the news article
 * `concepts`: the list of concepts mentioned in the article. Properties are set by `ConceptInfoFlags()`.
 * `categories`: the list of categories assigned to the article. Properties are set by `CategoryInfoFlags()`.
 * `links`: links identified in the news article
-* `videos`: urls to the videos idnetified in the article
-* `image`: url to the image associated with the article
+* `videos`: URLs to the videos identified in the article
+* `image`: URL to the image associated with the article
 * `socialScore`: information about the number of times the article was shared on different social media
 * `sentiment`: article sentiment
 * `location`: the geographic location that the event mentioned in the article is about. Properties are set by `LocationInfoFlags()`.
@@ -66,7 +66,7 @@ ArticleInfoFlags(bodyLen = -1,
 * `extractedDates`: the list of dates found mentioned in the article
 * `duplicateList`: the list of articles that are a copy of this article. Properties are set by `ArticleInfoFlags()`.
 * `originalArticle`: if the article is a duplicate, this will provide information about the original article. Properties are set by `ArticleInfoFlags()`.
-* `storyUri`: uri of the story (cluster) to which the article belongs
+* `storyUri`: URI of the story (cluster) to which the article belongs
 
 
 ## EventInfoFlags
@@ -92,7 +92,7 @@ EventInfoFlags(title = True,
 * `articleCounts`: return the number of articles that are assigned to the event
 * `concepts`: return information about the main concepts related to the event. Properties are set by `ConceptInfoFlags()`.
 * `categories`: return information about the categories related to the event. Properties are set by `CategoryInfoFlags()`.
-* `location`: return the location where the event occured. Properties are set by `CategoryInfoFlags()`.
+* `location`: return the location where the event occurred. Properties are set by `CategoryInfoFlags()`.
 * `date`: return information about the date of the event
 * `commonDates`: return the dates that were commonly found in the articles about the event
 * `stories`: return the list of stories (clusters) that are about the event. Properties are set by `StoryInfoFlags()`.
@@ -115,7 +115,7 @@ SourceInfoFlags(title = True,
     sourceGroups = False)
 ```
 
-* `title`: title of the news source
+* `title`: the title of the news source
 * `description`: description of the news source
 * `location`: geographic location of the news source. Properties are set by `LocationInfoFlags()`.
 * `ranking`: obtain various rankings of the news source
@@ -137,11 +137,11 @@ CategoryInfoFlags(parentUri = False,
     trendingSource = "news")
 ```
 
-* `parentUri`: uri of the parent category
-* `childrenUris`: the list of category uris that are children of the category
-* `trendingScore`: information about how the category is currently trending. The score is computed as Pearson residual by comparing the trending of the category in last 2 days compared to last 14 days
+* `parentUri`: URI of the parent category
+* `childrenUris`: the list of category URIs that are children of the category
+* `trendingScore`: information about how the category is currently trending. The score is computed as Pearson residual by comparing the trending of the category in the last 2 days compared to the last 14 days
 * `trendingHistory`: information about the number of times articles were assigned to the category in last 30 days
-* `trendingSource`: source of information to be used when computing the trending score for a category. Relevant only if `CategoryInfoFlags.trendingScore` == True or `CategoryInfoFlags.trendingHistory` == True. Valid options: *news*, *social*
+* `trendingSource`: the source of information to be used when computing the trending score for a category. Relevant only if `CategoryInfoFlags.trendingScore` == True or `CategoryInfoFlags.trendingHistory` == True. Valid options: *news*, *social*
 
 
 ## ConceptInfoFlags
@@ -170,9 +170,9 @@ ConceptInfoFlags(type = "concepts",
 * `description`: description of the concept
 * `conceptClassMembership`: provide a list of concept classes where the concept is a member
 * `conceptClassMembershipFull`: provide a list of concept classes and their parents where the concept is a member
-* `trendingScore`: information about how the concept is currently trending. The score is computed as Pearson residual by comparing the trending of the concept in last 2 days compared to last 14 days
+* `trendingScore`: information about how the concept is currently trending. The score is computed as Pearson residual by comparing the trending of the concept in the last 2 days compared to the last 14 days
 * `trendingHistory`: information about the number of times articles were assigned to the concept in last 30 days
-* `trendingSource`: source of information to be used when computing the trending score for a concept. Relevant only if `ConceptInfoFlags.trendingScore` == True or `ConceptInfoFlags.trendingHistory` == True. Valid options: *news*, *social*
+* `trendingSource`: the source of information to be used when computing the trending score for a concept. Relevant only if `ConceptInfoFlags.trendingScore` == True or `ConceptInfoFlags.trendingHistory` == True. Valid options: *news*, *social*
 
 
 ## LocationInfoFlags
@@ -249,11 +249,11 @@ StoryInfoFlags(basicStats = True,
 ```
 
 * `basicStats`: core stats about the story
-* `location`: geographic location that the story is about. Properties are set by `LocationInfoFlags()`.
+* `location`: the geographic location that the story is about. Properties are set by `LocationInfoFlags()`.
 * `categories`: categories associated with the story. Properties are set by `CategoryInfoFlags()`.
 * `date`: date of the story
 * `concepts`: return information about the main concepts related to the story. Properties are set by `ConceptInfoFlags()`.
-* `title`: title of the story
+* `title`: the title of the story
 * `summary`: summary of the story
 * `medoidArticle`: the article that is closest to the center of the cluster of articles assigned to the story. Properties are set by `ArticleInfoFlags()`.
 * `commonDates`: dates that were frequently identified in the articles belonging to the story
