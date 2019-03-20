@@ -18,7 +18,7 @@ To ensure the package has been properly installed run python and type:
 import eventregistry
 ```
 
-If you don't get any error messages then your installation has been successful.
+If you don't get any error messages, then your installation has been successful.
 
 ### Updating the package
 
@@ -28,7 +28,7 @@ As features are added to the package you will need at some point to update it. I
 
 ### Authentication and API key
 
-When making queries to Event Registry you will have to use an API key that you can obtain for free. The details how to obtain and use the key are described in the [Authorization](EventRegistry-class#authorization) section.
+When making queries to Event Registry you will have to use an API key that you can obtain for free. The details on how to obtain and use the key are described in the [Authorization](EventRegistry-class#authorization) section.
 
 ## Four simple examples to get you interested
 
@@ -83,7 +83,7 @@ print er.execQuery(q)
 
 ## Learning from examples
 
-We believe that it's easiest to learn how to use our service by looking at examples. For this reason we have prepared examples of various most used features. View the examples grouped by main search actions:
+We believe that it's easiest to learn how to use our service by looking at examples. For this reason, we have prepared examples of various most used features. View the examples grouped by main search actions:
 
 [View examples of searching for articles](https://github.com/EventRegistry/event-registry-python/blob/master/eventregistry/examples/QueryArticlesExamples.py)
 
@@ -109,7 +109,7 @@ Depending on your interest and existing knowledge of the `eventregistry` package
 
 **[Querying articles](Searching-for-articles)**. Read if you want to search for articles based on the publisher's URL, article date, mentioned concepts or others.
 
-**[Trends](Trends)**. Are you interested in finding which concepts are currently trending the most in the news? Maybe which movie actor is most popular in social media? How about trending of various news categories?
+**[Trends](Trends)**. Are you interested in finding which concepts are currently trending the most in the news? Maybe which movie actor is most popular in social media? How about the trending of various news categories?
 
 **[Articles and events shared the most on social media](Social-shares)**. Do you want to get the list of articles that have been shared the most on Facebook and Twitter on a particular date? What about the most relevant event based on shares on social media?
 
