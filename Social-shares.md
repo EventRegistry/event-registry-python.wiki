@@ -1,6 +1,6 @@
 ## Shares of articles/events in social media
 
-In Event Registry we also store information how much individual articles are being shared on social networks, such as Facebook and LinkedIn, Google Plus and others. When requesting article information, you can set the `socialScore = True` flag in `ArticleInfoFlags` and the resulting articles will contain information about the number of shares of the article.
+In Event Registry, we also store information about how many times an individual article has been shared on social networks, such as Facebook and LinkedIn, Google Plus and others. When requesting article information, you can set the `socialScore = True` flag in `ArticleInfoFlags` and the resulting articles will contain information about the number of shares of the article.
 
 An example where articles about Apple with the most shares on social media would be:
 
@@ -95,7 +95,7 @@ ret = er.execQuery(q)
 
 ## Most shared events on a given date
 
-As for the articles, we can provide the same functionality also for events. For any given date, the user can obtain the list of events that have the highest `socialScore` value. This list will therefore contain events for which the articles were shared the most. The class that provides this functionality is called `GetTopSharedEvents` and can be used as follows:
+As for the articles, we can provide the same functionality also for events. For any given date, the user can obtain the list of events that have the highest `socialScore` value. This list will, therefore, contain events for which the articles were shared the most. The class that provides this functionality is called `GetTopSharedEvents` and can be used as follows:
 
 ```python
 from eventregistry import *
