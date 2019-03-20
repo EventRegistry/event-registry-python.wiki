@@ -120,6 +120,8 @@ Available details about an event.
     ],
     // when the event happened
     "eventDate": "2016-04-24",
+    // sentiment of the event (can be null if value is not set). Between -1 and 1.
+    "sentiment": -0.2,
     // how much impact on social media did articles about the event get
     "socialScore": 91.4,
     "wgt": 12341243,            // parameter used internally for sorting purposes
@@ -163,9 +165,7 @@ Available details about an event.
     },
     "stories": [
         // list of clusters reporting about the event
-    ],
-    // if event is provided as a result of a query, wgt represent relevance to the query (in range 0-100)
-    "wgt": 98
+    ]
 }
 ```
 
