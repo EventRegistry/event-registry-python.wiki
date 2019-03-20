@@ -1,6 +1,6 @@
 ## Currently supported languages
 
-Below is the list of languages in which we are currently providing content. For each language we also provide the ISO3 language code that should be used when making the search requests.
+Below is the list of languages in which we are currently providing content. For each language, we also provide the ISO3 language code that should be used when making the search requests.
 
 * English (`eng`)
 * Spanish (`spa`)
