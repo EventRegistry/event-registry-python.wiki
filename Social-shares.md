@@ -8,7 +8,7 @@ An example where articles about Apple with the most shares on social media would
 from eventregistry import *
 er = EventRegistry(apiKey = YOUR_API_KEY)
 q = QueryArticles(conceptUri = er.getConceptUri("Apple"))
-q.addRequestedResult(RequestArticlesInfo(
+q.setRequestedResult(RequestArticlesInfo(
     count = 5,
     sortBy = "socialScore",
     returnInfo = ReturnInfo(
