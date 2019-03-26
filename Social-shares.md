@@ -52,7 +52,7 @@ A similar example as above is illustrated below. Now we search for events about 
 
 ```python
 q = QueryEvents(conceptUri = er.getConceptUri("Apple"))
-q.addRequestedResult(RequestEventsInfo(
+q.setRequestedResult(RequestEventsInfo(
     count = 5,
     sortBy = "socialScore",
     returnInfo = ReturnInfo(
