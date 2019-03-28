@@ -12,11 +12,11 @@ q.setRequestedResult(RequestArticlesInfo(
     count = 5,
     sortBy = "socialScore",
     returnInfo = ReturnInfo(
-        articleInfo = ArticleInfoFlags(socialScore= True))))
+        articleInfo = ArticleInfoFlags(socialScore = True))))
 ret = er.execQuery(q)
 ```
 
-The results in `ret` are partially shown below. The shares on Facebook and Twitter are shown in the `socialScore` object.
+The results in `ret` are partially shown below. The shares on Facebook and Twitter are shown in the `shares` object.
 
 ```javascript
 {
