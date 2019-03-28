@@ -25,7 +25,7 @@ The results in `ret` are partially shown below. The shares on Facebook and Twitt
             {
                 "uri": "244825036",
                 "title": "Introducing the Leap Motion - YouTube",
-                "socialScore": {
+                "shares": {
                     "facebook": 72432,
                     "twitter": 1187
                 },
@@ -34,7 +34,7 @@ The results in `ret` are partially shown below. The shares on Facebook and Twitt
             {
                 "uri": "261446268",
                 "title": "Will the Second Generation Apple Watch Have This Amazing New Feature?",
-                "socialScore": {
+                "shares": {
                     "facebook": 4,
                     "twitter": 44576
                 },
@@ -48,7 +48,7 @@ The results in `ret` are partially shown below. The shares on Facebook and Twitt
 
 Based on the shares of the articles in social media we also compute a social score for events. A social score of an event is computed by selecting all articles assigned to the event and sorting them by decreasing social score. Maximum top 30 articles are then selected and an average social score of them is computed and used as the event's social score.
 
-A similar example as above is illustrated below. Now we search for events about Apple and request to get also the `socialScore` property.
+A similar example is illustrated below. Now we search for events about Apple and request to get also the `socialScore` property.
 
 ```python
 q = QueryEvents(conceptUri = er.getConceptUri("Apple"))
@@ -91,7 +91,7 @@ q = GetTopSharedArticles(date = "2015-05-23", count = 30)
 ret = er.execQuery(q)
 ```
 
-`ret` would in this case contain a list of 30 articles that have the highest social score.
+`ret` would, in this case, contain a list of 30 articles that have the highest social score.
 
 ## Most shared events on a given date
 
