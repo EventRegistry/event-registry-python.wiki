@@ -56,6 +56,8 @@ QueryArticlesIter(keywords = None,
     eventFilter = "keepAll",
     startSourceRankPercentile = 0,
     endSourceRankPercentile = 100,
+    minSentiment = -1,
+    maxSentiment = 1,
     dataType = "news",
     requestedResult = None)
 ```
@@ -98,6 +100,8 @@ The parameters for which you don't specify a value will be ignored. In order for
     "skipArticlesWithoutEvent" (skip articles that are not describing any known event in ER);
     "keepOnlyArticlesWithoutEvent" (return only the articles that are not describing any known event in ER). "keepAll" (no filtering, default).
 * `startSourceRankPercentile` and `endSourceRankPercentile`: The parameters can be used to filter the returned articles to include only those that are from news sources that are of a certain ranking. Sources are ranked according to the [global Alexa site ranking](https://www.alexa.com/siteinfo). By setting `startSourceRankPercentile` to 0 and `endSourceRankPercentile` to 20 would, for example, return only articles from top-ranked news sources that would amount to about *approximately 20%* of all matching content. Note: 20 percentiles do not represent 20% of all top sources. The value is used to identify the subset of news sources that generate approximately 20% of our collected news content.
+* `minSentiment`: what should be the minimum sentiment value of an article? The range is from -1 (very negative) to 1 (very positive). NOTE: By setting a non-default value, the results will automatically filtered to English language only, since sentiment can only be computed for English language.
+* `maxSentiment`: what should be the maximum sentiment value of an article? The range is from -1 (very negative) to 1 (very positive). NOTE: By setting a non-default value, the results will automatically filtered to English language only, since sentiment can only be computed for English language.
 * `dataType`: what data types should we search? "news" (news content, default), "pr" (press releases), or "blog".
     If you want to use multiple data types, put them in an array (e.g. ["news", "pr"]).
 * `requestedResult`: the information that should be returned as the result of the query. If `None` then by default we set `RequestEventsInfo()`.
