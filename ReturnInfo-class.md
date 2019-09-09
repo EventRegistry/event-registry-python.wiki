@@ -11,7 +11,7 @@ ReturnInfo(
     conceptInfo = ConceptInfoFlags(),             # details about the concepts to return
     locationInfo = LocationInfoFlags(),           # details about the locations to return
     storyInfo = StoryInfoFlags(),                 # details about the stories to return
-    conceptClassInfo = ConceptInfoFlags(),        # details about the concept classes to return
+    conceptClassInfo = ConceptClassInfoFlags(),        # details about the concept classes to return
     conceptFolderInfo = ConceptFolderInfoFlags()) # details about the concept folders to return
 ```
 For each of the data types, the default flags are set to return the most common set of parameters. In most cases you will not need to modify them.
