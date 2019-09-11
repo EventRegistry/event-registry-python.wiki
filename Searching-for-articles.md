@@ -377,7 +377,7 @@ ComplexArticleQuery ::=
 {
     "$query": CombinedQuery | BaseQuery,
 
-    "$filter": {
+    "$filter": null | {
         "dataType": null | "news" | "blogs" | "pr" | ["news", ...]
         "isDuplicate": null | "keepAll" | "skipDuplicates" | "keepOnlyDuplicates",
         "hasDuplicate": null | "keepAll" | "skipHasDuplicates" | "keepOnlyHasDuplicates",
@@ -449,7 +449,7 @@ A query that would return the list of articles that mention concept AI or phrase
             { "conceptUri": "http://en.wikipedia.org/wiki/Artificial_Intelligence" },
             {
                 "keyword": {
-                    $or: [ "deep learning", "machine learning" ]
+                    "$or": [ "deep learning", "machine learning" ]
                 }
             }
         ],
@@ -461,7 +461,7 @@ A query that would return the list of articles that mention concept AI or phrase
 }
 ```
 
-A query that would return the list of politics related articles about Donald Trump and Hillary Clinton, or business related news that mention Elon Musk:
+A query that would return the list of politics related articles about Donald Trump and Hillary Clinton, or business-related news that mention Elon Musk:
 
 ```
 {
@@ -525,5 +525,5 @@ Similarly, if you would  like to use the `QueryArticlesIter` to quickly iterate 
 er = EventRegistry()
 q = QueryArticlesIter.initWithComplexQuery("{ '$query': { ... } }")
 for article in q.execQuery(er):
-    print article
+    print(article)
 ```
