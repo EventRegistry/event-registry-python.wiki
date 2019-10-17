@@ -42,7 +42,6 @@ ArticleInfoFlags(bodyLen = -1,
     location = False,
     dates = False,
     extractedDates = False,
-    duplicateList = False,
     originalArticle = False,
     storyUri = False)
 ```
@@ -64,7 +63,6 @@ ArticleInfoFlags(bodyLen = -1,
 * `location`: the geographic location that the event mentioned in the article is about. Properties are set by `LocationInfoFlags()`.
 * `dates`: different dates associated with the crawling of the news article
 * `extractedDates`: the list of dates found mentioned in the article
-* `duplicateList`: the list of articles that are a copy of this article. Properties are set by `ArticleInfoFlags()`.
 * `originalArticle`: if the article is a duplicate, this will provide information about the original article. Properties are set by `ArticleInfoFlags()`.
 * `storyUri`: URI of the story (cluster) to which the article belongs
 
@@ -82,6 +80,7 @@ EventInfoFlags(title = True,
     location = True,
     date = True,
     commonDates = False,
+    infoArticle = False,
     stories = False,
     socialScore = False,
     imageCount = 0)
@@ -95,6 +94,7 @@ EventInfoFlags(title = True,
 * `location`: return the location where the event occurred. Properties are set by `CategoryInfoFlags()`.
 * `date`: return information about the date of the event
 * `commonDates`: return the dates that were commonly found in the articles about the event
+* `infoArticle`: return the article from which we have extracted the title and summary of the event
 * `stories`: return the list of stories (clusters) that are about the event. Properties are set by `StoryInfoFlags()`.
 * `socialScore`: score computed based on how frequently the articles in the event were shared on social media
 * `imageCount`: number of images to be returned for an event
@@ -111,8 +111,7 @@ SourceInfoFlags(title = True,
     ranking = False,
     image = False,
     articleCount = False,
-    socialMedia = False,
-    sourceGroups = False)
+    socialMedia = False)
 ```
 
 * `title`: the title of the news source
@@ -122,7 +121,6 @@ SourceInfoFlags(title = True,
 * `image`: image and thumb image for the news source
 * `articleCount`: the number of articles from this news source that are stored in Event Registry
 * `socialMedia`: social media accounts for the news source
-* `sourceGroups`: source groups to which the source belongs
 
 
 ## CategoryInfoFlags
@@ -130,18 +128,10 @@ SourceInfoFlags(title = True,
 Specifies what information about a category should be returned by the API call. The default constructor for `CategoryInfoFlags` looks as follows:
 
 ```python
-CategoryInfoFlags(parentUri = False,
-    childrenUris = False,
-    trendingScore = False,
-    trendingHistory = False,
-    trendingSource = "news")
+CategoryInfoFlags(trendingScore = False)
 ```
 
-* `parentUri`: URI of the parent category
-* `childrenUris`: the list of category URIs that are children of the category
 * `trendingScore`: information about how the category is currently trending. The score is computed as Pearson residual by comparing the trending of the category in the last 2 days compared to the last 14 days
-* `trendingHistory`: information about the number of times articles were assigned to the category in last 30 days
-* `trendingSource`: the source of information to be used when computing the trending score for a category. Relevant only if `CategoryInfoFlags.trendingScore` == True or `CategoryInfoFlags.trendingHistory` == True. Valid options: *news*, *social*
 
 
 ## ConceptInfoFlags
@@ -157,9 +147,7 @@ ConceptInfoFlags(type = "concepts",
     description = False,
     conceptClassMembership = False,
     conceptClassMembershipFull = False,
-    trendingScore = False,
-    trendingHistory = False,
-    trendingSource = "news")
+    trendingScore = False)
 ```
 
 * `type`: which types of concepts should be provided in events, stories, ... Options: *person*, *loc*, *org*, *wiki* (non-entities), *concepts* (=person+loc+org+wiki), *conceptClass*, *conceptFolder*
@@ -168,11 +156,8 @@ ConceptInfoFlags(type = "concepts",
 * `synonyms`: return concept synonyms (if any)
 * `image`: provide an image associated with the concept
 * `description`: description of the concept
-* `conceptClassMembership`: provide a list of concept classes where the concept is a member
-* `conceptClassMembershipFull`: provide a list of concept classes and their parents where the concept is a member
 * `trendingScore`: information about how the concept is currently trending. The score is computed as Pearson residual by comparing the trending of the concept in the last 2 days compared to the last 14 days
-* `trendingHistory`: information about the number of times articles were assigned to the concept in last 30 days
-* `trendingSource`: the source of information to be used when computing the trending score for a concept. Relevant only if `ConceptInfoFlags.trendingScore` == True or `ConceptInfoFlags.trendingHistory` == True. Valid options: *news*, *social*
+
 
 
 ## LocationInfoFlags
@@ -237,11 +222,11 @@ Specifies what information about a story (cluster) should be returned by the API
 ```python
 StoryInfoFlags(basicStats = True,
     location = True,
-    categories = False,
     date = False,
-    concepts = False,
     title = False,
     summary = False,
+    concepts = False,
+    categories = False,
     medoidArticle = False,
     commonDates = False,
     socialScore = False,
@@ -250,11 +235,11 @@ StoryInfoFlags(basicStats = True,
 
 * `basicStats`: core stats about the story
 * `location`: the geographic location that the story is about. Properties are set by `LocationInfoFlags()`.
-* `categories`: categories associated with the story. Properties are set by `CategoryInfoFlags()`.
 * `date`: date of the story
-* `concepts`: return information about the main concepts related to the story. Properties are set by `ConceptInfoFlags()`.
 * `title`: the title of the story
 * `summary`: summary of the story
+* `concepts`: return information about the main concepts related to the story. Properties are set by `ConceptInfoFlags()`.
+* `categories`: categories associated with the story. Properties are set by `CategoryInfoFlags()`.
 * `medoidArticle`: the article that is closest to the center of the cluster of articles assigned to the story. Properties are set by `ArticleInfoFlags()`.
 * `commonDates`: dates that were frequently identified in the articles belonging to the story
 * `socialScore`: score computed based on how frequently the articles in the story were shared on social media
