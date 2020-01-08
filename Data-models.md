@@ -18,13 +18,19 @@ Available details about an article.
     // date and time of publishing in UTC timezone
     "date": "2013-12-18",
     "time": "11:40:00",
+    // date and time when the article was serialized. Each next article added to Event Registry has to have a higher date time value
     "dateTime": "2013-12-18T11:40:00Z",
+    // date and time when the article was first discovered in the RSS feeds. Value is closer to the actual time when the article was published, but for the articles added to Event Registry, the value is not monotonically increasing
+    "dateTimePub": "2013-12-18T11:12:00Z",
     // type of the article (news, blog, pr)
     "dataType": "news",
     // sentiment of the article (can be null if value is not set). Between -1 and 1.
     "sentiment": -0.2,
     // event URI to which the article is assigned to (if any)
     "eventUri": "20588",
+    // relevance represents how well does the article match the query - the higher the value, the better the match. 
+    // If search results are sorted by relevance, this is the value used for sorting
+    "relevance": 34,
     // cluster/story URI to which the article is assigned to (if any)
     "storyUri": "850f305d-14db-4c75-b547-79470a557ea3-4134",
     "source": {
@@ -69,7 +75,7 @@ Available details about an article.
     "location": null,           // was there explicit location extracted from dateline?
     "originalArticle": null,    // if this is a duplicate, this would be original article's object
     "sim": 0.3906,              // cosine similarity of the article to the centroid of the story
-    "wgt": 12341243,            // parameter used internally for sorting purposes
+    "wgt": 12341243,            // parameter used internally for sorting purposes (DO NOT USE THE VALUE)
     "shares": {
         "facebook": 1,          // number of shares on Facebook
         "googlePlus": 5,        // shares on Google Plus
