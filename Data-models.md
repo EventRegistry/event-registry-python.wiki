@@ -18,9 +18,9 @@ Available details about an article.
     // date and time of publishing in UTC timezone
     "date": "2013-12-18",
     "time": "11:40:00",
-    // date and time when the article was serialized. Each next article added to Event Registry has to have a higher date time value
+    // when was the article serialized. Each next article added to Event Registry has to have a higher value
     "dateTime": "2013-12-18T11:40:00Z",
-    // date and time when the article was first discovered in the RSS feeds. Value is closer to the actual time when the article was published, but for the articles added to Event Registry, the value is not monotonically increasing
+    // when was the article first discovered in the RSS feeds. Value is closer to the actual time when the article was published, but the value is not monotonically increasing as the articles are added to Event Registry
     "dateTimePub": "2013-12-18T11:12:00Z",
     // type of the article (news, blog, pr)
     "dataType": "news",
