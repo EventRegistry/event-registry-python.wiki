@@ -223,53 +223,7 @@ Events and articles can be associated with a list of concepts. For each concept,
             "USA",
             "U.S.A."
         ]
-    },
-    // mentions of the concept in articles in previous days
-    "trendingHistory": {
-        "latestArticleTimestamp": "2016-03-17 03:44:00",
-        "news": [
-            43205,
-            47421,
-            42268,
-            24571,
-            23592,
-            40801,
-            46281,
-            44131,
-            42349,
-            40098,
-            22493,
-            19931,
-            35973,
-            39301,
-            41055,
-            37807,
-            37715,
-            21093,
-            19600,
-            33415,
-            33991,
-            37013,
-            35453,
-            34549,
-            21207,
-            19163,
-            33015,
-            35504,
-            36670,
-            5124
-        ]
-    },
-    // how much is the concept currently trending in the news
-    "trendingScore": {
-        "news": {
-            "nullPopFq": 440580,
-            "score": 5.157707577282254,
-            "testPopFq": 41794
-        }
-    },
-    // textual description of the concept
-    "description": "<p>The United States of America (USA), commonly referred to as the United States (U.S.), America, and sometimes the States, is a federal republic consisting of 50 states, 16 territories, and a federal district. The 48 contiguous states and Washington, D.C., are in central North America between Canada and Mexico. The state of Alaska is located in the northwestern part of North America and the state of Hawaii is an archipelago in the mid-Pacific.</p>"    
+    }
 }
 ```
 
@@ -284,53 +238,7 @@ Articles and events are associated with one or more categories. Here are the pos
     // URI of the parent category
     "parentUri": "dmoz/Society/Issues",
     // category label
-    "label": "Society/Issues/Warfare_and_Conflict",
-    // URIs of children categories
-    "childrenUris": [],
-    // how much was the category trending in the last days
-    "trendingHistory": {
-        "latestArticleTimestamp": "2016-03-17 03:44:00",
-        "news": [
-            5867,   // 29 days ago
-            6818,
-            5927,
-            3056,
-            3027,
-            5469,
-            6075,
-            5296,
-            5289,
-            5313,
-            3322,
-            2842,
-            4606,
-            5202,
-            5062,
-            4820,
-            5001,
-            2427,
-            2962,
-            5457,
-            5423,
-            5724,
-            5152,
-            4848,
-            2886,
-            3371,
-            5957,
-            5782,   // 2 days ago
-            5139,   // yesterday
-            646     // today
-        ]
-    },
-    // trending score of the category
-    "trendingScore": {
-        "news": {
-            "nullPopFq": 64872,
-            "score": -3.386597994967876,
-            "testPopFq": 5785
-        }
-    }
+    "label": "Society/Issues/Warfare_and_Conflict"    
 }
 ```
 
