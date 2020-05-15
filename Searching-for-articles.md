@@ -90,11 +90,11 @@ The parameters for which you don't specify a value will be ignored. In order for
 * `ignoreLocationUri`: ignore articles that occurred in any of the provided locations. A location can be a city or a place. Specify the value as string or list in `QueryItems.OR()`.
 * `ignoreLang`: ignore articles that are written in *any* of the provided languages. See [supported languages](Supported-languages) for the list of language codes to use.
 * `ignoreKeywordsLoc`: where should we look when data should be used when searching using the keywords provided by `ignoreKeywords` parameter. "body" (default), "title", or "body,title"
-* `isDuplicateFilter`: some articles can be duplicates of other articles. What should be done with them. Possible values are:
+* `isDuplicateFilter`: some articles can be duplicates of other articles. What should be done with them? Possible values are:
     "skipDuplicates" (skip the resulting articles that are duplicates of other articles);
     "keepOnlyDuplicates" (return only the duplicate articles);
     "keepAll" (no filtering, default).
-* `hasDuplicateFilter`: some articles are later copied by others. What should be done with such articles. Possible values are:
+* `hasDuplicateFilter`: some articles are later copied by others. What should be done with such articles? Possible values are:
     "skipHasDuplicates" (skip the resulting articles that have been later copied by others);
     "keepOnlyHasDuplicates" (return only the articles that have been later copied by others);
     "keepAll" (no filtering, default).
@@ -102,8 +102,8 @@ The parameters for which you don't specify a value will be ignored. In order for
     "skipArticlesWithoutEvent" (skip articles that are not describing any known event in ER);
     "keepOnlyArticlesWithoutEvent" (return only the articles that are not describing any known event in ER). "keepAll" (no filtering, default).
 * `startSourceRankPercentile` and `endSourceRankPercentile`: The parameters can be used to filter the returned articles to include only those that are from news sources that are of a certain ranking. Sources are ranked according to the [global Alexa site ranking](https://www.alexa.com/siteinfo). By setting `startSourceRankPercentile` to 0 and `endSourceRankPercentile` to 20 would, for example, return only articles from top-ranked news sources that would amount to about *approximately 20%* of all matching content. Note: 20 percentiles do not represent 20% of all top sources. The value is used to identify the subset of news sources that generate approximately 20% of our collected news content.
-* `minSentiment`: what should be the minimum sentiment value of an article? The range is from -1 (very negative) to 1 (very positive). NOTE: By setting a non-default value, the results will automatically filtered to English language only, since sentiment can only be computed for English language.
-* `maxSentiment`: what should be the maximum sentiment value of an article? The range is from -1 (very negative) to 1 (very positive). NOTE: By setting a non-default value, the results will automatically filtered to English language only, since sentiment can only be computed for English language.
+* `minSentiment`: what should be the minimum sentiment value of an article? The range is from -1 (very negative) to 1 (very positive). NOTE: By setting a non-default value, the results will automatically be filtered to the English language only, since sentiment can only be computed for the English language.
+* `maxSentiment`: what should be the maximum sentiment value of an article? The range is from -1 (very negative) to 1 (very positive). NOTE: By setting a non-default value, the results will automatically be filtered to the English language only, since sentiment can only be computed for the English language.
 * `dataType`: what data types should we search? "news" (news content, default), "pr" (press releases), or "blog".
     If you want to use multiple data types, put them in an array (e.g. ["news", "pr"]).
 * `requestedResult`: the information that should be returned as the result of the query. If `None` then by default we set `RequestEventsInfo()`.
@@ -141,7 +141,7 @@ execQuery(er,
 * `sortByAsc`: should the results be sorted in ascending order.
 * `returnInfo`: sets the properties of various types of data that is returned (events, concepts, categories, ...). See
 [details](ReturnInfo-class).
-* `maxItems`: max number of events to return by the iterator. Use default (-1) to simply return all matching articles. By setting the value to a positive number, the iterator will stop downloading articles once the number is reached.
+* `maxItems`: max number of events to return by the iterator. Use the default (-1) to simply return all matching articles. By setting the value to a positive number, the iterator will stop downloading articles once the number is reached.
 
 
 ## QueryArticles
@@ -260,7 +260,7 @@ RequestArticlesSourceAggr(articlesSampleSize = 20000,
 `RequestArticlesSourceAggr` provides a list of top news sources that have written the most articles in the results.
 * `articlesSampleSize`: on what sample of results should the aggregate be computed (at most 1.000.000)
 * `sourceCount`: the number of top sources to return
-* `normalizeBySourceArts`: some sources generate significantly more content than others which is why they can appear as a top source for a given query. If you want to normalize and sort the sources by the total number of articles that they have published set this to True. This will return as top sources those that potentially publish less content overall, but their published content is more about the searched query.
+* `normalizeBySourceArts`: some sources generate significantly more content than others which is why they can appear as a top source for a given query. If you want to normalize and sort the sources by the total number of articles that they have published set this to True. This will return as top sources those, which potentially publish less content overall, but their published content is more about the searched query.
 * `returnInfo`: what details about the sources should be included in the returned information.
 
 
@@ -331,7 +331,7 @@ RequestArticlesConceptTrends(conceptUris = None,
 
 `RequestArticlesConceptTrends` provides a list of most popular concepts in the results and how they daily trend over time
 * `conceptUris`: custom list of concepts for which we want to identify how much they are trending over time in the list of results that match the query. If None, then top concepts will be automatically computed.
-* `conceptCount`: if the conceptUris are not provided, what should be the number of automatically determined concepts to return (at most 50).
+* `conceptCount`: if the `conceptUris` are not provided, what should be the number of automatically determined concepts to return (at most 50).
 * `articlesSampleSize`: on what sample of results should the aggregate be computed (at most 50.000)
 * `returnInfo`: the details about the types of returned data to include. See [details](ReturnInfo-class).
 
@@ -361,7 +361,7 @@ RequestArticlesRecentActivity(maxArticleCount = 100,
 `RequestArticlesRecentActivity` is to be used to get the articles that match the particular set of search conditions and were added to Event Registry after the specified time.
 * `maxArticleCount`: maximum number of articles to return (max 2000). If more than 100 articles are requested then the correspondingly higher number of tokens will be used with a single call
 * `updatesAfterTm`: starting time after which the resulting articles should be imported into Event Registry. Specify a datetime instance or a string in format 'YYYY-MM-DDTHH:MM:SS.SSSS' that represents time in ISO format. When making consecutive calls, you can use value `currTime` returned from a previous call.
-* `updatesAfterMinsAgo`: instead of specifying the `updatesAfterTm` you can also simply ask to get content that was published after some minutes ago. You can use this if you are calling the API in regular time intervals.
+* `updatesAfterMinsAgo`: instead of specifying the `updatesAfterTm` you can also simply ask to get content that was published after some minutes ago. You can use this if you are calling the API at regular time intervals.
 * `updatesUntilTm`: ending time before which the resulting articles should be imported into Event Registry. Specify a datetime instance or a string in format 'YYYY-MM-DDTHH:MM:SS.SSSS' that represents time in ISO format.
 * `updatesUntilMinsAgo`: instead of specifying the `updatesUntilTm` you can also simply ask to get content that was published before this number of minutes ago.
 * `lang`: limit resulting articles to the single language or a list of valid languages.
@@ -435,7 +435,7 @@ BaseQuery ::=
 
 Each complex article query needs to be a JSON object that has a `$query` key. The `$query` key must contain another JSON object that should be parsable as a `CombinedQuery` or a `BaseQuery`. A `CombinedQuery` can be used to specify a list of conditions, where all (`$and`) or any (`$or`) conditions should hold. The `CombinedQuery` can also contain a `$not` key containing another `CombinedQuery` or `BaseQuery` defining the results that should be *excluded* from the results computed by the `$and` or `$or` conditions. The `BaseQuery` represents a JSON object with actual conditions to search for. These (positive) conditions can include concepts, keywords, categories, sources, authors, etc. to search for. If multiple conditions are specified, for example, a `conceptUri` as well as a `sourceUri`, then results will have to match *all* the conditions. The `BaseQuery` can also contain the `$not` key specifying results to exclude from the results matching the positive conditions of the `BaseQuery`. A `BaseQuery` containing only the `$not` key is *not* a valid query (since it has no positive conditions to exclude results from).
 
-The complex article query can also have a `$filter` object. It can contain information about which data types to search for - `dataType` property - which can be a simple string value or an array of values. You can also specify what should happen with articles that are (a) duplicates of other articles, (b) were later copied by other sources, and (c) are describing an event. Finally, you can also set the `startSourceRankPercentile` and `endSourceRankPercentile` filters to limit the results to certain subsets of news sources based on [global Alexa ranking](https://www.alexa.com/siteinfo). By setting `startSourceRankPercentile` to 0 and `endSourceRankPercentile` to 20 you can limit the results to top ranking news sources so that the resulting number of articles will be approximately 20% of all content that would be received without the filter.
+The complex article query can also have a `$filter` object. It can contain information about which data types to search for - `dataType` property - which can be a simple string value or an array of values. You can also specify what should happen with articles that are (a) duplicates of other articles, (b) were later copied by other sources, and (c) are describing an event. Finally, you can also set the `startSourceRankPercentile` and `endSourceRankPercentile` filters to limit the results to certain subsets of news sources based on [global Alexa ranking](https://www.alexa.com/siteinfo). By setting `startSourceRankPercentile` to 0 and `endSourceRankPercentile` to 20 you can limit the results to top-ranking news sources so that the resulting number of articles will be approximately 20% of all content that would be received without the filter.
 
 Using this language you can specify queries that are not possible to express using the constructor parameters in `QueryArticles` or `QueryArticlesIter`.
 
