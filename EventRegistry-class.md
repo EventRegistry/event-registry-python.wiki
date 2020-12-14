@@ -15,7 +15,7 @@ The constructor accepts several relevant parameters, that you can modify:
 
 ## Authorization
 
-When accessing data in Event Registry you have to specify an API key so that we know how many requests you have made. To obtain the API key, you have to first [register for an account](http://eventregistry.org/register) (registration is free). Once you activate your account and login to ER, visit your [profile page](http://eventregistry.org/me?tab=settings) where you can find your API key.
+When accessing data in Event Registry you have to specify an API key so that we know how many requests you have made. To obtain the API key, you have to first [register for an account](http://newsapi.ai/register) (registration is free). Once you activate your account, visit your [dashboard page](https://newsapi.ai/dashboard) where you can find your API key.
 
 Since you will likely create multiple instances of Event Registry class in your various scripts, it makes sense that you don't specify the `apiKey` parameter explicitly each time in case you decide to generate a new key. To avoid having to specify the `apiKey` in your scripts you can also create a `settings.json` file in the `eventregistry` package directory. The content of the file should be a simple JSON object:
 
@@ -32,7 +32,7 @@ Since you will likely create multiple instances of Event Registry class in your 
 ```
 EventRegistry.execQuery(query)
 ```
-This is the method that you will use the most since it is used for executing all types of queries (e.g `QueryEvents`, `QueryArticles`, `GetCounts`, ...). The method returns data as a Python object.
+This is the method that you will use frequently since it is used for executing all types of queries (e.g `QueryEvents`, `QueryArticles`, `GetCounts`, ...). The method returns data as a Python object.
 
 ## Autosuggestion methods
 
