@@ -1,0 +1,1 @@
+[NewsAPI.ai](https://newsapi.ai/)
