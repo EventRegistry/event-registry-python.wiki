@@ -380,7 +380,7 @@ ComplexArticleQuery ::=
     "$query": CombinedQuery | BaseQuery,
 
     "$filter": null | {
-        "dataType": null | "news" | "blogs" | "pr" | ["news", ...]
+        "dataType": null | "news" | "blog" | "pr" | ["news", ...]
         "isDuplicate": null | "keepAll" | "skipDuplicates" | "keepOnlyDuplicates",
         "hasDuplicate": null | "keepAll" | "skipHasDuplicates" | "keepOnlyHasDuplicates",
         "hasEvent": null | "keepAll" | "skipArticlesWithoutEvent" | "keepOnlyArticlesWithoutEvent",
