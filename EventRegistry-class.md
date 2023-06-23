@@ -8,9 +8,9 @@ er = EventRegistry(apiKey = YOUR_API_KEY)
 The constructor accepts several relevant parameters, that you can modify:
 * `apiKey` [default: None]. The API key for your account that should be used when making the requests. If the API key is not provided, we will try to load the key from the `settings.json` file. See the [Authorization](#authorization) section to see how to obtain the API key and how to use the `settings.json` file.
 * `host` [default: "http://eventregistry.org"]. The URL where the Event Registry is available. When testing some new features, you might need to specify a different URL.
-* `logging` [default: False]. Should the executed web requests be logged in the requests_log.txt file in the package directory?
 * `minDelayBetweenRequests` [default: 0.5]. What should be the minimum delay in seconds between two requests sent to Event Registry. If a user will be sending requests too often, his/her account might get temporarily disabled.
 * `repeatFailedRequestCount` [default: -1]. In case a request fails (for example, timeout), how many times should it be repeated before giving up. Use -1 to repeat indefinitely.
+* `allowUseOfArchive` [default: True]. Are the queries allowed to access the news archive (content older than 30 days). If False, then the token usage for requests will be lower.
 * `settingsFName` [default: None]. If provided it should be a full path to 'settings.json' file where apiKey an/or host can be loaded from. If `None`, we will look for the settings file in the eventregistry module folder.
 
 ## Authorization
@@ -123,7 +123,7 @@ EventRegistry.getNewsSourceUri(sourceName)
 
 ## Utility methods
 
-`EventRegistry.format(obj)` will generate a string with pretty formatting of the python object (dict or list). Useful for printing.
+`EventRegistry.format(obj)` will generate a string with pretty formatting of the Python object (dict or list). Useful for printing.
 
 `EventRegistry.getRecentStats()` will return statistics about the data imported in the Event Registry.
 

@@ -84,7 +84,7 @@ RequestArticleSimilarArticles(page = 1,
 ```python
 RequestArticleDuplicatedArticles(page = 1,
     count = 20,
-    returnInfo = ReturnInfo(articleInfo = ArticleInfoFlags(bodyLen = -1))):)
+    returnInfo = ReturnInfo(articleInfo = ArticleInfoFlags(bodyLen = -1))):
 ```
 `RequestArticleDuplicatedArticles` returns a list of article that are duplicates of the specified article..
 * `page`: which page of the duplicated articles to return (starting from 1).

@@ -1,4 +1,4 @@
-Event Registry is a Python package that can be used to easily access the data available in the Event Registry (http://eventregistry.org/) through the provided API.
+Event Registry is a Python package that can be used to easily access the news data available in [Event Registry](http://eventregistry.org/) through the API. The package can be used to query for articles or events by filtering using a large set of filters, like keywords, concepts, topics, sources, sentiment, date, etc. Details about the News API are available on the [landing page of the product](https://newsapi.ai/).
 
 ## Installation
 
@@ -6,7 +6,7 @@ Event Registry package can be installed using Python's pip installer. In the com
 
     pip install eventregistry
 
-and the package should be installed. Alternatively, you can also clone the package from the GitHub repository at https://github.com/gregorleban/EventRegistry. After cloning it, open the command line and run:
+and the package should be installed. Alternatively, you can also clone the package from the [GitHub repository](https://github.com/EventRegistry/event-registry-python). After cloning it, open the command line and run:
 
     python setup.py install
 
@@ -32,28 +32,59 @@ When making queries to Event Registry you will have to use an API key that you c
 
 ## Four simple examples to get you interested
 
-**Print a list of recently added news articles or blog posts mentioning phrases "George Clooney" or "Sandra Bullock"**
+**Print a list of recently articles or blog posts from *US based sources* *with positive sentiment* mentioning phrases *"George Clooney"* or *"Sandra Bullock"***
 
 ```python
 from eventregistry import *
 er = EventRegistry(apiKey = YOUR_API_KEY)
+
+# get the USA URI
+usUri = er.getLocationUri("USA")    # = http://en.wikipedia.org/wiki/United_States
+
 q = QueryArticlesIter(
     keywords = QueryItems.OR(["George Clooney", "Sandra Bullock"]),
+    minSentiment = 0.4,
+    sourceLocationUri = usUri,
     dataType = ["news", "blog"])
-# obtain at most 500 newest articles or blog posts
+
+# obtain at most 500 newest articles or blog posts, remove maxItems to get all
 for art in q.execQuery(er, sortBy = "date", maxItems = 500):
-    print art
+    print(art)
 ```
+
+**Print a list of most relevant *business* articles from the last month related to *Microsoft* or *Google*. The articles should be in any language (including Chinese, Arabic, ...)**
+
+```python
+from eventregistry import *
+# allowUseOfArchive=False will allow us to search only over the last month of data
+er = EventRegistry(apiKey = YOUR_API_KEY, allowUseOfArchive=False)
+
+# get the URIs for the companies and the category
+microsoftUri = er.getConceptUri("Microsoft")    # = http://en.wikipedia.org/wiki/Microsoft
+googleUri = er.getConceptUri("Google")          # = http://en.wikipedia.org/wiki/Google
+businessUri = er.getCategoryUri("news business")    # = news/Business
+
+q = QueryArticlesIter(
+    conceptUri = QueryItems.OR([microsoftUri, googleUri]),
+    categoryUri = businessUri)
+
+# obtain at most 500 newest articles, remove maxItems to get all
+for art in q.execQuery(er, sortBy = "date", maxItems = 500):
+    print(art)
+```
+
 
 **Search for latest events related to Star Wars**
 
 ```python
 from eventregistry import *
 er = EventRegistry(apiKey = YOUR_API_KEY)
+
 q = QueryEvents(keywords = "Star Wars")
 q.setRequestedResult(RequestEventsInfo(sortBy = "date", count = 50))   # request event details for latest 50 events
+
 # get the full list of 50 events at once
-print er.execQuery(q)
+print(er.execQuery(q))
 ```
 
 **Search for articles that (a) mention immigration, (b) are related to business, and (c) were published by news sources located in New York City**
@@ -61,14 +92,16 @@ print er.execQuery(q)
 ```python
 from eventregistry import *
 er = EventRegistry(apiKey = YOUR_API_KEY)
+
 q = QueryArticlesIter(
     # here we don't use keywords so we will also get articles that mention immigration using various synonyms
     conceptUri = er.getConceptUri("immigration"),
     categoryUri = er.getCategoryUri("business"),
     sourceLocationUri = er.getLocationUri("New York City"))
-# obtain 500 articles that have were shared the most on social media (Facebook, G+, LinkedIn, ...)
+
+# obtain 500 articles that have were shared the most on social media
 for art in q.execQuery(er, sortBy = "socialScore", maxItems = 500):
-    print art
+    print(art)
 ```
 
 **What are the currently trending topics**
@@ -76,9 +109,10 @@ for art in q.execQuery(er, sortBy = "socialScore", maxItems = 500):
 ```python
 from eventregistry import *
 er = EventRegistry(apiKey = YOUR_API_KEY)
+
 # top 10 trending concepts in the news
 q = GetTrendingConcepts(source = "news", count = 10)
-print er.execQuery(q)
+print(er.execQuery(q))
 ```
 
 ## Learning from examples
@@ -119,4 +153,4 @@ Depending on your interest and existing knowledge of the `eventregistry` package
 
 ## Data access and usage restrictions
 
-Event Registry is a commercial service but it allows also unsubscribed users to perform a certain number of operations. Non-paying users are not allowed to use the obtained data for any commercial purposes (see the details on our [Terms of Service page](http://eventregistry.org/terms)) and have access to only last 30 days of content. In order to avoid these restrictions please contact us about the [available plans](http://eventregistry.org/pricing).
+Event Registry is a commercial service but it allows also unsubscribed users to perform a certain number of operations. Non-paying users are not allowed to use the obtained data for any commercial purposes (see the details on our [Terms of Service page](http://newsapi.ai/terms)) and have access to only last 30 days of content. In order to avoid these restrictions please contact us about the [available plans](http://newsapi.ai/plans).

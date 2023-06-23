@@ -82,13 +82,13 @@ The parameters for which you don't specify a value will be ignored. In order for
 * `ignoreKeywordsLoc`: where should we look when data should be used when searching using the keywords provided by `ignoreKeywords` parameter. "body" (default), "title", or "body,title"
 * `requestedResult`: the information that should be returned as the result of the query. If `None` then by default we set `RequestEventsInfo()`.
 
-When two or more parameters are specified in the constructor, the results will be computed in a way so that all conditions will be met. For example, if you specify QueryEventsIter(`keywords = "Barack Obama", conceptUri = "http://en.wikipedia.org/wiki/White_House")` then the resulting events will contain articles that mention phrase `Barack Obama` **and** have `White House` as an important concept.
+When two or more parameters are specified in the constructor, the results will be computed in a way so that all conditions will be met. For example, if you specify `QueryEventsIter(keywords = "Barack Obama", conceptUri = "http://en.wikipedia.org/wiki/White_House")` then the resulting events will contain articles that mention phrase `Barack Obama` **and** have `White House` as an important concept.
 
 **Creating `QueryEventsIter` using static methods**
 
 The `QueryEventsIter` class can also be initialized in the following way:
 
-`QueryEventsIter.initWithComplexQuery()` is a static method that can be used to create a complex query based on the [advanced query language](#advanced-query-language). You can call the method by providing an instance of `ComplexEventQuery` class. Alternatively, you can also call the method with a python dict or a string containing the JSON object matching the language (see the [examples](https://github.com/EventRegistry/event-registry-python/blob/master/eventregistry/examples/QueryEventsExamples.py)).
+`QueryEventsIter.initWithComplexQuery()` is a static method that can be used to create a complex query based on the [advanced query language](#advanced-query-language). You can call the method by providing an instance of `ComplexEventQuery` class. Alternatively, you can also call the method with a python dictionary or a string containing the JSON object matching the language (see the [examples](https://github.com/EventRegistry/event-registry-python/blob/master/eventregistry/examples/QueryEventsExamples.py)).
 
 **Methods**
 
@@ -394,6 +394,7 @@ BaseQuery ::=
     "dateMention": null | [string, ...],
 
     "keywordLoc": null | "body" | "title" | "title,body",
+    "keywordSearchMode": null | "simple" | "exact" | "phrase",
 
     "minArticlesInEvent": null | int,
     "maxArticlesInEvent": null | int,
@@ -404,7 +405,9 @@ BaseQuery ::=
 
 ### Explanation
 
-Each complex event query needs to be a JSON object that has a `$query` key. The `$query` key must contain another JSON object that should be parsable as a `CombinedQuery` or a `BaseQuery`. A `CombinedQuery` can be used to specify a list of conditions, where all (`$and`) or any (`$or`) conditions should hold. The `CombinedQuery` can also contain a `$not` key containing another `CombinedQuery` or `BaseQuery` defining the results that should be excluded from the results computed by the `$and` or `$or` conditions. The `BaseQuery` represents a JSON object with actual conditions to search for. These (positive) conditions can include concepts, keywords, categories, sources, authors, etc. to search for. If multiple conditions are specified, for example, a `conceptUri` as well as a `sourceUri`, then results will have to match all the conditions. The `BaseQuery` can also contain the `$not` key specifying results to exclude from the results matching the positive conditions of the `BaseQuery`. A `BaseQuery` containing only the `$not` key is not a valid query (since it has no positive conditions).
+Each complex event query needs to be a JSON object that has a `$query` key. The `$query` key must contain another JSON object that should be parsable as a `CombinedQuery` or a `BaseQuery`. A `CombinedQuery` can be used to specify a list of conditions, where all (`$and`) or any (`$or`) conditions should hold. The `CombinedQuery` can also contain a `$not` key containing another `CombinedQuery` or `BaseQuery` defining the results that should be excluded from the results computed by the `$and` or `$or` conditions.
+
+The `BaseQuery` represents a JSON object with actual conditions to search for. These (positive) conditions can include concepts, keywords, categories, sources, authors, etc. to search for. If multiple conditions are specified, for example, a `conceptUri` as well as a `sourceUri`, then results will have to match all the conditions. The `BaseQuery` can also contain the `$not` key specifying results to exclude from the results matching the positive conditions of the `BaseQuery`. A `BaseQuery` containing only the `$not` key is not a valid query (since it has no positive conditions).
 
 Using this language you can specify queries that are not possible to express using the constructor parameters in `QueryEvents` or `QueryEventsIter`.
 
@@ -414,7 +417,7 @@ Here are some examples of queries and what they would return:
 
 A query that would return the list of events that are about Twitter or have been covered by Techcrunch and Arstechnica.
 
-```
+```json
 {
     "$query": {
         "$or": [
@@ -427,7 +430,7 @@ A query that would return the list of events that are about Twitter or have been
 
 A query that finds events that happened in London or Berlin and were not reported in Arabic or Spanish language:
 
-```
+```json
 {
     "$query": {
         "locationUri": [
@@ -465,11 +468,11 @@ q.setRequestedResult(RequestEventsInfo())
 res = self.er.execQuery(q)
 ```
 
-If you've built the JSON query yourself, you can also use like this:
+If you've built the Python dictionary with the query yourself, you can also use like this:
 
 ```python
 er = EventRegistry()
-q = QueryEvents.initWithComplexQuery("{ '$query': { ... } }")
+q = QueryEvents.initWithComplexQuery({ '$query': { ... } })
 q.setRequestedResult(RequestEventsInfo())
 res = self.er.execQuery(q)
 ```
@@ -480,7 +483,7 @@ Similarly, if you would  like to use the `QueryEventsIter` to quickly iterate ov
 
 ```python
 er = EventRegistry()
-q = QueryEventsIter.initWithComplexQuery("{ '$query': { ... } }")
+q = QueryEventsIter.initWithComplexQuery({ '$query': { ... } })
 for event in q.execQuery(er):
     print event
 ```

@@ -12,7 +12,7 @@ A very typical way to limit the results to specific news sources it to simply pr
 
 ```python
 from eventregistry import *
-er = EventRegistry(host = "http://eventregistry.org", logging = True)
+er = EventRegistry(apiKey = YOUR_API_KEY)
 q = QueryArticles(
     sourceUri = "bbc.co.uk"
 )
@@ -31,7 +31,7 @@ Sources are located in various parts of the world and some use cases require lim
 
 ```python
 from eventregistry import *
-er = EventRegistry(host = "http://eventregistry.org", logging = True)
+er = EventRegistry(apiKey = YOUR_API_KEY)
 
 # find articles by news sources located in Germany
 q = QueryArticles(
@@ -53,7 +53,7 @@ News sources could also be grouped by the topics they write about (sports, polit
 
 ```python
 from eventregistry import *
-er = EventRegistry(host = "http://eventregistry.org", logging = True)
+er = EventRegistry(apiKey = YOUR_API_KEY)
 
 # find articles by news sources that are assigned to be among 50 top sources
 q = QueryArticles(

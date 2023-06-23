@@ -1,4 +1,4 @@
-When making queries in Event Registry, there are different data types that are returned as json objects, such as information about an event, article, concept, category, etc. The amount of details returned for each data type depends on the provided flags specified in the [ReturnInfo class instance](ReturnInfo-class). Below we will provide data models for common data types together with all possible fields.
+When making queries in Event Registry, there are different data types that are returned as JSON objects, such as information about an event, article, concept, category, etc. The amount of details returned for each data type depends on the provided flags specified in the [ReturnInfo class instance](ReturnInfo-class). Below we will provide data models for common data types together with all possible fields.
 
 
 ## Article data model
@@ -28,7 +28,7 @@ Available details about an article.
     "sentiment": -0.2,
     // event URI to which the article is assigned to (if any)
     "eventUri": "20588",
-    // relevance represents how well does the article match the query - the higher the value, the better the match. 
+    // relevance represents how well does the article match the query - the higher the value, the better the match.
     // If search results are sorted by relevance, this is the value used for sorting
     "relevance": 34,
     // cluster/story URI to which the article is assigned to (if any)
@@ -238,7 +238,7 @@ Articles and events are associated with one or more categories. Here are the pos
     // URI of the parent category
     "parentUri": "dmoz/Society/Issues",
     // category label
-    "label": "Society/Issues/Warfare_and_Conflict"    
+    "label": "Society/Issues/Warfare_and_Conflict"
 }
 ```
 

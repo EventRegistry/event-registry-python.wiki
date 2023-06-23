@@ -1,4 +1,4 @@
-## Shares of articles/events in social media
+## Shares of articles/events on social media
 
 In Event Registry, we also store information about how many times an individual article has been shared on social networks, such as Facebook and LinkedIn, Google Plus and others. When requesting article information, you can set the `socialScore = True` flag in `ArticleInfoFlags` and the resulting articles will contain information about the number of shares of the article.
 
