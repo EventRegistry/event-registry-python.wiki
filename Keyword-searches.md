@@ -36,7 +36,7 @@ query = QueryArticlesIter(
     keywordSearchMode = "exact")
 ```
 
-In this case, we have provided both phrases in a single string, that has an OR between the two phrases. In this case, all consecutive words that are not AND, OR, NEXT, NEAR or NOT will be considered as a part of a phrase that you are searching for. If you would want to search for articles that potentially mention Apple and iPhone in different parts of the article, the query could be modified like this:
+In this case, we have provided both phrases in a single string, that has an OR between the two phrases. In exact search mode, all consecutive words that are not AND, OR, NEXT, NEAR or NOT will be considered as a part of a phrase that you are searching for. If you would want to search for articles that potentially mention Apple and iPhone in different parts of the article, the query could be modified like this:
 
 ```
 query = QueryArticlesIter(
@@ -104,7 +104,7 @@ In this case, we would first find results that mention tariff or recession and t
 
 ## Simple search mode
 
-In some use cases you also have a more "Google-like" search, where you have a bunch of keywords and you want to find results that best match the query. In this case, you don't require that all the keywords are mentioned in the text or that they appear in any particular order - you simply want results that mention as many of those keywords and as many times as possible.
+In some use cases you also have a more "Google-like" search task, where you have a bunch of keywords and you want to find results that best match the query. In this case, you don't require that all the keywords are mentioned in the text or that they appear in any particular order - you simply want results that mention as many of those keywords and as many times as possible.
 
 An example of a search using simply search mode would be:
 
