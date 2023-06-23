@@ -1,10 +1,15 @@
 [Home](Home)
 
 **Core Information** 
+
 [Usage tracking](Usage-tracking) 
+
 [Terminology](Terminology) 
+
 [`EventRegistry` class](EventRegistry-class) 
+
 [`ReturnInfo` class](ReturnInfo-class) 
+
 [Data models for returned information](Data-models) 
 [Finding concepts for keywords](Finding-concepts-for-keywords) 
 [Filtering content by news sources](Source-filtering) 
