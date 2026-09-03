@@ -16,7 +16,7 @@ In order to get concept's URI for a given label, you can use the utility method 
 
 ## Category
 
-Event Registry uses a taxonomy of categories from [DMOZ](http://www.dmoz.org/). The DMOZ taxonomy has over 1 million categories organized into several levels. In Event Registry, we use only the top 3 levels of taxonomy which amounts to about 50.000 categories. Each category has a unique identifier (URI) that can be used when querying. Available information that can be provided about a category is described in the [Category data model page](Data-models#category-data-model).
+Event Registry uses a taxonomy of categories based on DMOZ (the Open Directory Project, which is now discontinued, but its taxonomy is still widely used). The DMOZ taxonomy has over 1 million categories organized into several levels. In Event Registry, we use only the top 3 levels of taxonomy which amounts to about 50.000 categories. Each category has a unique identifier (URI) that can be used when querying. Available information that can be provided about a category is described in the [Category data model page](Data-models#category-data-model).
 
 Categories are assigned to articles, stories and events using machine learning models that are trained for each category separately. Categories don't represent a particular mention in the articles/stories/events, but instead represent what topic the content is about. Categories are currently assigned only to content in the English language.
 
@@ -27,6 +27,14 @@ Articles in Event Registry are grouped into clusters based on their similarity. 
 ## Event
 
 An event is a collection of one or more stories that all report about the same world event. Stories in the event can be in different languages, but it is not a requirement - two or more stories in the same language can also be assigned to an event. Each event can provide various properties, such as *title* and *summary* (in all available languages), *date*, *location*, list of *stories*, *article count*, a list of *concepts*, a list of *categories*, a list of *frequently mentioned dates* and others. Available information that can be provided about an event is described in the [Event data model page](Data-models#event-data-model).
+
+## Mention
+
+A mention is an individual sentence in an article that expresses a relation of a particular type, such as an acquisition, a product launch, a legal issue or a data breach. Each mention provides the sentence itself, the *event type* of the expressed relation, the mentioned entities (*slots*), sentiment, the source article and other properties. Mentions can be searched using the [QueryMentions and QueryMentionsIter](Searching-for-mentions) classes.
+
+## Event type
+
+An event type is the type of relation that a [mention](#mention) expresses, e.g. `et/business/acquisitions-mergers/acquisition`. Event types are organized hierarchically and can also be grouped by frameworks such as SDG, SASB, and ESG. Use `EventRegistry.suggestEventTypes()` to find the URI of an event type based on its name.
 
 ***
 There are also several objects that can be requested or are included in the results, which are less critical to be aware of, but are likely to be relevant to you at some point. These include sources, locations, concept classes, and topic pages.

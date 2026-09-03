@@ -15,6 +15,7 @@
 **Searching**  
 [Searching for events](Searching-for-events)  
 [Searching for articles](Searching-for-articles)  
+[Searching for mentions](Searching-for-mentions)  
 
 **Article/event info**  
 [Get event information](Get-event-information)  
@@ -23,6 +24,7 @@
 **Other**  
 [Supported languages](Supported-languages)  
 [Different ways to search using keywords](Keyword-searches)  
+[Topic pages](Topic-pages)  
 [Feed of new articles/events](Feed-of-new-articles-events)  
 [Social media shares](Social-shares)  
 [Daily trends](Trends)  

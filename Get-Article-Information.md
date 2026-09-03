@@ -7,7 +7,7 @@ from eventregistry import *
 er = EventRegistry(apiKey = YOUR_API_KEY)
 q = QueryArticle("247634888")
 # get core article information
-q.addRequestedResult(RequestArticleInfo())
+q.setRequestedResult(RequestArticleInfo())
 res = er.execQuery(q)
 ```
 The resulting JSON object contained in `res` will contain:
@@ -34,25 +34,20 @@ The returned information about the article follows the [Article data model](Data
 
 ## QueryArticle
 
-`QueryArticle` constructor accepts a single argument `articleUriOrUriList`:
+`QueryArticle` constructor accepts the article URI (or a list of URIs) and optionally the requested result:
 
 ```python
-QueryArticle(articleUriOrUriList)
+QueryArticle(articleUriOrUriList, requestedResult = None)
 ```
 
-The `articleUriOrUriList` can be a string representing a single article URI (newsfeed ID) or it can be a list of article URIs (at most 200).
+* `articleUriOrUriList`: a string representing a single article URI or a list of article URIs (at most 200). Article URIs are returned by the various search queries; if you only know the article URL, you can obtain its URI using the [ArticleMapper](Article-URL-to-URI-mappings) class.
+* `requestedResult`: the information about the article to return. Can be any of the `RequestArticle*` classes described below. If `None`, then the `RequestArticleInfo()` instance will be set.
 
-**Methods**
-
-The article URIs are provided as results of some queries, such as RequestEventArticleUris() result in the [QueryEvent()](Query-event). In some cases we would simply like to iterate over some larger set of articles and in this cases, a possible solution is also to use a static method `queryById`. Article IDs in Event Registry start at 0 and end at the current number of imported news articles (which can be seen in the statistics table on [ER Homepage](http://eventregistry.org/searchEvents)). To get information about the first 200 Event Registry articles, one can use the following constructor for `QueryArticle()`:
-
-```python
-q = QueryArticle.queryById(range(200))
-```
+There is also a static method `QueryArticle.queryByUri(articleUriOrUriList)` that creates the same query from a single article URI or a list of article URIs.
 
 ### Returned information
 
-`QueryArticle` class provides a method `addRequestedResult()` that can be used to specify which details about the article you wish to obtain. The argument in the method call has to be an instance that has a base class `RequestArticle`. Below are the classes that can be specified in the `addRequestedResult` calls:
+`QueryArticle` class provides a method `setRequestedResult()` that can be used to specify which details about the article you wish to obtain. The argument in the method call has to be an instance that has a base class `RequestArticle`. Below are the classes that can be specified in the `setRequestedResult()` calls:
 
 **RequestArticleInfo**
 
@@ -68,15 +63,15 @@ RequestArticleInfo(returnInfo = ReturnInfo())
 ```python
 RequestArticleSimilarArticles(page = 1,
     count = 20,
-    lang = ["eng"],
+    lang = None,          # None is interpreted as ["eng"]
     limitPerLang = -1,
     returnInfo = ReturnInfo())
 ```
 `RequestArticleSimilarArticles` returns a list of similar articles according to the CCA similarity.
 * `page`: which page of the similar articles to return (starting from 1).
 * `count`: number of similar articles to return (max 200).
-* `lang`: languages in which should be the returned similar articles.
-* `limitPerLang`: is there a maximum number of articles that we should return for each language.
+* `lang`: languages in which the returned similar articles should be.
+* `limitPerLang`: the maximum number of articles to return per language (-1 for no limit).
 * `returnInfo`: sets the properties of various types of data that is returned (articles, concepts, categories, news sources, ...)
 
 **RequestArticleDuplicatedArticles**
@@ -84,9 +79,20 @@ RequestArticleSimilarArticles(page = 1,
 ```python
 RequestArticleDuplicatedArticles(page = 1,
     count = 20,
-    returnInfo = ReturnInfo(articleInfo = ArticleInfoFlags(bodyLen = -1))):
+    sortBy = "cosSim", sortByAsc = False,
+    returnInfo = ReturnInfo(articleInfo = ArticleInfoFlags(bodyLen = -1)))
 ```
-`RequestArticleDuplicatedArticles` returns a list of article that are duplicates of the specified article..
+`RequestArticleDuplicatedArticles` returns a list of articles that are duplicates of the specified article.
 * `page`: which page of the duplicated articles to return (starting from 1).
 * `count`: number of duplicated articles to return (max 200).
+* `sortBy`: how are the articles sorted. Options: `id`, `date`, `cosSim`, `fq`, `socialScore`, `facebookShares`, `twitterShares`.
+* `sortByAsc`: should the results be sorted in ascending order.
 * `returnInfo`: sets the properties of various types of data that is returned (articles, concepts, categories, news sources, ...)
+
+**RequestArticleOriginalArticle**
+
+```python
+RequestArticleOriginalArticle(returnInfo = ReturnInfo(articleInfo = ArticleInfoFlags(bodyLen = -1)))
+```
+If the queried article is a duplicate, `RequestArticleOriginalArticle` returns the details of the original article.
+* `returnInfo`: sets the properties of various types of data that is returned about the original article.

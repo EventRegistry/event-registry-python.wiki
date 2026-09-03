@@ -43,8 +43,9 @@ The resulting list in `ret` contains concept information of this form:
 Beside the `id`, `uri`, `type`, `label`, the object also includes the `trendingScore` information as well as the `trendingHistory` with counts for the concept in the last 30 days.
 
 The parameters that you can specify when constructing the `GetTrendingConcepts()` class are the following:
-* `source`: source information from which to compute top trends. Options: `news`, `social`
+* `source`: source information from which to compute top trends. Options: `news`, `social`, `pr`, `blogs`
 * `count`: number of top trends to return
+* `conceptType`: which types of concepts should be returned. Default is `["person", "org", "loc"]`
 * `returnInfo`: details about the concepts to return
 
 
@@ -58,3 +59,19 @@ er = EventRegistry(apiKey = YOUR_API_KEY)
 q = GetTrendingCategories(source = "news", count = 10)
 ret = er.execQuery(q)
 ```
+
+## Trending groups of concepts
+
+The class `GetTrendingConceptGroups()` returns the trending information for groups of concepts, where a group is identified either by the concept type or by a concept class URI. Use the `getConceptTypeGroups(types)` method to request trending of concepts of the specified types, or `getConceptClassUris(conceptClassUris)` to request trending of concepts assigned to the specified concept classes:
+
+```python
+from eventregistry import *
+er = EventRegistry(apiKey = YOUR_API_KEY)
+q = GetTrendingConceptGroups(source = "news", count = 10)
+q.getConceptTypeGroups(["person", "org"])
+ret = er.execQuery(q)
+```
+
+## Trending of custom items
+
+If you are uploading your own data (such as stock prices or energy prices) into Event Registry, the class `GetTrendingCustomItems(count, returnInfo)` returns the top trending items among the ones you provided.

@@ -15,6 +15,6 @@ artUri = artMapper.getArticleUri("http://www.mynet.com/haber/guncel/share-205859
 
 # make the query using the article URI
 q = QueryArticle.queryByUri(artUri)
-q.addRequestedResult(RequestArticleInfo())                 # get all info about the specified article
+q.setRequestedResult(RequestArticleInfo())                 # get all info about the specified article
 res = er.execQuery(q)
 ```

@@ -1,11 +1,22 @@
-EventRegistry module also has an `Analytics` class that can be used to perform various text analytics. The class will be extended with additional functionality, but for now it allows you to
+EventRegistry module also has an `Analytics` class that can be used to perform various text analytics. It allows you to
 
 * *semantically annotate* your documents with entities and non-entities mentioned in the document,
-* *categorize* the document into a list of predefined categories based on DMOZ.org taxonomy,
-* compute *sentiment* of the document
-* determine the *language* of the document.
+* *categorize* the document into a list of predefined categories based on the DMOZ taxonomy or a general news taxonomy,
+* compute *sentiment* of the document,
+* determine the *language* of the document,
+* compute the *semantic similarity* of two documents,
+* extract *named entities* from the document,
+* *extract the article information* (title, body, authors, ...) from a given URL.
 
-To visually test different methods please [visit our demo pages](http://eventregistry.org/demo/annotate).
+To visually test different methods please [visit our demo pages](https://eventregistry.org/demo/annotate).
+
+The `Analytics` class is instantiated by passing it an `EventRegistry` instance:
+
+```python
+import eventregistry as ER
+er = ER.EventRegistry(apiKey = YOUR_API_KEY)
+analytics = ER.Analytics(er)
+```
 
 # Available methods
 
@@ -14,87 +25,68 @@ To visually test different methods please [visit our demo pages](http://eventreg
 In order to semantically annotate a given document use code such as:
 
 ```python
-import eventregistry as ER
-er = ER.EventRegistry()
-analytics = ER.Analytics(er)
 ann = analytics.annotate("Microsoft released a new version of Windows OS.")
 ```
 
+The method also accepts an optional `lang` parameter (ISO2 or ISO3 language code). If it is not provided, the language of the text is detected automatically.
+
 ## Text categorization
 
-Categorization is currently only supported for English language. To categorize the document into a predefined set of categories and identify top related keywords use code such as:
+To categorize the document into a predefined set of categories and identify top related keywords use code such as:
 
 ```python
-import eventregistry as ER
-er = ER.EventRegistry()
-analytics = ER.Analytics(er)
 cat = analytics.categorize("Microsoft released a new version of Windows OS.")
 ```
+
+The `taxonomy` parameter determines which taxonomy is used for the categorization: `"dmoz"` (over 5.000 categories in 3 levels, English text only, default) or `"news"` (general news categorization with 9 categories, any language).
 
 ## Sentiment detection
 
 Here is a sample code to detect the sentiment expressed in the document:
 
 ```python
-import eventregistry as ER
-er = ER.EventRegistry()
-analytics = ER.Analytics(er)
-cat = analytics.sentiment("Microsoft released a new version of Windows OS.")
+sent = analytics.sentiment("Microsoft released a new version of Windows OS.")
 ```
+
+The optional parameters are `method` (`"vocabulary"` for the vocabulary-based sentiment analysis (default), or `"rnn"` for the neural-network based classification), `sentencesToAnalyze` (the number of sentences on which to compute the sentiment) and `returnSentences` (should the output also contain the analyzed sentences).
 
 ## Language detection
 
-Here is a sample code to detect the code of the document
+Here is a sample code to detect the language of the document:
 
 ```python
-import eventregistry as ER
-er = ER.EventRegistry()
-analytics = ER.Analytics(er)
 langInfo = analytics.detectLanguage("Microsoft released a new version of Windows OS.")
 ```
 
-## Train a custom topic
+## Semantic similarity of two documents
 
-By analyzing several tens of documents you can identify what are the common concepts and categories associated with
-the documents. Below is sample code to demonstrate the usage of the API:
-
-```python
-import eventregistry as ER
-er = ER.EventRegistry()
-analytics = ER.Analytics(er)
-ret = analytics.trainTopicCreateTopic("my topic")
-uri = ret["uri"]
-# add the documents relevant for your topic of interest
-analytics.trainTopicAddDocument(uri, "Facebook has removed 18 accounts and 52 pages associated with the Myanmar military, including the page of its commander-in-chief, after a UN report accused the armed forces of genocide and war crimes.")
-analytics.trainTopicAddDocument(uri, "Emmanuel Macron’s climate commitment to “make this planet great again” has come under attack after his environment minister dramatically quit, saying the French president was not doing enough on climate and other environmental goals.")
-analytics.trainTopicAddDocument(uri, "Theresa May claimed that a no-deal Brexit “wouldn’t be the end of the world” as she sought to downplay a controversial warning made by Philip Hammond last week that it would cost £80bn in extra borrowing and inhibit long-term economic growth.")
-# finish training of the topic
-ret = analytics.trainTopicFinishTraining(uri)
-assert "topic" in ret
-# use the "concepts" and "categories" properties in the topic. They represent what your documents are mostly about
-topic = ret["topic"]
-```
-
-## Train a topic based on the tweets
-
-You can analyze a larger number of tweets matching search criteria and build a topic with common concepts and categories associated with the tweets.
-You can determine the set of tweets to analyze by either identifying tweets based on the username (using @ as a prefix), using a hashtag (using # as a prefix)
-or using a regular keyword. You can choose to analyze the content of the tweets or to just analyze the links provided in the tweets.
+To compute how semantically similar two documents are (also when they are written in two different languages), use:
 
 ```python
-import eventregistry as ER
-er = ER.EventRegistry()
-analytics = ER.Analytics(er)
-# enqueue the task of building a topic based on the tweets from a user
-ret = analytics.trainTopicOnTweets("@SeanEllis", useTweetText = True, maxConcepts = 50, maxCategories = 20, maxTweets = 400)
-assert ret and "uri" in ret
-uri = ret["uri"]
-# the training of the topic can take several minutes. For this reason you have to use the uri provided in the response and
-# get the topic after a while
-time.sleep(5)
-# retrieve the topic definition. If the topic is not built yet, it will not be returned
-ret = analytics.trainTopicGetTrainedTopic(uri)
+ret = analytics.semanticSimilarity(text1, text2)
 ```
+
+The optional `distanceMeasure` parameter can be `"cosine"` (default) or `"jaccard"`. The returned object contains the `similarity` property.
+
+## Named entity extraction
+
+To extract named entities (people, organizations, locations) from the text, use:
+
+```python
+ret = analytics.ner("Microsoft released a new version of Windows OS.")
+```
+
+Supported languages are English, German, Spanish and Chinese.
+
+## Extract article information from a URL
+
+Given a URL of a news article, the method extracts all the available information about the article, such as its title, body, authors, publishing date and links:
+
+```python
+info = analytics.extractArticleInfo("https://www.example.com/some/news/article")
+```
+
+Optionally you can also provide the `proxyUrl` parameter (a proxy to use for downloading the article, in format `{schema}://{username}:{pass}@{proxy url/ip}`) as well as the `headers` and `cookies` parameters (a dict or a JSON-encoded string) to be used when downloading the page.
 
 
 # Returned data format
@@ -143,33 +135,6 @@ ret = analytics.trainTopicGetTrainedTopic(uri)
             "score": 1321
         },
         ...
-    ]
-}
-```
-
-## Train topic and train topic on Twitter
-
-```javascript
-{
-    "name": "@SeanEllis",
-    "topic": [
-        "concepts": [
-            {
-                "uri": "https://en.wikipedia.org/wiki/Amazon_(company)",
-                "type": "org",
-                "label": "Amazon (company)",
-                "wgt": 50
-            },
-            ...
-        ],
-        "categories": [
-            {
-                "uri": "dmoz:Business/Investing",
-                "label": "Business/Investing",
-                "wgt": 42
-            },
-            ...
-        ]
     ]
 }
 ```

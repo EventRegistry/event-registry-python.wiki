@@ -3,18 +3,18 @@ When you are searching for articles or events, one of the conditions that you ca
 ```
 er = EventRegistry(apiKey = YOUR_API_KEY)
 q = QueryArticles(keywords = "Barack Obama")
-q.addRequestedResult(RequestArticlesInfo())
+q.setRequestedResult(RequestArticlesInfo())
 res = er.execQuery(q)
 ```
 
-`res` will return a list of articles that mention the words "Barack" and "Obama". A much better, faster and more desirable approach to make such queries would, however, be to use a _concept search_. In Event Registry, articles are annotated with entities (people, organizations, and location) and important words that are mentioned in the articles. These annotations are called concepts. Since articles are annotated with concepts we are also able to annotate events with concepts - events are annotated with those concepts that appear frequently enough in the articles describing the event.
+`res` will return a list of articles that mention the phrase "Barack Obama" (as consecutive words - see [Keyword searches](Keyword-searches) for other search modes). A much better, faster and more desirable approach to make such queries would, however, be to use a _concept search_. In Event Registry, articles are annotated with entities (people, organizations, and location) and important words that are mentioned in the articles. These annotations are called concepts. Since articles are annotated with concepts we are also able to annotate events with concepts - events are annotated with those concepts that appear frequently enough in the articles describing the event.
 
 Now, why would you care about using concepts? The main reason is that the languages are ambiguous and using keywords can yield undesirable results. The same word can mean different things and different words can often mean the same thing. Here is where the concepts come in. Each concept in Event Registry is represented with a unique identifier (URI), which is in our case the URL to the concept's Wikipedia page. For "Barack Obama", for example, the concept URI is `http://en.wikipedia.org/wiki/Barack_Obama`. Using the concept URI, we can repeat the top query in this way:
 
 ```
 er = EventRegistry(apiKey = YOUR_API_KEY)
 q = QueryArticles(conceptUri = "http://en.wikipedia.org/wiki/Barack_Obama")
-q.addRequestedResult(RequestArticlesInfo())
+q.setRequestedResult(RequestArticlesInfo())
 res = er.execQuery(q)
 ```
 
@@ -30,7 +30,7 @@ I hope by now, the reason for preferring concepts over simple keywords is eviden
 er = EventRegistry(apiKey = YOUR_API_KEY)
 uri = er.getConceptUri("sandra bullock")
 q = QueryArticles(conceptUri = uri)
-q.addRequestedResult(RequestArticlesInfo())
+q.setRequestedResult(RequestArticlesInfo())
 res = er.execQuery(q)
 ```
 

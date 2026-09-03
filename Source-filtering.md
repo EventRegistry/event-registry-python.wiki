@@ -40,7 +40,7 @@ q = QueryArticles(
 
 # find articles by sources located in London, UK or Washington D.C.
 q = QueryArticles(
-    sourceUri=QueryItems.OR([
+    sourceLocationUri = QueryItems.OR([
         er.getLocationUri("London"),
         "http://en.wikipedia.org/wiki/Washington,_D.C."
     ])
@@ -62,7 +62,7 @@ q = QueryArticles(
 
 # find articles by sources that are assigned to be among 15 top science sources or among 25 top business sources
 q = QueryArticles(
-    sourceUri = QueryItems.OR([
+    sourceGroupUri = QueryItems.OR([
         er.getSourceGroupUri("science top 15"),
         er.getSourceGroupUri("business top 25"),
     ])
@@ -99,7 +99,7 @@ In case you would want to ignore some of the sources when using `sourceLocationU
 
 The final way how you can restrict your number of returned results based on the news sources is also by considering their [Alexa global site ranking](https://www.alexa.com/siteinfo). Alexa is able to rank all websites based on the monthly number of visits of the site. Based on this ranking we can order the news sources from most to least frequently visited. The `QueryArticles` constructor then provides two parameters - `startSourceRankPercentile` and `endSourceRankPercentile` that can be used to restrict the final list of news sources used in the search based on the Alexa ranking of the site.
 
-The default values of the `startSourceRankPercentile` and `endSourceRankPercentile` parameters are 0 and 100 correspondingly. The valid values that you can set for them have to be between 0 and 10, they have to be divisible by 10 and `startSourceRankPercentile` should be smaller than `endSourceRankPercentile`.
+The default values of the `startSourceRankPercentile` and `endSourceRankPercentile` parameters are 0 and 100 correspondingly. The valid values that you can set for them have to be between 0 and 100, they have to be divisible by 10 and `startSourceRankPercentile` should be smaller than `endSourceRankPercentile`.
 
 By setting the `startSourceRankPercentile = 0` and `endSourceRankPercentile = 30` you would limit the sources used in the search to the *top-ranked news sources* that would return approximately *30% of content* compared to not using the percentile filter. In other words, 10 percentiles of the news sources don't necessarily represent 10% of all news sources in Event Registry. Instead, the boundaries between the percentiles are set so that the top 10 percentiles of news sources generates approximately the same amount of news content compared to the next 10 percentiles. The reason for this choice is the fact that top 10% of news sources generate about 30% of all collected content, while the 10% of worst-ranked news sources contribute only about 2% of news content.
 

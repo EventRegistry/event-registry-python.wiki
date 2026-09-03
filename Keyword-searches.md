@@ -5,7 +5,7 @@ There are several ways in which keywords can be treated when used in the search 
 When using the QueryArticles or QueryArticlesIter and specifying one or more keywords in your search, you are by default using the phrase search mode. What this means is, that when you, for example search using
 
 ```
-query = QueryArticlesIter(keywords = QueryItems.OR(["Apple iPhone", "Microsoft Store]))
+query = QueryArticlesIter(keywords = QueryItems.OR(["Apple iPhone", "Microsoft Store"]))
 ```
 
 you will receive articles that mention a phrase "Apple iPhone" (together, as consecutive words) or a phrase "Microsoft Store". Articles that mention Apple and iPhone individually, not as a phrase, will not be returned.
@@ -51,10 +51,8 @@ If you'd like to use the [advanced query language](Searching-for-articles#advanc
 ```
 q = {
     "$query": {
-        {
-            "keyword": "Apple iPhone OR Microsoft Store"
-            "keywordSearchMode": "exact"
-        }
+        "keyword": "Apple iPhone OR Microsoft Store",
+        "keywordSearchMode": "exact"
     }
 }
 query = QueryArticlesIter.initWithComplexQuery(q)
@@ -119,10 +117,8 @@ Alternatively, using the [advanced query language](Searching-for-articles#advanc
 ```
 q = {
     "$query": {
-        {
-            "keyword": "tesla self driving car number of fatal accidents",
-            "keywordSearchMode": "simple"
-        }
+        "keyword": "tesla self driving car number of fatal accidents",
+        "keywordSearchMode": "simple"
     }
 }
 query = QueryArticlesIter.initWithComplexQuery(q)

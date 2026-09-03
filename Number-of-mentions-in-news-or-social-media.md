@@ -1,13 +1,11 @@
-Sometimes it might be valuable to know how often is a particular concept mentioned in the news or social media on a particular date. How often was, for example Barack Obama mentioned in the news in March 2015? Or, how often were articles about Ebola virus shared in social media in August 2014?
+Sometimes it might be valuable to know how often a particular concept or category is mentioned in the news on individual dates. How often was, for example, Barack Obama mentioned in the news over the last months?
 
-To obtain this type of information we can use the `GetCounts()` class. For computing popularity of Barack Obama in the news, we can use the following code:
+To obtain this type of information we can use the `GetCounts()` class. For computing the popularity of Barack Obama in the news, we can use the following code:
 
 ```python
 from eventregistry import *
 er = EventRegistry(apiKey = YOUR_API_KEY)
-q = GetCounts(er.getConceptUri("Obama"),
-              source = "news",
-              startDate = "2015-03-01", endDate = "2015-03-31")
+q = GetCounts(er.getConceptUri("Obama"))
 ret = er.execQuery(q)
 ```
 
@@ -30,10 +28,15 @@ The returned result would be something like:
 ```
 
 The parameters that are accepted by the `GetCounts()` class are:
-* `uriOrUriList`: concept/category uri or a list of uris
-* `source`: input source information from which to compute top trends. Options: `news`, `social`
-* `type`: what do the provided uris represent - `concept` or `category`
-* `startDate`: starting date from which to provide counts onward (either `None`, `datetime.date` or "YYYY-MM-DD")
-* `endDate`: ending date until which to provide counts (either `None`, `datetime.date` or "YYYY-MM-DD")
+* `uriOrUriList`: a concept/category URI or a list of URIs for which to return the mention counts
+* `type`: what do the provided URIs represent - `concept` (default) or `category`
 * `returnInfo`: specify the details of the concepts/categories to return
 
+You can request the counts for multiple items at once by providing a list of URIs:
+
+```python
+q = GetCounts([er.getConceptUri("Obama"), er.getConceptUri("Ebola")])
+ret = er.execQuery(q)
+```
+
+There is also a related class `GetCountsEx()` with the same parameters, which returns the results in a format that is friendlier when a larger set of URIs is provided at once - the info about the concepts/categories is returned once in a separate list, and the daily counts reference them by index.

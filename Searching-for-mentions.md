@@ -115,7 +115,8 @@ QueryMentionsIter(
     endSourceRankPercentile = 100,
     minSentiment = -1,
     maxSentiment = 1,
-    dataType = "news",
+    minSentenceIndex = None,
+    maxSentenceIndex = None,
     requestedResult = None)
 ```
 
@@ -483,22 +484,53 @@ Example 2: A query that would return the list of mentions from April 2023 relate
 }
 ```
 
-Depending on your preference, you can build such JSONs for these complex queries yourself or you can use the associated classes such as `ComplexMentionQuery()`, `CombinedQuery()` and `BaseQuery()`. Below is an example where we search for mentions that express relations related to products and services and also mention either Microsoft, OpenAI or Google:
+Example 3: A richer query that returns mentions of layoffs or bankruptcies that (a) are related to companies in the banking or insurance industries, (b) come from top-ranked news sources, (c) are factual (not opinions or speculation) and non-duplicated, and (d) don't mention cryptocurrencies:
+
+```json
+{
+    "$query": {
+        "$and": [
+            {
+                "eventTypeUri": {
+                    "$or": ["et/business/labor-issues/layoffs", "et/business/bankruptcy"]
+                }
+            },
+            {
+                "industryUri": {
+                    "$or": ["sectors/Financials/Banking", "sectors/Financials/Insurance"]
+                }
+            }
+        ],
+        "$not": {
+            "conceptUri": "http://en.wikipedia.org/wiki/Cryptocurrency"
+        }
+    },
+    "$filter": {
+        "showDuplicates": false,
+        "startSourceRankPercentile": 0,
+        "endSourceRankPercentile": 30
+    }
+}
+```
+
+Depending on your preference, you can build such JSONs for these complex queries yourself, or - for the conditions that are supported by the `BaseQuery` class (concepts, keywords, categories, sources, industries, SDG/SASB/ESG categories, ...) - use the associated classes `ComplexMentionQuery()`, `CombinedQuery()` and `BaseQuery()`. Since the event type condition can only be expressed in the JSON form, the simplest way to build the query from Example 1 is to provide it directly as a Python dictionary:
 
 ```python
-er = EventRegistry()
-productsUri = er.getEventTypeUri("services")
+er = EventRegistry(apiKey = YOUR_API_KEY)
 microsoftUri = er.getConceptUri("Microsoft")
 openaiUri = er.getConceptUri("OpenAI")
 googleUri = er.getConceptUri("Google")
-cq = ComplexArticleQuery(
-    query = CombinedQuery.AND(
-        [
-            BaseQuery(eventTypeUri = productsUri),
-            BaseQuery(conceptUri =  QueryItems.OR([microsoftUri, openaiUri, googleUri]))
+q = QueryMentions.initWithComplexQuery({
+    "$query": {
+        "$and": [
+            { "eventTypeUri": "et/business/products-services" },
+            { "conceptUri": { "$or": [microsoftUri, openaiUri, googleUri] } }
         ]
-    )
-q = QueryMentions.initWithComplexQuery(cq)
+    },
+    "$filter": {
+        "maxSentenceIndex": 1
+    }
+})
 res = er.execQuery(q)
 ```
 

@@ -175,6 +175,60 @@ Available details about an event.
 }
 ```
 
+## Mention data model
+
+Available details about a [mention](Searching-for-mentions) (a sentence expressing a relation of a particular event type).
+
+```javascript
+{
+    // mention's URI ({article uri}-{sentence index})
+    "uri": "7536951383-0",
+    // the sentence identified in an article that is expressing the relation
+    "sentence": "Swedish Orphan Biovitrum to acquire CTI BioPharma in a deal valued at $1.7 billion.",
+    // index of the sentence in the article (0 = title)
+    "sentenceIndex": 0,
+    // type of the detected relation
+    "eventType": {
+        "uri": "et/business/acquisitions-mergers/acquisition/approved",
+        "label": "et/business/acquisitions-mergers/acquisition/approved"
+    },
+    // language of the article
+    "lang": "eng",
+    // date and time of the source article
+    "dateTime": "2023-05-10T07:52:00Z",
+    // URI, URL and title of the article in which we found the sentence
+    "articleUri": "7536951383",
+    "articleUrl": "https://www.marketwatch.com/story/...",
+    "articleTitle": "Swedish Orphan Biovitrum to acquire CTI BioPharma in a deal valued at $1.7 billion",
+    // sentiment of the article, the sentence and the average sentiment of the event type
+    "articleSentiment": 0.545,
+    "sentenceSentiment": 0.443,
+    "eventTypeSentiment": 0.59,
+    // is this mention a duplicate of another mention?
+    "isDuplicate": false,
+    // how factual is the sentence? Options: fact, probable, possible, speculating
+    "factLevel": "fact",
+    // the news source of the article (see News source data model)
+    "source": {
+        "uri": "marketwatch.com",
+        "title": "MarketWatch"
+    },
+    // the entities that participate in the relation
+    "slots": [
+        {
+            "uri": "http://en.wikipedia.org/wiki/Swedish_Orphan_Biovitrum",
+            "label": "Swedish Orphan Biovitrum",
+            "text": "Swedish Orphan Biovitrum",
+            "type": "org",
+            "synonyms": { "isin": ["US8703211065"] }
+        },
+        ...
+    ],
+    // the frameworks (SDG, SASB, ESG) associated with the event type
+    "frameworks": [ ... ]
+}
+```
+
 ## Concept data model
 
 Events and articles can be associated with a list of concepts. For each concept, here is a list of available details:

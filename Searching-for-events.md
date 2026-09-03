@@ -15,7 +15,7 @@ from eventregistry import *
 er = EventRegistry(apiKey = YOUR_API_KEY)
 q = QueryEventsIter(conceptUri = er.getConceptUri("Obama"))
 for event in q.execQuery(er, sortBy = "date"):
-    print event
+    print(event)
 ```
 
 **Constructor**
@@ -34,10 +34,16 @@ QueryEventsIter(keywords = None,
     lang = None,
     dateStart = None,
     dateEnd = None,
-    minArticlesInEvent = 0,
-    maxArticlesInEvent = sys.maxint,
+    reportingDateStart = None,
+    reportingDateEnd = None,
+    minSentiment = -1,
+    maxSentiment = 1,
+    minArticlesInEvent = None,
+    maxArticlesInEvent = None,
     dateMentionStart = None,
     dateMentionEnd = None,
+    keywordsLoc = "body",
+    keywordSearchMode = "phrase",
     ignoreKeywords = None,
     ignoreConceptUri = None,
     ignoreCategoryUri = None,
@@ -47,8 +53,8 @@ QueryEventsIter(keywords = None,
     ignoreAuthorUri = None,
     ignoreLocationUri = None,
     ignoreLang = None,
-    keywordsLoc = "body"
     ignoreKeywordsLoc = "body",
+    ignoreKeywordSearchMode = "phrase",
     requestedResult = None)
 ```
 
@@ -63,8 +69,12 @@ The parameters for which you don't specify a value will be ignored. In order for
 * `authorUri`: find events that contain authors, which were written by a specific author. If multiple sources should be considered, use `QueryItems.OR()` if *any* of the authors should report about the event, or `QueryItems.AND()` if *all* of them need to report about that event. To obtain the author URI based on a (partial) author name and potential source domain name use `EventRegistry.getAuthorUri()`.
 * `locationUri`: find events that occurred at a particular location. Location URI can either be a city or a country. If multiple locations are provided, resulting events have to match *any* of the locations. Location URI for a given name can be obtained using `EventRegistry.getLocationUri()`.
 * `lang`: find events for which we found articles in the specified language. If more than one language is specified, resulting events have to be reported in *any* of the languages. See [supported languages](Supported-languages) for the list of language codes to use.
-* `dateStart`: find events that occurred on or after `dateStart`. The date should be provided in YYYY-MM-DD format, `datetime.time` or `datetime.datetime`.
-* `dateEnd`: find events that occurred before or on `dateEnd`. The date should be provided in YYYY-MM-DD format, `datetime.time` or `datetime.datetime`.
+* `dateStart`: find events that occurred on or after `dateStart`. The date should be provided in YYYY-MM-DD format, `datetime.date` or `datetime.datetime`.
+* `dateEnd`: find events that occurred before or on `dateEnd`. The date should be provided in YYYY-MM-DD format, `datetime.date` or `datetime.datetime`.
+* `reportingDateStart`: find events where the average date of the articles about the event is on or after this date.
+* `reportingDateEnd`: find events where the average date of the articles about the event is on or before this date.
+* `minSentiment`: what should be the minimum sentiment value of an event? The range is from -1 (very negative) to 1 (very positive). NOTE: By setting a non-default value, events without a computed sentiment (events not reported in English) will be removed from the results.
+* `maxSentiment`: what should be the maximum sentiment value of an event? The range is from -1 (very negative) to 1 (very positive). NOTE: By setting a non-default value, events without a computed sentiment (events not reported in English) will be removed from the results.
 * `minArticlesInEvent`: find events that have been reported in at least `minArticlesInEvent` articles (regardless of language).
 * `maxArticlesInEvent`: find events that have not been reported in more than `maxArticlesInEvent` articles (regardless of language).
 * `dateMentionStart`: find events where articles explicitly mention a date that is equal or greater than `dateMentionStart`.
@@ -79,7 +89,9 @@ The parameters for which you don't specify a value will be ignored. In order for
 * `ignoreLang`: ignore events that are reported in any of the provided languages. Specify the value as string or list in `QueryItems.OR()`. See [supported languages](Supported-languages) for the list of language codes to use.
 * `ignoreLocationUri`: ignore events that occurred in any of the provided locations. A location can be a city or a place. Specify value as string or list in `QueryItems.OR()`.
 * `keywordsLoc`: where should we look when searching using the keywords provided by `keywords` parameter. "body" (default), "title", or "body,title"
-* `ignoreKeywordsLoc`: where should we look when data should be used when searching using the keywords provided by `ignoreKeywords` parameter. "body" (default), "title", or "body,title"
+* `keywordSearchMode`: how should the keywords be interpreted when searching. Possible values are "phrase" (default), "exact" and "simple". See the [keyword searches](Keyword-searches) page for details.
+* `ignoreKeywordsLoc`: where should we look when searching using the keywords provided by the `ignoreKeywords` parameter. "body" (default), "title", or "body,title"
+* `ignoreKeywordSearchMode`: the search mode to use for the keywords provided by the `ignoreKeywords` parameter. Possible values are "phrase" (default), "exact" and "simple".
 * `requestedResult`: the information that should be returned as the result of the query. If `None` then by default we set `RequestEventsInfo()`.
 
 When two or more parameters are specified in the constructor, the results will be computed in a way so that all conditions will be met. For example, if you specify `QueryEventsIter(keywords = "Barack Obama", conceptUri = "http://en.wikipedia.org/wiki/White_House")` then the resulting events will contain articles that mention phrase `Barack Obama` **and** have `White House` as an important concept.
@@ -147,15 +159,15 @@ The `QueryEvents` class can also be initialized in two other ways:
 
 When executing the query, there will be a set of events that will match the specified criteria. What information about these events is to be returned however still needs to be determined. Do you want to get the list of matching events? Maybe just the timeline when they happened? Maybe information where they happened?
 
-The information to be returned by the matching events is determined by calling the `setRequestedResult()` method. The `setRequestedResult()` accepts as an argument an instance that has a base class `RequestEvents`. Customers subscribed to a plan can additionally also use the `addRequestedResult()` method which also accepts the same arguments. The only difference between the methods is that by calling `addRequestedResult()` multiple times on a `QueryEvents` instance, you can retrieve multiple results with a single query. Free users are only allowed one requested result per call and should just use the `setRequestedResult()` method. Below are the classes that can be specified in the `addRequestedResult()` and `setRequestedResult()` calls:
+The information to be returned by the matching events is determined by calling the `setRequestedResult()` method. The `setRequestedResult()` accepts as an argument an instance that has a base class `RequestEvents`. Below are the classes that can be specified in the `setRequestedResult()` calls:
 
 **RequestEventsInfo**
 
 ```python
 RequestEventsInfo(page = 1,
-    count = 20,
-    sortBy = "date", sortByAsc = False,
-    returnInfo = ReturnInfo())
+    count = 50,
+    sortBy = "rel", sortByAsc = False,
+    returnInfo = None)
 ```
 
 `RequestEventsInfo` class provides detailed information about the resulting events.
@@ -193,10 +205,11 @@ RequestEventsTimeAggr()
 **RequestEventsKeywordAggr**
 
 ```python
-RequestEventsKeywordAggr(lang = "eng")
+RequestEventsKeywordAggr(lang = None)
 ```
 
-`RequestEventsKeywordAggr` returns the keywords that best summarize the content the resulting events.
+`RequestEventsKeywordAggr` returns the keywords that best summarize the content of the resulting events.
+* `lang`: the language in which to compute the list of top keywords. If `None`, the keywords are computed on all articles.
 
 
 **RequestEventsLocAggr**
@@ -288,7 +301,7 @@ RequestEventsSourceAggr(sourceCount = 30,
 ```python
 RequestEventsDateMentionAggr(minDaysApart = 0,
     minDateMentionCount = 5,
-    eventsSampleSize = 50000)
+    eventsSampleSize = 100000)
 ```
 
 `RequestEventsDateMentionAggr` provides information about the dates that have been found mentioned in the resulting events.
@@ -326,26 +339,71 @@ RequestEventsCategoryAggr(returnInfo = ReturnInfo())
 RequestEventsRecentActivity(maxEventCount = 50,
     updatesAfterTm = None,
     updatesAfterMinsAgo = None,
-    updatesUntilTm = None,
-    updatesUntilMinsAgo = None,
     mandatoryLocation = True,
-    lang = None,
     minAvgCosSim = 0,
-    returnInfo = ReturnInfo())
+    returnInfo = None)
 ```
 
 `RequestEventsRecentActivity` is to be used to get the events that match the particular set of search conditions and were identified/updated in Event Registry after the specified time.
 * `maxEventCount`: maximum number of events to return (max 2000). If more than 50 events are requested then the correspondingly higher number of tokens will be used with a single call.
-* `updatesAfterTm`: starting time after which the resulting events should be identified/updated in Event Registry. Specify a datetime instance or a string in the format 'YYYY-MM-DDTHH:MM:SS.SSSS' that represents time in ISO format. When making consecutive calls, you can use value `currTime` returned from a previous call.
+* `updatesAfterTm`: starting time after which the resulting events should be identified/updated in Event Registry. Specify a datetime instance or a string in the format 'YYYY-MM-DDTHH:MM:SS.SSSS' that represents time in ISO format. Set either `updatesAfterTm` or `updatesAfterMinsAgo`, but not both.
 * `updatesAfterMinsAgo`: instead of specifying the `updatesAfterTm` you can also simply ask to get content that was identified/updated after some minutes ago. You can use this if you are calling the API in regular time intervals.
-* `updatesUntilTm`: ending time before which the resulting events should be created/updated in Event Registry. Specify a datetime instance or a string in the format 'YYYY-MM-DDTHH:MM:SS.SSSS' that represents time in ISO format.
-* `updatesUntilMinsAgo`: instead of specifying the `updatesUntilTm` you can also simply ask to get events that were created/updated before this number of minutes ago.
 * `mandatoryLocation`: should we limit events to only those for which we were able to identify its geographical location?
-* `lang`: limit resulting events to the ones that are reported in the selected language(s).
 * `minAvgCosSim`: what should be the minimum similarity of the articles in the returned events? A high value will only return events with articles with similar content. Valid values are between 0 and 1.
 * `returnInfo`: the details about the types of returned data to include. See [details](ReturnInfo-class).
 
 
+
+## Examples with multiple conditions
+
+The examples below show how several constructor parameters can be combined into richer event queries. All provided conditions have to be satisfied at the same time (they are combined with a logical *and*).
+
+**Larger protest events in France or Germany in 2024, not related to sports**
+
+```python
+from eventregistry import *
+er = EventRegistry(apiKey = YOUR_API_KEY)
+
+q = QueryEventsIter(
+    conceptUri = er.getConceptUri("protest"),
+    locationUri = QueryItems.OR([
+        er.getLocationUri("France"),
+        er.getLocationUri("Germany")
+    ]),
+    dateStart = "2024-01-01",
+    dateEnd = "2024-12-31",
+    # only events covered by at least 20 articles
+    minArticlesInEvent = 20,
+    ignoreCategoryUri = er.getCategoryUri("sports"))
+
+for event in q.execQuery(er, sortBy = "size", maxItems = 50):
+    print(event)
+```
+
+**Negative business events about a specific company, reported by top sources**
+
+```python
+q = QueryEvents(
+    conceptUri = er.getConceptUri("Boeing"),
+    categoryUri = er.getCategoryUri("business"),
+    # only events with negative sentiment
+    maxSentiment = -0.2,
+    # the event has to be reported by at least one of these sources
+    sourceUri = QueryItems.OR(["reuters.com", "bloomberg.com", "ft.com"]))
+q.setRequestedResult(RequestEventsInfo(count = 50, sortBy = "date"))
+res = er.execQuery(q)
+```
+
+**Where did events about a topic happen? Combine a keyword and concept condition and request the location aggregate**
+
+```python
+q = QueryEvents(
+    keywords = QueryItems.OR(["flood", "flooding"]),
+    conceptUri = er.getConceptUri("natural disaster"),
+    lang = "eng")
+q.setRequestedResult(RequestEventsLocAggr())
+res = er.execQuery(q)
+```
 
 ## Advanced query language
 
@@ -433,10 +491,12 @@ A query that finds events that happened in London or Berlin and were not reporte
 ```json
 {
     "$query": {
-        "locationUri": [
-            "http://en.wikipedia.org/wiki/London",
-            "http://en.wikipedia.org/wiki/Berlin"
-        ],
+        "locationUri": {
+            "$or": [
+                "http://en.wikipedia.org/wiki/London",
+                "http://en.wikipedia.org/wiki/Berlin"
+            ]
+        },
         "$not": {
             "lang": {
                 "$or": ["ara", "spa"]
@@ -465,7 +525,29 @@ cq = ComplexEventQuery(
     ))
 q = QueryEvents.initWithComplexQuery(cq)
 q.setRequestedResult(RequestEventsInfo())
-res = self.er.execQuery(q)
+res = er.execQuery(q)
+```
+
+Here is a richer example with nested conditions. We search for events that are about acquisitions in either the technology or pharmaceutical sector (expressed as a combination of category and concept conditions), that happened in the United States, and we exclude events about lawsuits:
+
+```python
+er = EventRegistry(apiKey = YOUR_API_KEY)
+cq = ComplexEventQuery(
+    CombinedQuery.AND(
+        [
+            BaseQuery(conceptUri = er.getConceptUri("acquisition")),
+            CombinedQuery.OR([
+                BaseQuery(categoryUri = er.getCategoryUri("computers")),
+                BaseQuery(conceptUri = er.getConceptUri("pharmaceutical industry"))
+            ]),
+            BaseQuery(locationUri = er.getLocationUri("United States"))
+        ],
+        exclude = BaseQuery(conceptUri = er.getConceptUri("lawsuit"))
+    ))
+
+iter = QueryEventsIter.initWithComplexQuery(cq)
+for event in iter.execQuery(er, sortBy = "date", maxItems = 100):
+    print(event)
 ```
 
 If you've built the Python dictionary with the query yourself, you can also use like this:
@@ -474,7 +556,7 @@ If you've built the Python dictionary with the query yourself, you can also use 
 er = EventRegistry()
 q = QueryEvents.initWithComplexQuery({ '$query': { ... } })
 q.setRequestedResult(RequestEventsInfo())
-res = self.er.execQuery(q)
+res = er.execQuery(q)
 ```
 
 In this case, you need to make sure you're providing a valid query in the JSON.
@@ -485,5 +567,5 @@ Similarly, if you would  like to use the `QueryEventsIter` to quickly iterate ov
 er = EventRegistry()
 q = QueryEventsIter.initWithComplexQuery({ '$query': { ... } })
 for event in q.execQuery(er):
-    print event
+    print(event)
 ```

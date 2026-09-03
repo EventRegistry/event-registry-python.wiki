@@ -1,14 +1,14 @@
-Event Registry is a Python package that can be used to easily access the news data available in [Event Registry](http://eventregistry.org/) through the API. The package can be used to query for articles or events by filtering using a large set of filters, like keywords, concepts, topics, sources, sentiment, date, etc. Details about the News API are available on the [landing page of the product](https://newsapi.ai/).
+Event Registry is a Python package that can be used to easily access the news data available in [Event Registry](https://eventregistry.org/) through the API. The package can be used to query for articles, events or mentions by filtering using a large set of filters, like keywords, concepts, categories, sources, sentiment, date, etc. Details about the News API are available on the [landing page of the product](https://newsapi.ai/).
 
 ## Installation
 
-Event Registry package can be installed using Python's pip installer. In the command line, simply type:
+The package requires **Python 3.8 or newer**. It can be installed using Python's pip installer. In the command line, simply type:
 
     pip install eventregistry
 
 and the package should be installed. Alternatively, you can also clone the package from the [GitHub repository](https://github.com/EventRegistry/event-registry-python). After cloning it, open the command line and run:
 
-    python setup.py install
+    pip install .
 
 ### Validating installation
 
@@ -30,9 +30,9 @@ As features are added to the package you will need at some point to update it. I
 
 When making queries to Event Registry you will have to use an API key that you can obtain for free. The details on how to obtain and use the key are described in the [Authorization](EventRegistry-class#authorization) section.
 
-## Four simple examples to get you interested
+## A few simple examples to get you interested
 
-**Print a list of recently articles or blog posts from *US based sources* *with positive sentiment* mentioning phrases *"George Clooney"* or *"Sandra Bullock"***
+**Print a list of recent articles or blog posts from *US based sources* *with positive sentiment* mentioning phrases *"George Clooney"* or *"Sandra Bullock"***
 
 ```python
 from eventregistry import *
@@ -104,6 +104,36 @@ for art in q.execQuery(er, sortBy = "socialScore", maxItems = 500):
     print(art)
 ```
 
+**Use a complex query to combine multiple conditions: find articles that are (a) about electric vehicles or batteries, (b) published in January 2024 by German or French sources, and (c) don't mention Tesla**
+
+```python
+from eventregistry import *
+er = EventRegistry(apiKey = YOUR_API_KEY)
+
+cq = ComplexArticleQuery(
+    query = CombinedQuery.AND([
+        # articles should mention EVs or batteries (as concepts, so in any language)
+        CombinedQuery.OR([
+            BaseQuery(conceptUri = er.getConceptUri("electric vehicle")),
+            BaseQuery(conceptUri = er.getConceptUri("electric battery"))
+        ]),
+        # published in January 2024 by sources in Germany or France
+        BaseQuery(
+            dateStart = "2024-01-01", dateEnd = "2024-01-31",
+            sourceLocationUri = QueryItems.OR([
+                er.getLocationUri("Germany"),
+                er.getLocationUri("France")
+            ]))
+        ],
+        # exclude articles that mention Tesla
+        exclude = BaseQuery(conceptUri = er.getConceptUri("Tesla"))
+    ))
+
+q = QueryArticlesIter.initWithComplexQuery(cq)
+for art in q.execQuery(er, sortBy = "date", maxItems = 100):
+    print(art)
+```
+
 **What are the currently trending topics**
 
 ```python
@@ -147,10 +177,12 @@ Depending on your interest and existing knowledge of the `eventregistry` package
 
 **[Querying articles](Searching-for-articles)**. Read if you want to search for articles based on the publisher's URL, article date, mentioned concepts or others.
 
+**[Querying mentions](Searching-for-mentions)**. Are you interested in individual sentences that express a particular type of a relation, such as an acquisition, a product launch or a data breach? This page describes how to search for such mentions and filter them by event type, industry, ESG category and more.
+
 **[Trends](Trends)**. Are you interested in finding which concepts are currently trending the most in the news? Maybe which movie actor is most popular in social media? How about the trending of various news categories?
 
 **[Articles and events shared the most on social media](Social-shares)**. Do you want to get the list of articles that have been shared the most on Facebook and Twitter on a particular date? What about the most relevant event based on shares on social media?
 
 ## Data access and usage restrictions
 
-Event Registry is a commercial service but it allows also unsubscribed users to perform a certain number of operations. Non-paying users are not allowed to use the obtained data for any commercial purposes (see the details on our [Terms of Service page](http://newsapi.ai/terms)) and have access to only last 30 days of content. In order to avoid these restrictions please contact us about the [available plans](http://newsapi.ai/plans).
+Event Registry is a commercial service but it allows also unsubscribed users to perform a certain number of operations. Non-paying users are not allowed to use the obtained data for any commercial purposes (see the details on our [Terms of Service page](https://newsapi.ai/terms)) and have access to only last 30 days of content. In order to avoid these restrictions please contact us about the [available plans](https://newsapi.ai/plans).

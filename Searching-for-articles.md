@@ -21,7 +21,7 @@ q = QueryArticlesIter(
 for article in q.execQuery(er, sortBy = "rel",
         returnInfo = ReturnInfo(articleInfo = ArticleInfoFlags(concepts = True, categories = True)),
         maxItems = 500):
-    print article
+    print(article)
 ```
 
 **Constructor**
@@ -43,6 +43,7 @@ QueryArticlesIter(keywords = None,
     dateMentionStart = None,
     dateMentionEnd = None,
     keywordsLoc = "body",
+    keywordSearchMode = "phrase",
     ignoreKeywords = None,
     ignoreConceptUri = None,
     ignoreCategoryUri = None,
@@ -53,9 +54,13 @@ QueryArticlesIter(keywords = None,
     ignoreLocationUri = None,
     ignoreLang = None,
     ignoreKeywordsLoc = "body",
+    ignoreKeywordSearchMode = "phrase",
     isDuplicateFilter = "keepAll",
     hasDuplicateFilter = "keepAll",
     eventFilter = "keepAll",
+    authorsFilter = "keepAll",
+    videosFilter = "keepAll",
+    linksFilter = "keepAll",
     startSourceRankPercentile = 0,
     endSourceRankPercentile = 100,
     minSentiment = -1,
@@ -80,6 +85,7 @@ The parameters for which you don't specify a value will be ignored. In order for
 * `dateMentionStart`: find articles that explicitly mention a date that is equal or greater than `dateMentionStart`.
 * `dateMentionEnd`: find articles that explicitly mention a date that is lower or equal to `dateMentionEnd`.
 * `keywordsLoc`: where should we look when searching using the keywords provided by `keywords` parameter. "body" (default), "title", or "body,title"
+* `keywordSearchMode`: how should the keywords be interpreted when searching. Possible values are "phrase" (default), "exact" and "simple". The differences between the modes, including the use of the AND, OR, NOT, NEAR and NEXT operators in the "exact" mode, are described on the [keyword searches](Keyword-searches) page.
 * `ignoreKeywords`: ignore articles that mention the provided keywords. Specify the value as string or list in `QueryItems.OR()` or `QueryItems.AND()`.
 * `ignoreConceptUri`: ignore articles that mention the provided concepts. Specify the value as string or list in `QueryItems.OR()` or `QueryItems.AND()`.
 * `ignoreCategoryUri`: ignore articles that are about the provided set of categories. Specify the value as string or list in `QueryItems.OR()` or `QueryItems.AND()`.
@@ -89,7 +95,8 @@ The parameters for which you don't specify a value will be ignored. In order for
 * `ignoreAuthorUri`: ignore articles that were written by one or more provided authors. Specify the value as string or list in `QueryItems.OR()` or `QueryItems.AND()`.
 * `ignoreLocationUri`: ignore articles that occurred in any of the provided locations. A location can be a city or a place. Specify the value as string or list in `QueryItems.OR()`.
 * `ignoreLang`: ignore articles that are written in *any* of the provided languages. See [supported languages](Supported-languages) for the list of language codes to use.
-* `ignoreKeywordsLoc`: where should we look when data should be used when searching using the keywords provided by `ignoreKeywords` parameter. "body" (default), "title", or "body,title"
+* `ignoreKeywordsLoc`: where should we look when searching using the keywords provided by the `ignoreKeywords` parameter. "body" (default), "title", or "body,title"
+* `ignoreKeywordSearchMode`: the search mode to use for the keywords provided by the `ignoreKeywords` parameter. Possible values are "phrase" (default), "exact" and "simple".
 * `isDuplicateFilter`: some articles can be duplicates of other articles. What should be done with them? Possible values are:
     "skipDuplicates" (skip the resulting articles that are duplicates of other articles);
     "keepOnlyDuplicates" (return only the duplicate articles);
@@ -100,13 +107,26 @@ The parameters for which you don't specify a value will be ignored. In order for
     "keepAll" (no filtering, default).
 * `eventFilter`: some articles describe a known event and some don't. This filter allows you to filter the resulting articles based on this criteria. Possible values are:
     "skipArticlesWithoutEvent" (skip articles that are not describing any known event in ER);
-    "keepOnlyArticlesWithoutEvent" (return only the articles that are not describing any known event in ER). "keepAll" (no filtering, default).
+    "keepOnlyArticlesWithoutEvent" (return only the articles that are not describing any known event in ER);
+    "keepAll" (no filtering, default).
+* `authorsFilter`: for some articles we are able to extract who their author is and for some we cannot. Possible values are:
+    "skipIfHasAuthors" (skip articles for which we have identified their author);
+    "keepOnlyIfHasAuthors" (return only the articles for which we have extracted their author);
+    "keepAll" (no filtering, default).
+* `videosFilter`: some articles contain a link to a video and some don't. Possible values are:
+    "skipIfHasVideos" (skip articles that contain a link to a video);
+    "keepOnlyIfHasVideos" (return only the articles that contain a link to a video);
+    "keepAll" (no filtering, default).
+* `linksFilter`: some articles contain links to other URLs and some don't. Possible values are:
+    "skipIfHasLinks" (skip articles that contain one or more links to other URLs);
+    "keepOnlyIfHasLinks" (return only the articles that contain links to other URLs);
+    "keepAll" (no filtering, default).
 * `startSourceRankPercentile` and `endSourceRankPercentile`: The parameters can be used to filter the returned articles to include only those that are from news sources that are of a certain ranking. Sources are ranked according to the [global Alexa site ranking](https://www.alexa.com/siteinfo). By setting `startSourceRankPercentile` to 0 and `endSourceRankPercentile` to 20 would, for example, return only articles from top-ranked news sources that would amount to about *approximately 20%* of all matching content. Note: 20 percentiles do not represent 20% of all top sources. The value is used to identify the subset of news sources that generate approximately 20% of our collected news content.
 * `minSentiment`: what should be the minimum sentiment value of an article? The range is from -1 (very negative) to 1 (very positive). NOTE: By setting a non-default value, the results will automatically be filtered to the English language only, since sentiment can only be computed for the English language.
 * `maxSentiment`: what should be the maximum sentiment value of an article? The range is from -1 (very negative) to 1 (very positive). NOTE: By setting a non-default value, the results will automatically be filtered to the English language only, since sentiment can only be computed for the English language.
 * `dataType`: what data types should we search? "news" (news content, default), "pr" (press releases), or "blog".
     If you want to use multiple data types, put them in an array (e.g. ["news", "pr"]).
-* `requestedResult`: the information that should be returned as the result of the query. If `None` then by default we set `RequestArticleInfo()`.
+* `requestedResult`: the information that should be returned as the result of the query. If `None` then by default we set `RequestArticlesInfo()`.
 
 When two or more parameters are specified in the constructor, the results will be computed in a way so that all conditions will be met. For example, if you specify `QueryArticlesIter(keywords = "Barack Obama", conceptUri = "http://en.wikipedia.org/wiki/White_House")` then the resulting articles will mention phrase `Barack Obama` **and** will be annotated with concept `White House`.
 
@@ -349,26 +369,93 @@ RequestArticlesDateMentionAggr()
 
 ```python
 RequestArticlesRecentActivity(maxArticleCount = 100,
+    updatesAfterNewsUri = None,
+    updatesafterBlogUri = None,
+    updatesAfterPrUri = None,
     updatesAfterTm = None,
     updatesAfterMinsAgo = None,
     updatesUntilTm = None,
     updatesUntilMinsAgo = None,
-    lang = None,
     mandatorySourceLocation = False,
-    returnInfo = ReturnInfo())
+    returnInfo = None)
 ```
 
 `RequestArticlesRecentActivity` is to be used to get the articles that match the particular set of search conditions and were added to Event Registry after the specified time.
 * `maxArticleCount`: maximum number of articles to return (max 2000). If more than 100 articles are requested then the correspondingly higher number of tokens will be used with a single call
-* `updatesAfterTm`: starting time after which the resulting articles should be imported into Event Registry. Specify a datetime instance or a string in format 'YYYY-MM-DDTHH:MM:SS.SSSS' that represents time in ISO format. When making consecutive calls, you can use value `currTime` returned from a previous call.
+* `updatesAfterNewsUri`, `updatesafterBlogUri`, `updatesAfterPrUri`: the URI of the last news/blog/pr article received in a previous call. Only articles that were added after these articles will be returned.
+* `updatesAfterTm`: starting time after which the resulting articles should be imported into Event Registry. Specify a datetime instance or a string in format 'YYYY-MM-DDTHH:MM:SS.SSSS' that represents time in ISO format. Set either `updatesAfterTm` or `updatesAfterMinsAgo`, but not both.
 * `updatesAfterMinsAgo`: instead of specifying the `updatesAfterTm` you can also simply ask to get content that was published after some minutes ago. You can use this if you are calling the API at regular time intervals.
-* `updatesUntilTm`: ending time before which the resulting articles should be imported into Event Registry. Specify a datetime instance or a string in format 'YYYY-MM-DDTHH:MM:SS.SSSS' that represents time in ISO format.
+* `updatesUntilTm`: ending time before which the resulting articles should be imported into Event Registry. Specify a datetime instance or a string in format 'YYYY-MM-DDTHH:MM:SS.SSSS' that represents time in ISO format. Set either `updatesUntilTm` or `updatesUntilMinsAgo`, but not both.
 * `updatesUntilMinsAgo`: instead of specifying the `updatesUntilTm` you can also simply ask to get content that was published before this number of minutes ago.
-* `lang`: limit resulting articles to the single language or a list of valid languages.
 * `mandatorySourceLocation`: should we return just the articles that have a known source location?
 * `returnInfo`: the details about the types of returned data to include. See [details](ReturnInfo-class).
 
 
+
+## Examples with multiple conditions
+
+The examples below illustrate how the constructor parameters can be combined into richer queries. Remember that all provided conditions have to be satisfied at the same time (they are combined with a logical *and*).
+
+**Recent positive business news about Tesla or Rivian, written by top-ranked US sources, excluding press releases about earnings**
+
+```python
+from eventregistry import *
+er = EventRegistry(apiKey = YOUR_API_KEY)
+
+q = QueryArticlesIter(
+    # mention Tesla or Rivian as a concept (matches also non-English articles)
+    conceptUri = QueryItems.OR([
+        er.getConceptUri("Tesla"),
+        er.getConceptUri("Rivian")
+    ]),
+    # in the business category
+    categoryUri = er.getCategoryUri("business"),
+    # by news sources located in the United States
+    sourceLocationUri = er.getLocationUri("USA"),
+    # only from the top ~30% of ranked sources
+    startSourceRankPercentile = 0,
+    endSourceRankPercentile = 30,
+    # with positive sentiment
+    minSentiment = 0.2,
+    # don't include articles that mention earnings reports
+    ignoreKeywords = QueryItems.OR(["earnings report", "quarterly results"]))
+
+for art in q.execQuery(er, sortBy = "date", maxItems = 200):
+    print(art)
+```
+
+**Articles that mention two companies together in the title, in English or German, in a date range**
+
+```python
+q = QueryArticlesIter(
+    # both concepts have to be mentioned
+    conceptUri = QueryItems.AND([
+        er.getConceptUri("Microsoft"),
+        er.getConceptUri("OpenAI")
+    ]),
+    # the keyword should appear in the article title
+    keywords = "partnership",
+    keywordsLoc = "title",
+    lang = QueryItems.OR(["eng", "deu"]),
+    dateStart = "2024-01-01",
+    dateEnd = "2024-06-30")
+print("Matching articles: %d" % q.count(er))
+```
+
+**Non-duplicate news articles and blog posts about a topic, skipping low-quality sources and content without a known event**
+
+```python
+q = QueryArticlesIter(
+    keywords = QueryItems.OR(["artificial intelligence", "machine learning"]),
+    dataType = ["news", "blog"],
+    isDuplicateFilter = "skipDuplicates",
+    eventFilter = "skipArticlesWithoutEvent",
+    startSourceRankPercentile = 0,
+    endSourceRankPercentile = 50)
+
+for art in q.execQuery(er, sortBy = "rel", maxItems = 100):
+    print(art["title"])
+```
 
 ## Advanced query language
 
@@ -511,6 +598,62 @@ cq = ComplexArticleQuery(
 q = QueryArticles.initWithComplexQuery(cq)
 q.setRequestedResult(RequestArticlesInfo())
 res = er.execQuery(q)
+```
+
+Here is a richer example that combines nested boolean conditions with a `$filter`. We search for articles that are either (a) about renewable energy published by sources in Germany, or (b) about nuclear power published by sources in France. In both cases the articles have to be from 2024, must not be duplicates, must come from top-ranked sources, and articles that mention the concept "protest" are excluded:
+
+```python
+er = EventRegistry(apiKey = YOUR_API_KEY)
+cq = ComplexArticleQuery(
+    query = CombinedQuery.OR(
+        [
+            BaseQuery(
+                conceptUri = er.getConceptUri("renewable energy"),
+                sourceLocationUri = er.getLocationUri("Germany"),
+                dateStart = "2024-01-01", dateEnd = "2024-12-31"),
+            BaseQuery(
+                conceptUri = er.getConceptUri("nuclear power"),
+                sourceLocationUri = er.getLocationUri("France"),
+                dateStart = "2024-01-01", dateEnd = "2024-12-31")
+        ],
+        exclude = BaseQuery(conceptUri = er.getConceptUri("protest"))
+    ),
+    isDuplicateFilter = "skipDuplicates",
+    startSourceRankPercentile = 0,
+    endSourceRankPercentile = 30)
+
+q = QueryArticlesIter.initWithComplexQuery(cq)
+for art in q.execQuery(er, sortBy = "date", maxItems = 500):
+    print(art)
+```
+
+The same query expressed directly as a JSON object would look like this:
+
+```json
+{
+    "$query": {
+        "$or": [
+            {
+                "conceptUri": "http://en.wikipedia.org/wiki/Renewable_energy",
+                "sourceLocationUri": "http://en.wikipedia.org/wiki/Germany",
+                "dateStart": "2024-01-01", "dateEnd": "2024-12-31"
+            },
+            {
+                "conceptUri": "http://en.wikipedia.org/wiki/Nuclear_power",
+                "sourceLocationUri": "http://en.wikipedia.org/wiki/France",
+                "dateStart": "2024-01-01", "dateEnd": "2024-12-31"
+            }
+        ],
+        "$not": {
+            "conceptUri": "http://en.wikipedia.org/wiki/Protest"
+        }
+    },
+    "$filter": {
+        "isDuplicate": "skipDuplicates",
+        "startSourceRankPercentile": 0,
+        "endSourceRankPercentile": 30
+    }
+}
 ```
 
 If you've built the Python dictionary with the query yourself, you can also use like this:

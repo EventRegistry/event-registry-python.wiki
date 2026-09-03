@@ -13,7 +13,7 @@ from eventregistry import *
 er = EventRegistry(apiKey = YOUR_API_KEY)
 iter = QueryEventArticlesIter("eng-2940883", lang = "eng")
 for art in iter.execQuery(er, sortBy = "date"):
-    print art
+    print(art)
 ```
 
 `QueryEventArticlesIter` constructor accepts the following arguments:
@@ -34,9 +34,12 @@ QueryEventArticlesIter(eventUri,
     dateMentionStart = None,
     dateMentionEnd = None,
     keywordsLoc = "body",
+    keywordSearchMode = "phrase",
 
     startSourceRankPercentile = 0,
-    endSourceRankPercentile = 100)
+    endSourceRankPercentile = 100,
+    minSentiment = -1,
+    maxSentiment = 1)
 ```
 
 * `eventUri`: the event URI from which we want to obtain news articles.
@@ -72,11 +75,10 @@ QueryEventArticlesIter(eventUri,
 * `dateMentionStart`: limit the event articles to those that explicitly mention a date that is equal or greater than dateMentionStart.
 * `dateMentionEnd`: limit the event articles to those that explicitly mention a date that is lower or equal to dateMentionEnd.
 * `keywordsLoc`: where should we look when searching using the keywords provided by "keywords" parameter. "body" (default), "title", or "body,title"
+* `keywordSearchMode`: how should the keywords be interpreted when searching. Possible values are "phrase" (default), "exact" and "simple". See the [keyword searches](Keyword-searches) page for details.
 * `startSourceRankPercentile`: starting percentile of the sources to consider in the results (default: 0). The value should be in range 0-100 and divisible by 10.
 * `endSourceRankPercentile`: ending percentile of the sources to consider in the results (default: 100). The value should be in range 0-100 and divisible by 10.
-
-* `sortBy`: how should the articles be sorted before we decide which ones to return. Options: `id` (internal id), `date` (published date), `cosSim` (closeness to event centroid), `socialScore` (total shares in social media).
-* `returnInfo`: sets the properties of various types of data that is returned (articles, concepts, categories, news sources, ...)
+* `minSentiment` and `maxSentiment`: limit the event articles to those with the sentiment in the given range [-1, 1]. Setting a non-default value removes articles without a computed sentiment (non-English articles).
 
 **Methods**
 
@@ -133,7 +135,7 @@ The resulting JSON object contained in `res` will contain:
 }
 ```
 
-The returned information about articles in the event follows the [Article data model](Data-models#article-data-model).
+The returned information about the event follows the [Event data model](Data-models#event-data-model).
 
 
 `QueryEvent` constructor accepts a single argument `eventUriOrList`:
@@ -183,12 +185,13 @@ RequestEventArticles(page = 1,
     dateMentionStart = None,
     dateMentionEnd = None,
     keywordsLoc = "body",
+    keywordSearchMode = "phrase",
 
     startSourceRankPercentile = 0,
     endSourceRankPercentile = 100,
 
     sortBy = "cosSim", sortByAsc = False,
-    returnInfo = ReturnInfo())
+    returnInfo = None)
 ```
 `RequestEventArticles` returns details about the articles assigned to the event. Most commonly, you only need to set the `page`, `count`, `sortBy` and `returnInfo` parameters, but the class also supports limiting results to a subset of articles by specifying parameters that are otherwise available when searching for articles in general. Full list of parameters is described below:
 * `page`: which page of the articles to return (starting from 1).
@@ -273,18 +276,18 @@ RequestEventKeywordAggr(lang = "eng")
 ```python
 RequestEventSimilarEvents(conceptInfoList,
     count = 50,
-    maxDayDiff = sys.maxint,
+    dateStart = None,
+    dateEnd = None,
     addArticleTrendInfo = False,
     aggrHours = 6,
-    includeSelf = False,
     returnInfo = ReturnInfo()
 )
 ```
 `RequestEventSimilarEvents` returns a list of events related to the given event.
 * `conceptInfoList`: array of concepts and their importance, e.g. [{ "uri": "http://en.wikipedia.org/wiki/Barack_Obama", "wgt": 100 }, ...].  The list of at most 20 concepts is used to identify the related events.
 * `count` determines the number of similar events to return (max 50).
-* `maxDayDiff`: what is the maximum time difference between the similar events and this one.
+* `dateStart`: what can be the oldest date of the similar events.
+* `dateEnd`: what can be the newest date of the similar events.
 * `addArticleTrendInfo`: add info how the articles in the similar events are distributed over time.
-* `aggrHours`: if `similarEventsAddArticleTrendInfo == True` then this is the aggregating time window.
-* `includeSelf`: should the info about the event itself also be included among the results?
+* `aggrHours`: if `addArticleTrendInfo == True` then this is the aggregating time window.
 * `returnInfo`: what details should be included in the returned information. See [details](ReturnInfo-class).

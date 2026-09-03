@@ -11,7 +11,7 @@ ReturnInfo(
     conceptInfo = ConceptInfoFlags(),             # details about the concepts to return
     locationInfo = LocationInfoFlags(),           # details about the locations to return
     storyInfo = StoryInfoFlags(),                 # details about the stories to return
-    conceptClassInfo = ConceptClassInfoFlags(),   # details about the concept classes to return
+    mentionInfo = MentionInfoFlags(),             # details about the mentions to return
     conceptFolderInfo = ConceptFolderInfoFlags()) # details about the concept folders to return
 ```
 For each of the data types, the default flags are set to return the most common set of parameters. In most cases you will not need to modify them.
@@ -40,7 +40,6 @@ ArticleInfoFlags(bodyLen = -1,
     socialScore = False,
     sentiment = True,
     location = False,
-    dates = False,
     extractedDates = False,
     originalArticle = False,
     storyUri = False)
@@ -61,7 +60,6 @@ ArticleInfoFlags(bodyLen = -1,
 * `socialScore`: information about the number of times the article was shared on different social media
 * `sentiment`: article sentiment
 * `location`: the geographic location that the event mentioned in the article is about. Properties are set by `LocationInfoFlags()`.
-* `dates`: different dates associated with the crawling of the news article
 * `extractedDates`: the list of dates found mentioned in the article
 * `originalArticle`: if the article is a duplicate, this will provide information about the original article. Properties are set by `ArticleInfoFlags()`.
 * `storyUri`: URI of the story (cluster) to which the article belongs
@@ -91,7 +89,7 @@ EventInfoFlags(title = True,
 * `articleCounts`: return the number of articles that are assigned to the event
 * `concepts`: return information about the main concepts related to the event. Properties are set by `ConceptInfoFlags()`.
 * `categories`: return information about the categories related to the event. Properties are set by `CategoryInfoFlags()`.
-* `location`: return the location where the event occurred. Properties are set by `CategoryInfoFlags()`.
+* `location`: return the location where the event occurred. Properties are set by `LocationInfoFlags()`.
 * `date`: return information about the date of the event
 * `commonDates`: return the dates that were commonly found in the articles about the event
 * `infoArticle`: return the article from which we have extracted the title and summary of the event
@@ -110,7 +108,6 @@ SourceInfoFlags(title = True,
     location = False,
     ranking = False,
     image = False,
-    articleCount = False,
     socialMedia = False)
 ```
 
@@ -119,7 +116,6 @@ SourceInfoFlags(title = True,
 * `location`: geographic location of the news source. Properties are set by `LocationInfoFlags()`.
 * `ranking`: obtain various rankings of the news source
 * `image`: image and thumb image for the news source
-* `articleCount`: the number of articles from this news source that are stored in Event Registry
 * `socialMedia`: social media accounts for the news source
 
 
@@ -145,9 +141,8 @@ ConceptInfoFlags(type = "concepts",
     synonyms = False,
     image = False,
     description = False,
-    conceptClassMembership = False,
-    conceptClassMembershipFull = False,
-    trendingScore = False)
+    trendingScore = False,
+    maxConceptsPerType = 20)
 ```
 
 * `type`: which types of concepts should be provided in events, stories, ... Options: *person*, *loc*, *org*, *wiki* (non-entities), *concepts* (=person+loc+org+wiki), *conceptClass*, *conceptFolder*
@@ -157,6 +152,7 @@ ConceptInfoFlags(type = "concepts",
 * `image`: provide an image associated with the concept
 * `description`: description of the concept
 * `trendingScore`: information about how the concept is currently trending. The score is computed as Pearson residual by comparing the trending of the concept in the last 2 days compared to the last 14 days
+* `maxConceptsPerType`: the maximum number of concepts to return per concept type
 
 
 
@@ -185,22 +181,27 @@ LocationInfoFlags(label = True,
 * `population`: return the population of the place/country
 * `geoLocation`: return geographic coordinates of the place/country
 * `countryArea`: return geographic area of the country
+* `countryDetails`: return additional details about the country
 * `countryContinent`: return continent where the country is located
 * `placeFeatureCode`: return the geonames feature code of the place
 * `placeCountry`: return information about the country where the place is located
 
 
-## ConceptClassInfoFlags
+## MentionInfoFlags
 
-Specifies what information about a concept class should be returned by the API call. The default constructor for `ConceptClassInfoFlags` looks as follows:
+Specifies what information about a [mention](Searching-for-mentions) should be returned by the API call. The default constructor for `MentionInfoFlags` looks as follows:
 
 ```python
-ConceptClassInfoFlags(parentLabels = True,
-    concepts = False)
+MentionInfoFlags(basicInfo = True,
+    slots = True,
+    categories = False,
+    frameworks = True)
 ```
 
-* `parentLabels`: return the list of labels of the parent concept classes
-* `concepts`: return the list of concepts assigned to the concept class
+* `basicInfo`: core information about the mention (sentence, event type, source article, ...)
+* `slots`: the list of slots (mentioned entities) related to the mention
+* `categories`: the list of categories associated with the article that contains the sentence from the mention
+* `frameworks`: the list of frameworks (SDG, SASB, ESG) to which the event type of the mention belongs
 
 
 ## ConceptFolderInfoFlags
