@@ -135,8 +135,8 @@ The parameters for which you don't specify a value will be ignored. In order for
 * `esgUri`: find mentions that are about event types that are associated with a particular ESG category. If multiple ESGs should be considered, use `QueryItems.OR()` to provide multiple ESGs. Possible values are `esg/environment`, `esg/social`, `esg/governance`.
 * `locationUri`: find mentions that describe an event that occurred at a particular location. A mention will be associated with that location if it's mentioned in the [dateline](https://www.wikiwand.com/en/Dateline) of the article, where the sentence appears. Location URI can either be a city or a country. If multiple locations are provided, resulting events have to match *any* of the locations. Location URI for a given name can be obtained using `EventRegistry.getLocationUri()`.
 * `lang`: find mentions that are written in the specified language. If more than one language is specified, resulting mentions have to be written in *any* of the languages. Specify the value as string or list in `QueryItems.OR()`. See [supported languages](Supported-languages) for the list of language codes to use.
-* `dateStart`: find mentions that were written on or after dateStart. The date should be provided in YYYY-MM-DD format, `datetime.time` or `datetime.datetime`.
-* `dateEnd`: find mentions that occurred before or on dateEnd. The date should be provided in YYYY-MM-DD format, `datetime.time` or `datetime.datetime`.
+* `dateStart`: find mentions that were written on or after dateStart. The date can be a string in the YYYY-MM-DD format, a `datetime.date` or a `datetime.datetime`. Dates are in UTC: a `datetime` with a timezone is converted to UTC, one without a timezone is considered to be in UTC.
+* `dateEnd`: find mentions that occurred before or on dateEnd. The date can be a string in the YYYY-MM-DD format, a `datetime.date` or a `datetime.datetime`. Dates are in UTC: a `datetime` with a timezone is converted to UTC, one without a timezone is considered to be in UTC.
 * `ignoreEventTypeUri`: ignore mentions that are associated with certain event types. Specify the value as string or list in `QueryItems.OR()`.
 * `ignoreKeywords`: ignore mentions where the sentence mentions the provided keywords. Specify the value as string or list in `QueryItems.OR()` or `QueryItems.AND()`.
 * `ignoreConceptUri`: ignore mentions that are associated with the provided concepts. Specify the value as string or list in `QueryItems.OR()` or `QueryItems.AND()`.
@@ -166,14 +166,14 @@ The `QueryMentionsIter` class can also be initialized in two other ways:
 
 `QueryMentionsIter.initWithMentionUriList(uriList)` is a static method that can be used to specify the set of mention URIs that you want to use as a result. In this case, no query conditions are used and this set is used as the resulting set. All the return information about the mentions will be based on this set of mentions.
 
-`QueryMentionsIter.initWithComplexQuery(query)` is another static method that can be used to create a complex query based on the [advanced query language](#advanced-query-language). You can call the method by providing an instance of `ComplexMentionQuery` class. Alternatively, you can also call the method with a python dictionary or a string containing the JSON object matching the language (see the [examples](https://github.com/EventRegistry/event-registry-python/blob/master/eventregistry/examples/QueryMentionsExamples.py)).
+`QueryMentionsIter.initWithComplexQuery(query)` is another static method that can be used to create a complex query based on the [advanced query language](#advanced-query-language). You can call the method with a python dictionary or a string containing the JSON object matching the language (see the [examples](https://github.com/EventRegistry/event-registry-python/blob/master/eventregistry/examples/QueryMentionsExamples.py)).
 
 **Methods**
 
 The class has two main methods: `count()` and `execQuery()`.
 
 `count(er)` simply returns the number of mentions that match the specified conditions. `er` is the instance of
-`EventRegistry` class.
+`EventRegistry` class. The call is a regular search, so it uses tokens like any other search.
 
 `execQuery` method has the following format:
 
@@ -185,8 +185,10 @@ execQuery(er,
     maxItems = -1)
 ```
 
+The method returns an iterator over the matching mentions. The mentions are downloaded as you iterate, 100 per request, so the number of requests (and used tokens) depends on how many mentions you read. Each call returns a new, independent iterator and the query object is not changed. The method accepts only the arguments listed here - a misspelled argument (e.g. `sortby`) raises a `TypeError`. If the server returns an error, a `QueryError` is raised while iterating or when calling `count()` - see [Errors and troubleshooting](Errors-and-troubleshooting).
+
 * `er`: an instance of the `EventRegistry` class.
-* `sortBy`: sets the order in which the resulting mentions are sorted, before returning. Options: `date` (publishing date), `cosSim` (closeness to the centroid of the associated event), `rel` (relevance to the query), `sourceImportance` (manually curated score of source importance - high value, high importance), `sourceImportanceRank` (reverse of `sourceImportance`), `sourceAlexaGlobalRank` (global rank of the news source), `sourceAlexaCountryRank` (country rank of the news source).
+* `sortBy`: sets the order in which the resulting mentions are sorted, before returning. Options: `date` (publishing date), `cosSim` (closeness to the centroid of the associated event), `rel` (relevance to the query), `sourceImportance` (manually curated score of source importance - high value, high importance), `sourceImportanceRank` (reverse of `sourceImportance`).
 * `sortByAsc`: should the results be sorted in ascending order.
 * `returnInfo`: sets the properties of various types of data that is returned (sources, ...). See [details](ReturnInfo-class).
 * `maxItems`: max number of mentions to return by the iterator. Use the default (-1) to simply return all matching mentions. By setting the value to a positive number, the iterator will stop downloading mentions once the number is reached.
@@ -226,13 +228,13 @@ The `QueryMentions` class can also be initialized in two other ways:
 
 `QueryMentions.initWithMentionUriList()` is a static method that can be used to specify the set of mention URIs that you want to use as the result. In this case, no query conditions are used and this set is used as the resulting set. All the return information about the mentions will be based on the provided set of mention URIs.
 
-`QueryMentions.initWithComplexQuery()` is another static method that can be used to create a complex query based on the [advanced query language](#advanced-query-language). You can call the method by providing an instance of `ComplexMentionQuery` class. Alternatively, you can also call the method with a python dictionary or a string containing the JSON object matching the language (see the [examples](https://github.com/EventRegistry/event-registry-python/blob/master/eventregistry/examples/QueryMentionsExamples.py)).
+`QueryMentions.initWithComplexQuery()` is another static method that can be used to create a complex query based on the [advanced query language](#advanced-query-language). You can call the method with a python dictionary or a string containing the JSON object matching the language (see the [examples](https://github.com/EventRegistry/event-registry-python/blob/master/eventregistry/examples/QueryMentionsExamples.py)).
 
 ### Returned information
 
 When executing the query, there will be a set of mentions that will match the specified criteria. What information about these mentions is to be returned however still needs to be determined. Do you want to get the details about these mentions? Do you want instead to see the timeline distribution of the results? Maybe you want to see the top concepts that appear in the results?
 
-What information about the results you want to retrieve is set by calling the `setRequestedResult()` method. The `setRequestedResult()` accepts as an argument an instance that has a base class `RequestMentions`. Below are the classes that can be specified in the `setRequestedResult()` calls:
+What information about the results you want to retrieve is set by calling the `setRequestedResult()` method. The `setRequestedResult()` accepts as an argument an instance that has a base class `RequestMentions`. Below are the classes that can be specified in the `setRequestedResult()` calls. In the signatures below, `returnInfo = ReturnInfo()` describes the default behaviour - the actual default value of the parameter is `None`, which is interpreted as `ReturnInfo()`.
 
 
 **RequestMentionsInfo**
@@ -247,7 +249,7 @@ RequestMentionsInfo(page = 1,
 `RequestMentionsInfo` will provide detailed information about the resulting mentions.
 * `page`: determines the page of the results to return (starting from 1).
 * `count`: determines the number of mentions to return. Max mentions that can be returned per call is 100.
-* `sortBy`: sets the order in which the resulting mentions are sorted, before returning. Options: `date` (publishing date), `rel` (relevance to the query), `sourceImportance` (manually curated score of source importance - high value, high importance), `sourceImportanceRank` (reverse of `sourceImportance`), `sourceAlexaGlobalRank` (global rank of the news source), or `sourceAlexaCountryRank` (country rank of the news source).
+* `sortBy`: sets the order in which the resulting mentions are sorted, before returning. Options: `date` (publishing date), `rel` (relevance to the query), `sourceImportance` (manually curated score of source importance - high value, high importance), `sourceImportanceRank` (reverse of `sourceImportance`).
 * `sortByAsc`: should the results be sorted in ascending order.
 * `returnInfo`: sets the properties of various types of data that is returned (mentions, sources, concepts, ...). See [details](ReturnInfo-class).
 
@@ -264,7 +266,7 @@ RequestMentionsUriWgtList(page = 1,
 
 * `page`: determines the page of the results to return (starting from 1).
 * `count`: determines the number of results to return in a single call. Max results per call can be 50.000.
-* `sortBy`: sets the order in which the resulting mentions are sorted, before returning. Options: `date` (publishing date), `rel` (relevance to the query), `sourceImportance` (manually curated score of source importance - high value, high importance), `sourceImportanceRank` (reverse of `sourceImportance`), `sourceAlexaGlobalRank` (global rank of the news source), or `sourceAlexaCountryRank` (country rank of the news source).
+* `sortBy`: sets the order in which the resulting mentions are sorted, before returning. Options: `date` (publishing date), `rel` (relevance to the query), `sourceImportance` (manually curated score of source importance - high value, high importance), `sourceImportanceRank` (reverse of `sourceImportance`).
 * `sortByAsc`: should the results be sorted in ascending order
 
 
@@ -325,35 +327,30 @@ RequestMentionsCategoryAggr(mentionsSampleSize = 20000,
 **RequestMentionsKeywordAggr**
 
 ```python
-RequestMentionsKeywordAggr(mentionsSampleSize = 500)
+RequestMentionsKeywordAggr(mentionsSampleSize = 2000)
 ```
 
 `RequestMentionsKeywordAggr` returns the keywords that summarize the best the resulting mentions.
 * `mentionsSampleSize`: the sample size of mentions on which to compute the keywords. Maximum 20.000.
 
 
-**RequestMentionsConceptGraph**
+**RequestMentionsEventTypeAggr**
 
 ```python
-RequestMentionsConceptGraph(conceptCount = 25,
-    linkCount = 50,
-    mentionsSampleSize = 10000,
-    skipQueryConcepts = True,
+RequestMentionsEventTypeAggr(mentionsSampleSize = 100000,
     returnInfo = ReturnInfo())
 ```
 
-`RequestMentionsConceptGraph` returns a graph of concepts. Concepts are connected if they frequently occur in the same mentions.
-* `conceptCount`: number of top concepts (nodes) to return
-* `linkCount`: number of edges in the graph
-* `mentionsSampleSize`: on what sample of mentions should the graph be computed
-* `skipQueryConcepts`: should the concepts that were used in the search be ignored from the results
-* `returnInfo`: the details about the types of returned data to include. See [details](ReturnInfo-class).
+`RequestMentionsEventTypeAggr` returns the event types of the resulting mentions, together with the number of mentions of each event type.
+* `mentionsSampleSize`: on what sample of results should the aggregate be computed (at most 300.000)
+* `returnInfo`: what details about the event types should be included in the returned information
 
 
 **RequestMentionsRecentActivity**
 
 ```python
 RequestMentionsRecentActivity(maxMentionCount = 100,
+    updatesAfterUri = None,
     updatesAfterTm = None,
     updatesAfterMinsAgo = None,
     updatesUntilTm = None,
@@ -363,8 +360,9 @@ RequestMentionsRecentActivity(maxMentionCount = 100,
 ```
 
 `RequestMentionsRecentActivity` is to be used to get the mentions that match the particular set of search conditions and were added to Event Registry after the specified time.
-* `maxMentionCount`: maximum number of mentions to return (max 2000). If more than 100 mentions are requested then the correspondingly higher number of tokens will be used with a single call
-* `updatesAfterTm`: starting time after which the resulting mentions should be imported into Event Registry. Specify a datetime instance or a string in format 'YYYY-MM-DDTHH:MM:SS.SSSS' that represents time in ISO format. When making consecutive calls, you can use value `currTime` returned from a previous call.
+* `maxMentionCount`: maximum number of mentions to return (at most 2000). If more than 100 mentions are requested then the correspondingly higher number of tokens will be used with a single call
+* `updatesAfterUri`: the URI of the last mention received in a previous call. Only the mentions that were added after it will be returned.
+* `updatesAfterTm`: starting time after which the resulting mentions should be imported into Event Registry. Specify a datetime instance or a string in format 'YYYY-MM-DDTHH:MM:SS.SSSS' that represents time in ISO format. The time is in UTC: a value with a timezone is converted to UTC, and a value without a timezone is considered to be in UTC. Set either `updatesAfterTm` or `updatesAfterMinsAgo`, but not both. When making consecutive calls, you can use value `currTime` returned from a previous call.
 * `updatesAfterMinsAgo`: instead of specifying the `updatesAfterTm` you can also simply ask to get content that was published after some minutes ago. You can use this if you are calling the API at regular time intervals.
 * `updatesUntilTm`: ending time before which the resulting mentions should be imported into Event Registry. Specify a datetime instance or a string in format 'YYYY-MM-DDTHH:MM:SS.SSSS' that represents time in ISO format.
 * `updatesUntilMinsAgo`: instead of specifying the `updatesUntilTm` you can also simply ask to get content that was published before this number of minutes ago.
@@ -452,7 +450,7 @@ Example 1: A query that would return the list of mentions that are related to pr
     "$query": {
         "$and": [
             {
-                "eventTypeUri": "et/business/products-services",
+                "eventTypeUri": "et/business/products-services"
             },
             {
                 "conceptUri": {
@@ -513,7 +511,23 @@ Example 3: A richer query that returns mentions of layoffs or bankruptcies that 
 }
 ```
 
-Depending on your preference, you can build such JSONs for these complex queries yourself, or - for the conditions that are supported by the `BaseQuery` class (concepts, keywords, categories, sources, industries, SDG/SASB/ESG categories, ...) - use the associated classes `ComplexMentionQuery()`, `CombinedQuery()` and `BaseQuery()`. Since the event type condition can only be expressed in the JSON form, the simplest way to build the query from Example 1 is to provide it directly as a Python dictionary:
+Depending on your preference, you can build such JSONs for these complex queries yourself, or - for the conditions that are supported by the `BaseQuery` class (concepts, keywords, categories, sources, industries, SDG/SASB/ESG categories, ...) - use the associated classes `ComplexMentionQuery()`, `CombinedQuery()` and `BaseQuery()`. The `initWithComplexQuery()` methods of the mention queries accept only a Python dictionary or a JSON string, so pass them the dictionary returned by the `getQuery()` method of the `ComplexMentionQuery` instance:
+
+```python
+from eventregistry import *
+er = EventRegistry(apiKey = YOUR_API_KEY)
+cq = ComplexMentionQuery(
+    BaseQuery(
+        industryUri = "sectors/Transportation",
+        dateStart = "2023-04-01", dateEnd = "2023-04-30",
+        exclude = BaseQuery(lang = QueryItems.OR(["zho", "ara"]))),
+    maxSentenceIndex = 1)
+q = QueryMentionsIter.initWithComplexQuery(cq)
+for mention in q.execQuery(er, sortBy = "date", maxItems = 100):
+    print(mention)
+```
+
+Since the event type condition can only be expressed in the JSON form, the simplest way to build the query from Example 1 is to provide it directly as a Python dictionary:
 
 ```python
 er = EventRegistry(apiKey = YOUR_API_KEY)
@@ -537,7 +551,7 @@ res = er.execQuery(q)
 If you've built the Python dictionary with the query yourself, you can also use like this:
 
 ```python
-er = EventRegistry()
+er = EventRegistry(apiKey = YOUR_API_KEY)
 q = QueryMentions.initWithComplexQuery({ '$query': { ... } })
 res = er.execQuery(q)
 ```
@@ -547,7 +561,7 @@ In this case, you need to make sure you're providing valid query parameters in t
 Similarly, if you would  like to use the `QueryMentionsIter` to quickly iterate over the results, you can also use the `initWithComplexQuery` method like this:
 
 ```python
-er = EventRegistry()
+er = EventRegistry(apiKey = YOUR_API_KEY)
 iter = QueryMentionsIter.initWithComplexQuery({ '$query': { ... } })
 for mention in iter.execQuery(er):
     print(mention)

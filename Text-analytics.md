@@ -63,6 +63,8 @@ langInfo = analytics.detectLanguage("Microsoft released a new version of Windows
 To compute how semantically similar two documents are (also when they are written in two different languages), use:
 
 ```python
+text1 = "Microsoft released a new version of Windows OS."
+text2 = "Microsoft hat eine neue Version des Betriebssystems Windows vorgestellt."
 ret = analytics.semanticSimilarity(text1, text2)
 ```
 
@@ -77,6 +79,10 @@ ret = analytics.ner("Microsoft released a new version of Windows OS.")
 ```
 
 Supported languages are English, German, Spanish and Chinese.
+
+## Errors
+
+The methods of the `Analytics` class raise the same exceptions as the other requests (`EventRegistryError` and its subclasses) and are repeated in the same way when a temporary error occurs. See [Errors and troubleshooting](Errors-and-troubleshooting).
 
 ## Extract article information from a URL
 

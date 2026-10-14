@@ -11,14 +11,13 @@ from eventregistry import *
 er = EventRegistry(apiKey = YOUR_API_KEY)
 q = GetTrendingConcepts(source = "news", count = 10,
     returnInfo = ReturnInfo(
-        conceptInfo = ConceptInfoFlags(trendingHistory = True)))
+        conceptInfo = ConceptInfoFlags(includeConceptTrendingHistory = True)))
 ret = er.execQuery(q)
 ```
 The resulting list in `ret` contains concept information of this form:
 
-```json
+```javascript
 {
-        "id": "270226",
         "uri": "http://en.wikipedia.org/wiki/Beau_Biden",
         "type": "person",
         "label": {
@@ -37,10 +36,10 @@ The resulting list in `ret` contains concept information of this form:
                 0, 1, 0, 0, 3, 21, 6, 0, 1, 0, 0, 0, 0, 0, 0, 0, 9, 12, 1, 0, 4, 0, 2, 1, 1, 0, 0, 1, 220, 26
             ]
         }
-    },
+    }
 ```
 
-Beside the `id`, `uri`, `type`, `label`, the object also includes the `trendingScore` information as well as the `trendingHistory` with counts for the concept in the last 30 days.
+Beside the `uri`, `type`, `label`, the object also includes the `trendingScore` information as well as the `trendingHistory` with counts for the concept in the last 30 days.
 
 The parameters that you can specify when constructing the `GetTrendingConcepts()` class are the following:
 * `source`: source information from which to compute top trends. Options: `news`, `social`, `pr`, `blogs`

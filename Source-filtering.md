@@ -49,7 +49,7 @@ q = QueryArticles(
 
 ## Filtering by source groups
 
-News sources could also be grouped by the topics they write about (sports, politics, business, ...). In order to make it easier for our users we have predefined some groups of news sources for different topics. To view the list of predefined groups that we have you can visit the [documentation page](http://eventregistry.org/documentation?tab=suggSourceGroups) where you can also see which news sources are in each of the groups. To use a group of sources in your searches you can set them by specifying a parameter `sourceGroupUri` in the `QueryArticles` and `QueryEvents` constructors. To get the URI for the source group you can use the helper method `EventRegistry.getSourceGroupUri()` and provide the (partial) name of the source group. See some examples below:
+News sources could also be grouped by the topics they write about (sports, politics, business, ...). In order to make it easier for our users we have predefined some groups of news sources for different topics. To view the list of predefined groups that we have you can visit the [documentation page](https://eventregistry.org/documentation?tab=suggSourceGroups) where you can also see which news sources are in each of the groups. To use a group of sources in your searches you can set them by specifying a parameter `sourceGroupUri` in the `QueryArticles` and `QueryEvents` constructors. To get the URI for the source group you can use the helper method `EventRegistry.getSourceGroupUri()` and provide the (partial) name of the source group. See some examples below:
 
 ```python
 from eventregistry import *

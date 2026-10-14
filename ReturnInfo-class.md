@@ -14,7 +14,29 @@ ReturnInfo(
     mentionInfo = MentionInfoFlags(),             # details about the mentions to return
     conceptFolderInfo = ConceptFolderInfoFlags()) # details about the concept folders to return
 ```
-For each of the data types, the default flags are set to return the most common set of parameters. In most cases you will not need to modify them.
+For each of the data types, the default flags are set to return the most common set of parameters. In most cases you will not need to modify them. The actual default value of each of the constructor arguments is `None`, which is interpreted as the default flags shown above.
+
+An example that requests the first 1000 characters of the article body, together with the concepts (with their labels in English and German) and categories of the articles:
+
+```python
+from eventregistry import *
+er = EventRegistry(apiKey = YOUR_API_KEY)
+returnInfo = ReturnInfo(
+    articleInfo = ArticleInfoFlags(bodyLen = 1000, concepts = True, categories = True),
+    conceptInfo = ConceptInfoFlags(lang = ["eng", "deu"]))
+q = QueryArticlesIter(keywords = "Tesla")
+for art in q.execQuery(er, returnInfo = returnInfo, maxItems = 10):
+    print(art["title"], [concept["label"] for concept in art["concepts"]])
+```
+
+## Unknown and misspelled flags
+
+Beside the arguments listed on this page, the `*InfoFlags` classes also accept other keyword arguments. They are sent to the server as they are, which makes it possible to use a flag that the API supports, but the class does not list. Such a flag has to be given with the full name of the API parameter. The full API names of the listed arguments are accepted as well, for example `ArticleInfoFlags(includeArticleConcepts = True)` is the same as `ArticleInfoFlags(concepts = True)`.
+
+Since the server silently ignores the flags that it does not know, a misspelled flag would have no effect. Since version 11.0 the classes therefore check the names:
+
+* an argument that differs from a known one only in the letter case (e.g. `bodylen` instead of `bodyLen`) raises a `TypeError`,
+* for any other unknown argument a warning is logged (to the `eventregistry` logger) and the argument is sent to the server. Arguments with the full name of an API parameter (starting with `include`) are sent without a warning.
 
 Note that not all specified types are relevant for all requests. For example, if you are requesting a stream of new articles, then parameters about events (`eventInfo`) will be ignored since your output will not include any events.
 
@@ -229,6 +251,7 @@ StoryInfoFlags(basicStats = True,
     concepts = False,
     categories = False,
     medoidArticle = False,
+    infoArticle = False,
     commonDates = False,
     socialScore = False,
     imageCount = 0)
@@ -242,6 +265,7 @@ StoryInfoFlags(basicStats = True,
 * `concepts`: return information about the main concepts related to the story. Properties are set by `ConceptInfoFlags()`.
 * `categories`: categories associated with the story. Properties are set by `CategoryInfoFlags()`.
 * `medoidArticle`: the article that is closest to the center of the cluster of articles assigned to the story. Properties are set by `ArticleInfoFlags()`.
+* `infoArticle`: the article from which the title and summary of the story were extracted. Properties are set by `ArticleInfoFlags()`.
 * `commonDates`: dates that were frequently identified in the articles belonging to the story
 * `socialScore`: score computed based on how frequently the articles in the story were shared on social media
 * `imageCount`: number of images to be returned for a story

@@ -45,7 +45,7 @@ Additional filters can be set with:
 
 * `setArticleThreshold(value)` / `setEventThreshold(value)`: the minimum total weight that an article/event has to reach to be included among the results
 * `setLanguages(languages)`: limit the results to the given language(s)
-* `setMaxDaysBack(maxDaysBack)`: the maximum allowed age of the results
+* `setMaxDaysBack(maxDaysBack)`: the maximum allowed age of the results in days (default: 7)
 * `setDataTypes(dataTypes)`: which data types to search - `news` (default), `pr`, `blog` or a list of these
 * `setSourceRankPercentile(startPercentile, endPercentile)`: limit the results to sources of a certain ranking
 * `setSentiment(minSentiment, maxSentiment)`: limit the results by sentiment
@@ -66,7 +66,64 @@ for art in res.get("articles", {}).get("results", []):
 res = topic.getEvents(page = 1, count = 50, sortBy = "rel")
 ```
 
-Both methods accept `page`, `count`, `sortBy`, `sortByAsc` and `returnInfo` parameters, analogous to the ones described on the [searching for articles](Searching-for-articles) page.
+The methods accept the following arguments:
+
+```python
+getArticles(page = 1,
+    count = 100,
+    sortBy = "rel",
+    sortByAsc = False,
+    returnInfo = None,
+    uri = None,
+    onlyAfterTm = None,
+    maxDaysBack = None)
+```
+
+```python
+getEvents(page = 1,
+    count = 50,
+    sortBy = "rel",
+    sortByAsc = False,
+    returnInfo = None,
+    uri = None,
+    onlyAfterTm = None,
+    maxDaysBack = None)
+```
+
+* `page`: which page of the results to return (starting from 1).
+* `count`: the number of articles (at most 100) or events (at most 50) to return.
+* `sortBy`, `sortByAsc`: the order of the results. The options are the same as on the [searching for articles](Searching-for-articles) and [searching for events](Searching-for-events) pages; the default `rel` returns first the results that match the topic the best.
+* `returnInfo`: what details should be included in the returned information. See [details](ReturnInfo-class).
+* `uri`: the URI of a topic page saved in your Event Registry account. If given, the content that matches the *saved* topic page is returned, instead of the content that matches the definition in this object (the definition is then not sent to the server). There is no need to call `loadTopicPageFromER()` first.
+* `onlyAfterTm`: return only the articles that were added to Event Registry (or the events that were added or updated) after the given time. The value can be a `datetime` or a string in the 'YYYY-MM-DDTHH:MM:SS' format, in UTC (a value with a timezone is converted to UTC). Useful for polling for new content - see the example below.
+* `maxDaysBack`: the returned content should not be older than this number of days. If `None`, the value set in the topic page is used.
+
+The `uri`, `onlyAfterTm` and `maxDaysBack` arguments are available since version 11.0. Other keyword arguments are sent to the server as they are.
+
+## Polling for new content
+
+To repeatedly get only the new articles that match a topic page, remember the time of the previous call and pass it as `onlyAfterTm` in the next one. The example uses a topic page saved in your account, identified by its URI:
+
+```python
+import datetime, time
+from eventregistry import *
+er = EventRegistry(apiKey = YOUR_API_KEY)
+
+topic = TopicPage(er)
+topicUri = "your-topic-page-uri"
+# start with the articles from the last hour
+lastTm = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours = 1)
+while True:
+    callTm = datetime.datetime.now(datetime.timezone.utc)
+    res = topic.getArticles(uri = topicUri, onlyAfterTm = lastTm, sortBy = "date", count = 100)
+    for art in res.get("articles", {}).get("results", []):
+        print(art["dateTime"], art["title"])
+    lastTm = callTm
+    # wait 10 minutes before asking again
+    time.sleep(600)
+```
+
+If more than 100 new articles can appear between two calls, also request the next pages (`page = 2`, ...) with the same `onlyAfterTm`.
 
 ## Saving and loading topic pages
 
@@ -84,17 +141,22 @@ topic2.loadTopicPageFromDefinition(definition)
 topic2.loadTopicPageFromFile("myTopic.json")
 ```
 
-If you have created a topic page in your account on the Event Registry website, you can load it by its URI:
+If you have created a topic page in your account on the Event Registry website, you can load its definition by its URI, or (since version 11.0) get its content directly, without loading the definition:
 
 ```python
 topic = TopicPage(er)
+# load the definition of the saved topic page into the object (it can then be changed)
 topic.loadTopicPageFromER("your-topic-page-uri")
 res = topic.getArticles(page = 1)
+
+# or just get the content of the saved topic page
+res = TopicPage(er).getArticles(uri = "your-topic-page-uri", page = 1)
 ```
 
 The list of topic pages owned by your account can be retrieved using the `TopicPages` class:
 
 ```python
 topicPages = TopicPages(er)
-myTopicPages = topicPages.getMyTopicPages()
+for topicInfo in topicPages.getMyTopicPages():
+    print(topicInfo.get("uri"), topicInfo.get("label"))
 ```

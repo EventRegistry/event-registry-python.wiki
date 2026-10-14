@@ -1,4 +1,4 @@
-When you want to find detailed information about a specific event you can use the `QueryEventArticlesIter` and `QueryEvent` classes. The classes can be used to obtain all the information that is in Event Registry shown on the event page (i.e. [http://eventregistry.org/event/eng-2940883](http://eventregistry.org/event/eng-2940883)).
+When you want to find detailed information about a specific event you can use the `QueryEventArticlesIter` and `QueryEvent` classes. The classes can be used to obtain all the information that is in Event Registry shown on the event page (i.e. [https://eventregistry.org/event/eng-2940883](https://eventregistry.org/event/eng-2940883)).
 
 ## QueryEventArticlesIter
 
@@ -70,8 +70,8 @@ QueryEventArticlesIter(eventUri,
     Author URI for a given author name can be obtained using `EventRegistry.getAuthorUri()`.
 * `locationUri`: find articles that describe something that occurred at a particular location. The value can be a string or a list of strings provided in `QueryItems.OR()`.
     Location URI can either be a city or a country. Location URI for a given name can be obtained using `EventRegistry.getLocationUri()`.
-* `dateStart`: find articles that were written on or after dateStart. The date should be provided in YYYY-MM-DD format, datetime.time or datetime.datetime.
-* `dateEnd`: find articles that occurred before or on dateEnd. The date should be provided in YYYY-MM-DD format, datetime.time or datetime.datetime.
+* `dateStart`: find articles that were written on or after dateStart. The date should be provided in YYYY-MM-DD format, `datetime.date` or `datetime.datetime`.
+* `dateEnd`: find articles that occurred before or on dateEnd. The date should be provided in YYYY-MM-DD format, `datetime.date` or `datetime.datetime`.
 * `dateMentionStart`: limit the event articles to those that explicitly mention a date that is equal or greater than dateMentionStart.
 * `dateMentionEnd`: limit the event articles to those that explicitly mention a date that is lower or equal to dateMentionEnd.
 * `keywordsLoc`: where should we look when searching using the keywords provided by "keywords" parameter. "body" (default), "title", or "body,title"
@@ -88,23 +88,22 @@ The class has two main methods: `count()` and `execQuery()`.
 count(er)
 ```
 
-`count(er)` method simply returns the number of articles assigned to the event that are in the specified language(s). Expected arguments are:
+`count(er)` method simply returns the number of articles assigned to the event that match the conditions specified in the constructor. Expected arguments are:
 * `er` is the instance of the `EventRegistry` class.
 
 
 ```python
 execQuery(er,
-
     sortBy = "cosSim", sortByAsc = False,
-    returnInfo = ReturnInfo(articleInfo = ArticleInfoFlags(bodyLen = -1)),
+    returnInfo = ReturnInfo(),
     maxItems = -1)
 ```
-The `execQuery` returns an iterator over the articles in the event. The meaning of the parameters the `execQuery` method accepts is as follows: Most commonly, the parameters set are the `er`, `sortBy`, `returnInfo` and potentially `maxItems`, but the class also supports limiting results to a subset of articles about the event by specifying parameters that are otherwise available when searching for articles in general. A full list of parameters is described below:
+The `execQuery` returns an iterator over the articles in the event (the actual default value of `returnInfo` is `None`, which is interpreted as `ReturnInfo()`). To limit the results to a subset of the articles about the event, specify the conditions (keywords, sources, dates, ...) in the constructor of the class. The method accepts only the arguments listed here - a misspelled argument raises a `TypeError`. If the server returns an error (for example for an invalid event URI), a `QueryError` is raised while iterating or when calling `count()` - see [Errors and troubleshooting](Errors-and-troubleshooting). The parameters are:
 * `er`: an instance of EventRegistry class that should be used to obtain the necessary data.
-* `sortBy`: the order in which event articles are sorted. Options: `id` (internal id), `date` (published date), `cosSim` (closeness to event centroid), `sourceImportance` (importance of the news source), `socialScore` (total shares in social media).
+* `sortBy`: the order in which event articles are sorted. Options: `date` (published date), `cosSim` (closeness to event centroid), `sourceImportance` (importance of the news source).
 * `sortByAsc`: should the results be sorted in ascending order (`True`) or descending (`False`).
 * `returnInfo`: what details should be included in the returned information. See [details](ReturnInfo-class).
-* `maxItems`: max number of about the event to return by the iterator. Use default (-1) to simply return all the articles.
+* `maxItems`: max number of articles about the event to return by the iterator. Use default (-1) to simply return all the articles.
 
 
 ## QueryEvent
@@ -161,6 +160,8 @@ QueryEvent(eventUriOrList,
 RequestEventInfo(returnInfo = ReturnInfo())
 ```
 
+In this and the following signatures, `returnInfo = ReturnInfo()` describes the default behaviour - the actual default value of the parameter is `None`, which is interpreted as `ReturnInfo()`.
+
 `RequestEventInfo` class can provide the core information about the event - the title, summary, location, date, concepts, categories and the number of articles reporting about the event.
 * `returnInfo`: sets the properties of various types of data that is returned (event details, concepts, categories, news sources, ...)
 
@@ -191,9 +192,9 @@ RequestEventArticles(page = 1,
     endSourceRankPercentile = 100,
 
     sortBy = "cosSim", sortByAsc = False,
-    returnInfo = None)
+    returnInfo = ReturnInfo())
 ```
-`RequestEventArticles` returns details about the articles assigned to the event. Most commonly, you only need to set the `page`, `count`, `sortBy` and `returnInfo` parameters, but the class also supports limiting results to a subset of articles by specifying parameters that are otherwise available when searching for articles in general. Full list of parameters is described below:
+`RequestEventArticles` returns details about the articles assigned to the event. The class accepts only the arguments listed here - a misspelled argument raises a `TypeError`. Most commonly, you only need to set the `page`, `count`, `sortBy` and `returnInfo` parameters, but the class also supports limiting results to a subset of articles by specifying parameters that are otherwise available when searching for articles in general. Full list of parameters is described below:
 * `page`: which page of the articles to return (starting from 1).
 * `count`: number of articles to return (max 100).
 
@@ -224,15 +225,17 @@ RequestEventArticles(page = 1,
     Author URI for a given author name can be obtained using `EventRegistry.getAuthorUri()`.
 * `locationUri`: find articles that describe something that occurred at a particular location. The value can be a string or a list of strings provided in `QueryItems.OR()`.
     Location URI can either be a city or a country. Location URI for a given name can be obtained using `EventRegistry.getLocationUri()`.
-* `dateStart`: find articles that were written on or after dateStart. The date should be provided in YYYY-MM-DD format, datetime.time or datetime.datetime.
-* `dateEnd`: find articles that occurred before or on dateEnd. The date should be provided in YYYY-MM-DD format, datetime.time or datetime.datetime.
+* `dateStart`: find articles that were written on or after dateStart. The date should be provided in YYYY-MM-DD format, `datetime.date` or `datetime.datetime`.
+* `dateEnd`: find articles that occurred before or on dateEnd. The date should be provided in YYYY-MM-DD format, `datetime.date` or `datetime.datetime`.
 * `dateMentionStart`: limit the event articles to those that explicitly mention a date that is equal or greater than dateMentionStart.
 * `dateMentionEnd`: limit the event articles to those that explicitly mention a date that is lower or equal to dateMentionEnd.
 * `keywordsLoc`: where should we look when searching using the keywords provided by "keywords" parameter. "body" (default), "title", or "body,title"
+* `keywordSearchMode`: how should the keywords be interpreted when searching. Possible values are "phrase" (default), "exact" and "simple". See the [keyword searches](Keyword-searches) page for details.
 * `startSourceRankPercentile`: starting percentile of the sources to consider in the results (default: 0). The value should be in range 0-100 and divisible by 10.
 * `endSourceRankPercentile`: ending percentile of the sources to consider in the results (default: 100). The value should be in range 0-100 and divisible by 10.
 
-* `sortBy`: how should the articles be sorted before we decide which ones to return. Options: `id` (internal id), `date` (published date), `cosSim` (closeness to event centroid), `socialScore` (total shares in social media).
+* `sortBy`: how should the articles be sorted before we decide which ones to return. Options: `date` (published date), `cosSim` (closeness to event centroid).
+* `sortByAsc`: should the results be sorted in ascending order (`True`) or descending (`False`).
 * `returnInfo`: sets the properties of various types of data that is returned (articles, concepts, categories, news sources, ...)
 
 
@@ -250,7 +253,7 @@ RequestEventArticleUriWgts(lang = None,
 **RequestEventKeywordAggr**
 
 ```python
-RequestEventKeywordAggr(lang = "eng")
+RequestEventKeywordAggr(lang = None)
 ```
 `RequestEventKeywordAggr` returns top keywords extracted from articles in the event
 * `lang`: if not `None` then the top keywords will only be computed from the articles in the specified language.
@@ -258,17 +261,38 @@ RequestEventKeywordAggr(lang = "eng")
 
 **RequestEventSourceAggr**
 
+```python
+RequestEventSourceAggr()
+```
+
 `RequestEventSourceAggr` returns the information about the news sources that reported about the event. The class does not accept any additional arguments.
 
 
 **RequestEventDateMentionAggr**
+
+```python
+RequestEventDateMentionAggr()
+```
 
 `RequestEventDateMentionAggr` returns information about the dates that were mentioned in the articles about the event. The class does not accept any additional arguments.
 
 
 **RequestEventArticleTrend**
 
+```python
+RequestEventArticleTrend(lang = None,
+    page = 1,
+    count = 100,
+    minArticleCosSim = -1,
+    returnInfo = None)
+```
+
 `RequestEventArticleTrend` provides a list of core article information that can be used to display how the intensity of reporting about the event has been changing over time.
+* `lang`: languages for which to compute the trends. If `None`, the trends are computed for all articles.
+* `page`: page of the articles for which to return the information (starting from 1).
+* `count`: number of articles returned per page (at most 100).
+* `minArticleCosSim`: ignore articles that have the cosine similarity to the event centroid lower than the specified value (-1 for no limit).
+* `returnInfo`: what details should be included in the returned information. If `None`, the articles are returned without the body.
 
 
 **RequestEventSimilarEvents**

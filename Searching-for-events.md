@@ -70,7 +70,7 @@ The parameters for which you don't specify a value will be ignored. In order for
 * `locationUri`: find events that occurred at a particular location. Location URI can either be a city or a country. If multiple locations are provided, resulting events have to match *any* of the locations. Location URI for a given name can be obtained using `EventRegistry.getLocationUri()`.
 * `lang`: find events for which we found articles in the specified language. If more than one language is specified, resulting events have to be reported in *any* of the languages. See [supported languages](Supported-languages) for the list of language codes to use.
 * `dateStart`: find events that occurred on or after `dateStart`. The date should be provided in YYYY-MM-DD format, `datetime.date` or `datetime.datetime`.
-* `dateEnd`: find events that occurred before or on `dateEnd`. The date should be provided in YYYY-MM-DD format, `datetime.date` or `datetime.datetime`.
+* `dateEnd`: find events that occurred before or on `dateEnd`. The date should be provided in YYYY-MM-DD format, `datetime.date` or `datetime.datetime`. Dates are in UTC: a `datetime` with a timezone is converted to UTC, one without a timezone is considered to be in UTC.
 * `reportingDateStart`: find events where the average date of the articles about the event is on or after this date.
 * `reportingDateEnd`: find events where the average date of the articles about the event is on or before this date.
 * `minSentiment`: what should be the minimum sentiment value of an event? The range is from -1 (very negative) to 1 (very positive). NOTE: By setting a non-default value, events without a computed sentiment (events not reported in English) will be removed from the results.
@@ -106,7 +106,7 @@ The `QueryEventsIter` class can also be initialized in the following way:
 
 The class `QueryEventsIter` has two main methods: `count()` and `execQuery()`.
 
-`count(er)` simply returns the number of events that match the specified conditions. `er` is the instance of the `EventRegistry` class.
+`count(er)` simply returns the number of events that match the specified conditions. `er` is the instance of the `EventRegistry` class. The call is a regular search, so it uses tokens like any other search.
 
 `execQuery` method has the following format:
 
@@ -118,8 +118,10 @@ execQuery(er,
     maxItems = -1)
 ```
 
+The method returns an iterator over the matching events. The events are downloaded as you iterate, 50 per request, so the number of requests (and used tokens) depends on how many events you read. Each call returns a new, independent iterator and the query object is not changed. The method accepts only the arguments listed here - a misspelled argument (e.g. `sortby`) raises a `TypeError`. If the server returns an error (for example because of an invalid URI in the query), a `QueryError` is raised while iterating or when calling `count()` - see [Errors and troubleshooting](Errors-and-troubleshooting).
+
 * `er`: an instance of the `EventRegistry` class.
-* `sortBy`: sets the order in which the resulting events are sorted, before returning. Options: `date` (by event date), `rel` (relevance to the query), `size` (number of articles), `socialScore` (amount of shares in social media).
+* `sortBy`: sets the order in which the resulting events are sorted, before returning. Options: `date` (by event date), `rel` (relevance to the query), `size` (number of articles).
 * `sortByAsc`: should the results be sorted in ascending order.
 * `returnInfo`: sets the properties of various types of data that is returned (events, concepts, categories, ...). See [details](ReturnInfo-class).
 * `maxItems`: max number of events to return by the iterator. Use default (-1) to simply return all the events.
@@ -151,7 +153,7 @@ res = er.execQuery(q)
 
 The `QueryEvents` class can also be initialized in two other ways:
 
-`QueryEvents.initWithEventUriWgtList()` is a static method that can be used to specify the set of event URIs and their weights that you want to use as the result. In this case, no query conditions are used and this set is used as the resulting set. All the return information about the events will be based on this set of events.
+`QueryEvents.initWithEventUriWgtList()` is a static method that can be used to specify the set of event URIs and their weights that you want to use as the result. In this case, no query conditions are used and this set is used as the resulting set. All the return information about the events will be based on this set of events. `QueryEvents.initWithEventUriList()` does the same for a list of event URIs without the weights.
 
 `QueryEvents.initWithComplexQuery()` is another static method that can be used to create a complex query based on the [advanced query language](#advanced-query-language). You can call the method by providing an instance of `ComplexEventQuery` class. Alternatively, you can also call the method with a python dict or a string containing the JSON object matching the language (see the [examples](https://github.com/EventRegistry/event-registry-python/blob/master/eventregistry/examples/QueryEventsExamples.py)).
 
@@ -159,7 +161,9 @@ The `QueryEvents` class can also be initialized in two other ways:
 
 When executing the query, there will be a set of events that will match the specified criteria. What information about these events is to be returned however still needs to be determined. Do you want to get the list of matching events? Maybe just the timeline when they happened? Maybe information where they happened?
 
-The information to be returned by the matching events is determined by calling the `setRequestedResult()` method. The `setRequestedResult()` accepts as an argument an instance that has a base class `RequestEvents`. Below are the classes that can be specified in the `setRequestedResult()` calls:
+The information to be returned by the matching events is determined by calling the `setRequestedResult()` method. The `setRequestedResult()` accepts as an argument an instance that has a base class `RequestEvents`. A query returns one type of result at a time - to get several of them, set a different requested result and execute the query again. Below are the classes that can be specified in the `setRequestedResult()` calls. In the signatures below, `returnInfo = ReturnInfo()` describes the default behaviour - the actual default value of the parameter is `None`, which is interpreted as `ReturnInfo()`.
+
+`er.execQuery(q)` returns the response of the server as it is. If the server could not compute the result, the response contains an `error` property instead of the results; call `er.execQuery(q, raiseOnError = True)` to get a `QueryError` exception in that case.
 
 **RequestEventsInfo**
 
@@ -167,13 +171,13 @@ The information to be returned by the matching events is determined by calling t
 RequestEventsInfo(page = 1,
     count = 50,
     sortBy = "rel", sortByAsc = False,
-    returnInfo = None)
+    returnInfo = ReturnInfo())
 ```
 
 `RequestEventsInfo` class provides detailed information about the resulting events.
 * `page`: determines the page of the results to return (starting from 1).
 * `count`: determines the number of events to return. Max events that can be returned per call is 50.
-* `sortBy`: sets the order in which the resulting events are first sorted, before returning. Options: `date` (by event date), `rel` (relevance to the query), `size` (number of articles), `socialScore` (amount of shares in social media).
+* `sortBy`: sets the order in which the resulting events are first sorted, before returning. Options: `date` (by event date), `rel` (relevance to the query), `size` (number of articles).
 * `sortByAsc`: should the results be sorted in ascending order.
 * `returnInfo`: sets the properties of various types of data that is returned (events, concepts, categories, ...). See [details](ReturnInfo-class).
 
@@ -189,7 +193,7 @@ RequestEventsUriWgtList(page = 1,
 `RequestEventsUriWgtList` returns a simple list of event URIs and their weights that match criteria. Useful if you wish to obtain the full list of event URIs in a single query.
 * `page`: determines the page of the results to return (starting from 1).
 * `count`: determines the number of events to return. Max events that can be returned per call is 100.000.
-* `sortBy`: sets the order in which the resulting events are first sorted, before returning. Options: `date` (by event date), `rel` (relevance to the query), `size` (number of articles), `socialScore` (amount of shares in social media).
+* `sortBy`: sets the order in which the resulting events are first sorted, before returning. Options: `date` (by event date), `rel` (relevance to the query), `size` (number of articles).
 * `sortByAsc`: should the results be sorted in ascending order.
 
 
@@ -210,6 +214,20 @@ RequestEventsKeywordAggr(lang = None)
 
 `RequestEventsKeywordAggr` returns the keywords that best summarize the content of the resulting events.
 * `lang`: the language in which to compute the list of top keywords. If `None`, the keywords are computed on all articles.
+
+
+**RequestEventsConceptAggr**
+
+```python
+RequestEventsConceptAggr(conceptCount = 20,
+    eventsSampleSize = 100000,
+    returnInfo = ReturnInfo())
+```
+
+`RequestEventsConceptAggr` returns the concepts that occur the most frequently in the resulting events.
+* `conceptCount`: number of top concepts to return (at most 200).
+* `eventsSampleSize`: on what sample of results should the aggregate be computed (at most 1.000.000).
+* `returnInfo`: what details about the concepts should be included in the returned information. See [details](ReturnInfo-class).
 
 
 **RequestEventsLocAggr**
@@ -248,7 +266,7 @@ RequestEventsConceptGraph(conceptCount = 50,
 `RequestEventsConceptGraph` returns a graph of concepts. Concepts are connected if they are frequently occurring in the same events.
 * `conceptCount`: number of top concepts (nodes) to return (at most 1,000).
 * `linkCount`: number of edges in the graph (at most 2,000).
-* `eventsSampleSize`: on what sample of events should the graph be computed (at most 50.000).
+* `eventsSampleSize`: on what sample of events should the graph be computed (at most 300.000).
 * `returnInfo`: the details about the types of returned data to include. See [details](ReturnInfo-class).
 
 
@@ -257,13 +275,14 @@ RequestEventsConceptGraph(conceptCount = 50,
 ```python
 RequestEventsConceptMatrix(conceptCount = 25,
     measure = "pmi",
-    eventsSampleSize = 50000,
+    eventsSampleSize = 100000,
     returnInfo = ReturnInfo())
 ```
 
-`RequestEventsConceptGraph` computes a matrix of concepts and their dependencies. For individual concept pairs, it returns how frequently they co-occur in the resulting events and how *surprising* this is, based on the frequency of individual concepts.
+`RequestEventsConceptMatrix` computes a matrix of concepts and their dependencies. For individual concept pairs, it returns how frequently they co-occur in the resulting events and how *surprising* this is, based on the frequency of individual concepts.
+* `conceptCount`: the number of concepts on which to compute the matrix (at most 200).
 * `measure`: the measure to be used for computing the "surprise factor". Options: `pmi` (pointwise mutual information), `pairTfIdf` (pair frequency * IDF of individual concepts), `chiSquare`.
-* `eventsSampleSize`: on what sample of events should the aggregate be computed (at most 100.000).
+* `eventsSampleSize`: on what sample of events should the aggregate be computed (at most 300.000).
 * `returnInfo`: the details about the types of returned data to include. See [details](ReturnInfo-class).
 
 
@@ -278,7 +297,7 @@ RequestEventsConceptTrends(
 
 `RequestEventsConceptTrends` provides a list of most popular concepts in the results and how they daily trend over time.
 * `conceptUris`: list of concept URIs for which to return trending information. If `None`, then top concepts will be automatically computed
-* `conceptCount`: number of top concepts to return.
+* `conceptCount`: number of top concepts to return (at most 50).
 * `returnInfo`: the details about the returned concepts to include. See [details](ReturnInfo-class).
 
 
@@ -291,7 +310,7 @@ RequestEventsSourceAggr(sourceCount = 30,
 ```
 
 `RequestEventsSourceAggr` provides a list of top news sources that have written the most articles in the resulting events.
-* `sourceCount`: number of top news sources to return.
+* `sourceCount`: number of top news sources to return (at most 200).
 * `eventsSampleSize`: on what sample of events should the aggregate be computed (at most 100.000).
 * `returnInfo`: the details about the types of returned data to include. See [details](ReturnInfo-class).
 
@@ -307,21 +326,7 @@ RequestEventsDateMentionAggr(minDaysApart = 0,
 `RequestEventsDateMentionAggr` provides information about the dates that have been found mentioned in the resulting events.
 * `minDaysApart`: ignore events that don't have a date that is more than this number of days apart from the tested event
 * `minDateMentionCount`: report only dates that are mentioned at least this number of times
-* `eventsSampleSize`: on what sample of results should the aggregate be computed (at most 100000)
-
-
-**RequestEventsEventClusters**
-
-```python
-RequestEventsEventClusters(keywordCount = 30,
-    maxEventsToCluster = 10000,
-    returnInfo = ReturnInfo())
-```
-
-`RequestEventsEventClusters` clusters the resulting events based on the event concepts. The resulting events are clustered repeatedly using 2-means clustering in order to provide a hierarchical view of the events split into smaller parts.
-* `keywordCount`: sets the number of keywords that will be returned for each cluster on each level.
-* `maxEventsToCluster`: determines the maximum number of events that will be clustered.
-* `returnInfo`: the details about the types of returned data to include. See [details](ReturnInfo-class).
+* `eventsSampleSize`: on what sample of results should the aggregate be computed (at most 300.000)
 
 
 **RequestEventsCategoryAggr**
@@ -332,6 +337,50 @@ RequestEventsCategoryAggr(returnInfo = ReturnInfo())
 
 `RequestEventsCategoryAggr` returns information about what categories are the resulting events about.
 * `returnInfo`: the details about the returned categories to include. See [details](ReturnInfo-class).
+
+
+**RequestEventsSentimentAggr**
+
+```python
+RequestEventsSentimentAggr()
+```
+
+`RequestEventsSentimentAggr` returns the distribution of the sentiment of the resulting events. The class does not accept any arguments. Added in version 11.0.
+
+
+**RequestEventsAuthorAggr**
+
+```python
+RequestEventsAuthorAggr(authorCount = 50,
+    includePeople = True,
+    includeAgencies = True,
+    eventsSampleSize = 50000,
+    returnInfo = ReturnInfo())
+```
+
+`RequestEventsAuthorAggr` returns the authors that wrote the most articles about the resulting events. Added in version 11.0.
+* `authorCount`: the number of top authors to return.
+* `includePeople`: should the authors that are people be included.
+* `includeAgencies`: should the authors that are news agencies be included.
+* `eventsSampleSize`: on what sample of results should the aggregate be computed (at most 100.000).
+* `returnInfo`: what details about the authors should be included in the returned information. See [details](ReturnInfo-class).
+
+
+**RequestEventsBreakingEvents**
+
+```python
+RequestEventsBreakingEvents(page = 1,
+    count = 50,
+    minBreakingScore = 0.2,
+    returnInfo = None)
+```
+
+`RequestEventsBreakingEvents` returns the list of events that are currently breaking.
+* `page`: determines the page of the results to return (starting from 1).
+* `count`: the number of events to return (at most 50).
+* `minBreakingScore`: the minimum score of "breakingness" of the events to be returned.
+* `returnInfo`: the details about the types of returned data to include. See [details](ReturnInfo-class).
+
 
 **RequestEventsRecentActivity**
 
@@ -345,8 +394,8 @@ RequestEventsRecentActivity(maxEventCount = 50,
 ```
 
 `RequestEventsRecentActivity` is to be used to get the events that match the particular set of search conditions and were identified/updated in Event Registry after the specified time.
-* `maxEventCount`: maximum number of events to return (max 2000). If more than 50 events are requested then the correspondingly higher number of tokens will be used with a single call.
-* `updatesAfterTm`: starting time after which the resulting events should be identified/updated in Event Registry. Specify a datetime instance or a string in the format 'YYYY-MM-DDTHH:MM:SS.SSSS' that represents time in ISO format. Set either `updatesAfterTm` or `updatesAfterMinsAgo`, but not both.
+* `maxEventCount`: maximum number of events to return (at most 2000). If more than 50 events are requested then the correspondingly higher number of tokens will be used with a single call.
+* `updatesAfterTm`: starting time after which the resulting events should be identified/updated in Event Registry. Specify a datetime instance or a string in the format 'YYYY-MM-DDTHH:MM:SS.SSSS' that represents time in ISO format. The time is in UTC: a value with a timezone is converted to UTC, and a value without a timezone is considered to be in UTC. Set either `updatesAfterTm` or `updatesAfterMinsAgo`, but not both.
 * `updatesAfterMinsAgo`: instead of specifying the `updatesAfterTm` you can also simply ask to get content that was identified/updated after some minutes ago. You can use this if you are calling the API in regular time intervals.
 * `mandatoryLocation`: should we limit events to only those for which we were able to identify its geographical location?
 * `minAvgCosSim`: what should be the minimum similarity of the articles in the returned events? A high value will only return events with articles with similar content. Valid values are between 0 and 1.
@@ -506,10 +555,11 @@ A query that finds events that happened in London or Berlin and were not reporte
 }
 ```
 
-Depending on your preference, you can build such JSONs for these complex queries yourself or you can use the associated classes such as `ComplexEventQuery()`, `CombinedQuery()` and `BaseQuery()`. Below is an example where we search for events that are either about Donald Trump or are in the Politics category, but did not occur in February 2017 or mention Barack Obama:
+Depending on your preference, you can build such JSONs for these complex queries yourself or you can use the associated classes such as `ComplexEventQuery()`, `CombinedQuery()` and `BaseQuery()`. The `BaseQuery` constructor accepts the conditions as the parameters `keyword`, `conceptUri`, `categoryUri`, `sourceUri`, `locationUri`, `lang`, `dateStart`, `dateEnd`, `dateMention`, `sourceLocationUri`, `sourceGroupUri`, `authorUri`, `keywordLoc`, `keywordSearchMode`, `minMaxArticlesInEvent` (a tuple with the minimum and maximum number of articles in the event) and `exclude` (which becomes the `$not` part of the query). The `keywordSearchMode` parameter (`"phrase"` (default), `"exact"` or `"simple"`, see [keyword searches](Keyword-searches)) is available since version 11.0. Below is an example where we search for events that are either about Donald Trump or are in the Politics category, but did not occur in February 2017 or mention Barack Obama:
 
 ```python
-er = EventRegistry()
+from eventregistry import *
+er = EventRegistry(apiKey = YOUR_API_KEY)
 trumpUri = er.getConceptUri("Trump")
 obamaUri = er.getConceptUri("Obama")
 politicsUri = er.getCategoryUri("politics")
@@ -553,7 +603,7 @@ for event in iter.execQuery(er, sortBy = "date", maxItems = 100):
 If you've built the Python dictionary with the query yourself, you can also use like this:
 
 ```python
-er = EventRegistry()
+er = EventRegistry(apiKey = YOUR_API_KEY)
 q = QueryEvents.initWithComplexQuery({ '$query': { ... } })
 q.setRequestedResult(RequestEventsInfo())
 res = er.execQuery(q)
@@ -564,7 +614,7 @@ In this case, you need to make sure you're providing a valid query in the JSON.
 Similarly, if you would  like to use the `QueryEventsIter` to quickly iterate over the results, you can also use the `initWithComplexQuery` method like this:
 
 ```python
-er = EventRegistry()
+er = EventRegistry(apiKey = YOUR_API_KEY)
 q = QueryEventsIter.initWithComplexQuery({ '$query': { ... } })
 for event in q.execQuery(er):
     print(event)

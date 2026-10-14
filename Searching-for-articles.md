@@ -80,8 +80,8 @@ The parameters for which you don't specify a value will be ignored. In order for
 * `authorUri`: find articles that were written by a specific author. If multiple authors should be considered, use `QueryItems.AND()` if provided authors should be joint authors of the same articles, or `QueryItems.OR()` if you want to find articles that were written by *any* of the provided authors. To obtain the author URI based on a (partial) author name and potential source domain name use `EventRegistry.getAuthorUri()`.
 * `locationUri`: find articles that describe an event that occurred at a particular location. An article will be associated with that location if it's mentioned in the [dateline](https://www.wikiwand.com/en/Dateline). Location URI can either be a city or a country. If multiple locations are provided, resulting articles have to match *any* of the locations. Location URI for a given name can be obtained using `EventRegistry.getLocationUri()`.
 * `lang`: find articles that are written in the specified language. If more than one language is specified, resulting articles have to be written in *any* of the languages. Specify the value as string or list in `QueryItems.OR()`. See [supported languages](Supported-languages) for the list of language codes to use.
-* `dateStart`: find articles that were written on or after dateStart. The date should be provided in YYYY-MM-DD format, `datetime.time` or `datetime.datetime`.
-* `dateEnd`: find articles that occurred before or on dateEnd. The date should be provided in YYYY-MM-DD format, `datetime.time` or `datetime.datetime`.
+* `dateStart`: find articles that were written on or after dateStart. The date can be a string in the YYYY-MM-DD format, a `datetime.date` or a `datetime.datetime`. Dates are in UTC: a `datetime` with a timezone is converted to UTC, one without a timezone is considered to be in UTC.
+* `dateEnd`: find articles that occurred before or on dateEnd. The date can be a string in the YYYY-MM-DD format, a `datetime.date` or a `datetime.datetime`. Dates are in UTC: a `datetime` with a timezone is converted to UTC, one without a timezone is considered to be in UTC.
 * `dateMentionStart`: find articles that explicitly mention a date that is equal or greater than `dateMentionStart`.
 * `dateMentionEnd`: find articles that explicitly mention a date that is lower or equal to `dateMentionEnd`.
 * `keywordsLoc`: where should we look when searching using the keywords provided by `keywords` parameter. "body" (default), "title", or "body,title"
@@ -137,14 +137,14 @@ The `QueryArticlesIter` class can also be initialized in two other ways:
 
 `QueryArticlesIter.initWithArticleUriList(uriList)` is a static method that can be used to specify the set of article URIs that you want to use as a result. In this case, no query conditions are used and this set is used as the resulting set. All the return information about the articles will be based on this set of articles.
 
-`QueryArticlesIter.initWithComplexQuery(query, dataType)` is another static method that can be used to create a complex query based on the [advanced query language](#advanced-query-language). You can call the method by providing an instance of `ComplexArticleQuery` class. Alternatively, you can also call the method with a python dictionary or a string containing the JSON object matching the language (see the [examples](https://github.com/EventRegistry/event-registry-python/blob/master/eventregistry/examples/QueryArticlesExamples.py)).
+`QueryArticlesIter.initWithComplexQuery(query)` is another static method that can be used to create a complex query based on the [advanced query language](#advanced-query-language). You can call the method by providing an instance of `ComplexArticleQuery` class. Alternatively, you can also call the method with a python dictionary or a string containing the JSON object matching the language (see the [examples](https://github.com/EventRegistry/event-registry-python/blob/master/eventregistry/examples/QueryArticlesExamples.py)).
 
 **Methods**
 
 The class has two main methods: `count()` and `execQuery()`.
 
 `count(er)` simply returns the number of articles that match the specified conditions. `er` is the instance of
-`EventRegistry` class.
+`EventRegistry` class. The call is a regular search, so it uses tokens like any other search.
 
 `execQuery` method has the following format:
 
@@ -156,12 +156,16 @@ execQuery(er,
     maxItems = -1)
 ```
 
+The method returns an iterator over the matching articles. The articles are downloaded as you iterate, 100 per request, so the number of requests (and used tokens) depends on how many articles you read. Each call returns a new, independent iterator and the query object is not changed, so the same query can be executed several times (for example with a different sorting). The method accepts only the arguments listed here - a misspelled argument (e.g. `sortby`) raises a `TypeError`. If the server returns an error (for example because of an invalid URI in the query), a `QueryError` is raised while iterating or when calling `count()` - see [Errors and troubleshooting](Errors-and-troubleshooting).
+
 * `er`: an instance of the `EventRegistry` class.
-* `sortBy`: sets the order in which the resulting articles are sorted, before returning. Options: `date` (publishing date), `cosSim` (closeness to the centroid of the associated event), `rel` (relevance to the query), `sourceImportance` (manually curated score of source importance - high value, high importance), `sourceImportanceRank` (reverse of `sourceImportance`), `sourceAlexaGlobalRank` (global rank of the news source), `sourceAlexaCountryRank` (country rank of the news source), `socialScore` (total shares on social media), `facebookShares` (shares on Facebook only).
+* `sortBy`: sets the order in which the resulting articles are sorted, before returning. Options: `date` (publishing date), `cosSim` (closeness to the centroid of the associated event), `rel` (relevance to the query), `sourceImportance` (manually curated score of source importance - high value, high importance), `sourceImportanceRank` (reverse of `sourceImportance`).
 * `sortByAsc`: should the results be sorted in ascending order.
 * `returnInfo`: sets the properties of various types of data that is returned (concepts, categories, sources, ...). See
 [details](ReturnInfo-class).
 * `maxItems`: max number of articles to return by the iterator. Use the default (-1) to simply return all matching articles. By setting the value to a positive number, the iterator will stop downloading articles once the number is reached.
+
+The sorting options `sourceAlexaGlobalRank` and `sourceAlexaCountryRank` are legacy options: the Alexa ranking service has been discontinued, so they are not listed above and should not be used in new code.
 
 
 ## QueryArticles
@@ -171,6 +175,7 @@ execQuery(er,
 Before describing the `QueryArticles()` class and the details that can be requested, let's look at an example of it's usage:
 
 ```python
+import datetime
 from eventregistry import *
 er = EventRegistry(apiKey = YOUR_API_KEY)
 q = QueryArticles(
@@ -178,13 +183,13 @@ q = QueryArticles(
     dateStart = datetime.date(2014, 4, 16), dateEnd = datetime.date(2014, 4, 28),
     # find articles mentioning the company Apple
     conceptUri = er.getConceptUri("Apple"))
-# return the list of top 30 articles, including the concepts, categories and article image
+# return the first 100 articles, including the concepts, categories and article image
 q.setRequestedResult(RequestArticlesInfo(page = 1, count = 100,
     returnInfo = ReturnInfo(articleInfo = ArticleInfoFlags(concepts = True, categories = True, image = True))))
 res = er.execQuery(q)
 ```
 
-The returned information about articles in `ret` follows the [Article data model](Data-models#article-data-model).
+The returned information about articles in `res` follows the [Article data model](Data-models#article-data-model).
 
 **Constructor**
 
@@ -194,7 +199,7 @@ The returned information about articles in `ret` follows the [Article data model
 
 The `QueryArticles` class can also be initialized in two other ways:
 
-`QueryArticles.initWithArticleUriList()` is a static method that can be used to specify the set of article URIs that you want to use as the result. In this case, no query conditions are used and this set is used as the resulting set. All the return information about the articles will be based on this set of articles.
+`QueryArticles.initWithArticleUriList()` is a static method that can be used to specify the set of article URIs that you want to use as the result. In this case, no query conditions are used and this set is used as the resulting set. All the return information about the articles will be based on this set of articles. `QueryArticles.initWithArticleUriWgtList()` does the same for a list of `uri:wgt` items, as returned by `RequestArticlesUriWgtList`.
 
 `QueryArticles.initWithComplexQuery()` is another static method that can be used to create a complex query based on the [advanced query language](#advanced-query-language). You can call the method by providing an instance of `ComplexArticleQuery` class. Alternatively, you can also call the method with a python dictionary or a string containing the JSON object matching the language (see the [examples](https://github.com/EventRegistry/event-registry-python/blob/master/eventregistry/examples/QueryArticlesExamples.py)).
 
@@ -202,7 +207,9 @@ The `QueryArticles` class can also be initialized in two other ways:
 
 When executing the query, there will be a set of articles that will match the specified criteria. What information about these articles is to be returned however still needs to be determined. Do you want to get the details about these articles? Are you interested in the top concepts mentioned in them? Maybe news sources?
 
-The information to be returned about the matching articles is set by calling the `setRequestedResult()` method. The `setRequestedResult()` accepts as an argument an instance that has a base class `RequestArticles`. Below are the classes that can be specified in the `setRequestedResult()` calls:
+The information to be returned about the matching articles is set by calling the `setRequestedResult()` method. The `setRequestedResult()` accepts as an argument an instance that has a base class `RequestArticles`. A query returns one type of result at a time - to get several of them, set a different requested result and execute the query again. Below are the classes that can be specified in the `setRequestedResult()` calls. In the signatures below, `returnInfo = ReturnInfo()` describes the default behaviour - the actual default value of the parameter is `None`, which is interpreted as `ReturnInfo()`.
+
+`er.execQuery(q)` returns the response of the server as it is. If the server could not compute the result, the response contains an `error` property instead of the results; call `er.execQuery(q, raiseOnError = True)` to get a `QueryError` exception in that case.
 
 
 **RequestArticlesInfo**
@@ -217,7 +224,7 @@ RequestArticlesInfo(page = 1,
 `RequestArticlesInfo` class provides detailed information about the resulting articles.
 * `page`: determines the page of the results to return (starting from 1).
 * `count`: determines the number of articles to return. Max articles that can be returned per call is 100.
-* `sortBy`: sets the order in which the resulting articles are sorted, before returning. Options: `date` (publishing date), `cosSim` (closeness to the centroid of the associated event), `rel` (relevance to the query), `sourceImportance` (manually curated score of source importance - high value, high importance), `sourceImportanceRank` (reverse of `sourceImportance`), `sourceAlexaGlobalRank` (global rank of the news source), `sourceAlexaCountryRank` (country rank of the news source), `socialScore` (total shares on social media), `facebookShares` (shares on Facebook only).
+* `sortBy`: sets the order in which the resulting articles are sorted, before returning. Options: `date` (publishing date), `cosSim` (closeness to the centroid of the associated event), `rel` (relevance to the query), `sourceImportance` (manually curated score of source importance - high value, high importance), `sourceImportanceRank` (reverse of `sourceImportance`).
 * `sortByAsc`: should the results be sorted in ascending order.
 * `returnInfo`: sets the properties of various types of data that is returned (concepts, categories, news sources, ...). See [details](ReturnInfo-class).
 
@@ -234,7 +241,7 @@ RequestArticlesUriWgtList(page = 1,
 
 * `page`: determines the page of the results to return (starting from 1).
 * `count`: determines the number of results to return in a single call. Max results per call can be 50.000.
-* `sortBy`: sets the order in which the resulting articles are sorted, before returning. Options: `date` (publishing date), `cosSim` (closeness to the centroid of the associated event), `rel` (relevance to the query), `sourceImportance` (manually curated score of source importance - high value, high importance), `sourceImportanceRank` (reverse of `sourceImportance`), `sourceAlexaGlobalRank` (global rank of the news source), `sourceAlexaCountryRank` (country rank of the news source), `socialScore` (total shares on social media), `facebookShares` (shares on Facebook only).
+* `sortBy`: sets the order in which the resulting articles are sorted, before returning. Options: `date` (publishing date), `cosSim` (closeness to the centroid of the associated event), `rel` (relevance to the query), `sourceImportance` (manually curated score of source importance - high value, high importance), `sourceImportanceRank` (reverse of `sourceImportance`).
 * `sortByAsc`: should the results be sorted in ascending order
 
 
@@ -271,14 +278,12 @@ RequestArticlesConceptAggr(conceptCount=25,
 **RequestArticlesSourceAggr**
 
 ```python
-RequestArticlesSourceAggr(articlesSampleSize = 20000,
-    sourceCount = 50,
+RequestArticlesSourceAggr(sourceCount = 50,
     normalizeBySourceArts = False,
     returnInfo = ReturnInfo())
 ```
 
 `RequestArticlesSourceAggr` provides a list of top news sources that have written the most articles in the results.
-* `articlesSampleSize`: on what sample of results should the aggregate be computed (at most 1.000.000)
 * `sourceCount`: the number of top sources to return
 * `normalizeBySourceArts`: some sources generate significantly more content than others which is why they can appear as a top source for a given query. If you want to normalize and sort the sources by the total number of articles that they have published set this to True. This will return as top sources those, which potentially publish less content overall, but their published content is more about the searched query.
 * `returnInfo`: what details about the sources should be included in the returned information.
@@ -299,7 +304,7 @@ RequestArticlesCategoryAggr(articlesSampleSize = 20000,
 **RequestArticlesKeywordAggr**
 
 ```python
-RequestArticlesKeywordAggr(articlesSampleSize = 500)
+RequestArticlesKeywordAggr(articlesSampleSize = 2000)
 ```
 
 `RequestArticlesKeywordAggr` returns the keywords that summarize the best the resulting articles.
@@ -317,9 +322,9 @@ RequestArticlesConceptGraph(conceptCount = 25,
 ```
 
 `RequestArticlesConceptGraph` returns a graph of concepts. Concepts are connected if they frequently occur in the same articles.
-* `conceptCount`: number of top concepts (nodes) to return
-* `linkCount`: number of edges in the graph
-* `articlesSampleSize`: on what sample of articles should the graph be computed
+* `conceptCount`: number of top concepts (nodes) to return (at most 1.000)
+* `linkCount`: number of edges in the graph (at most 2.000)
+* `articlesSampleSize`: on what sample of articles should the graph be computed (at most 50.000)
 * `skipQueryConcepts`: should the concepts that were used in the search be ignored from the results
 * `returnInfo`: the details about the types of returned data to include. See [details](ReturnInfo-class).
 
@@ -329,14 +334,14 @@ RequestArticlesConceptGraph(conceptCount = 25,
 ```python
 RequestArticlesConceptMatrix(conceptCount = 25,
     measure = "pmi",
-    articlesSampleSize = 500,
+    articlesSampleSize = 10000,
     returnInfo = ReturnInfo())
 ```
 
 `RequestArticlesConceptMatrix` computes a matrix of concepts and their dependencies. For individual concept pairs, it returns how frequently they co-occur in the resulting articles and how "surprising" this is, based on the frequency of individual concepts.
-* `conceptCount`: the number of concepts on which to compute the matrix
+* `conceptCount`: the number of concepts on which to compute the matrix (at most 200)
 * `measure`: the measure to be used for computing the "surprise factor". Options: `pmi` (point-wise mutual information), `pairTfIdf` (pair frequency * IDF of individual concepts), `chiSquare`.
-* `articlesSampleSize`: on what sample of articles should the matrix be computed
+* `articlesSampleSize`: on what sample of articles should the matrix be computed (at most 50.000)
 * `returnInfo`: the details about the types of returned data to include. See [details](ReturnInfo-class).
 
 
@@ -344,7 +349,7 @@ RequestArticlesConceptMatrix(conceptCount = 25,
 
 ```python
 RequestArticlesConceptTrends(conceptUris = None,
-    conceptCount = 10,
+    conceptCount = 25,
     articlesSampleSize=10000,
     returnInfo = ReturnInfo())
 ```
@@ -365,6 +370,84 @@ RequestArticlesDateMentionAggr()
 `RequestArticlesDateMentionAggr` provides information about the dates that have been found mentioned in the resulting articles. The class does not accept any additional arguments.
 
 
+**RequestArticlesLangAggr**
+
+```python
+RequestArticlesLangAggr()
+```
+
+`RequestArticlesLangAggr` returns the number of resulting articles in each language. The class does not accept any arguments.
+
+
+**RequestArticlesSentimentAggr**
+
+```python
+RequestArticlesSentimentAggr()
+```
+
+`RequestArticlesSentimentAggr` returns the distribution of the sentiment of the resulting articles. Sentiment is computed only for the articles in English. The class does not accept any arguments.
+
+
+**RequestArticlesAuthorAggr**
+
+```python
+RequestArticlesAuthorAggr(authorCount = 50,
+    includePeople = True,
+    includeAgencies = True,
+    articlesSampleSize = 500000,
+    returnInfo = ReturnInfo())
+```
+
+`RequestArticlesAuthorAggr` returns the authors that wrote the most of the resulting articles.
+* `authorCount`: the number of top authors to return
+* `includePeople`: should the authors that are people be included
+* `includeAgencies`: should the authors that are news agencies be included
+* `articlesSampleSize`: on what sample of results should the aggregate be computed (at most 1.000.000)
+* `returnInfo`: what details about the authors should be included in the returned information.
+
+
+**RequestArticlesLocAggr**
+
+```python
+RequestArticlesLocAggr(articlesSampleSize = 500000,
+    returnInfo = ReturnInfo())
+```
+
+`RequestArticlesLocAggr` returns the locations where the events described in the resulting articles happened, with the number of articles for each location.
+* `articlesSampleSize`: on what sample of results should the aggregate be computed (at most 1.000.000)
+* `returnInfo`: what details about the locations should be included in the returned information.
+
+
+**RequestArticlesSourceExAggr**
+
+```python
+RequestArticlesSourceExAggr(sourceCount = 50,
+    timeWindow = "day",
+    articlesSampleSize = 20000,
+    returnInfo = ReturnInfo())
+```
+
+`RequestArticlesSourceExAggr` returns the top news sources of the resulting articles, together with the number of their articles over time.
+* `sourceCount`: the number of top sources to return
+* `timeWindow`: the size of the time interval for which the article counts of each source are computed. Possible values are `"total"`, `"month"`, `"day"` (default) and `"hour"`.
+* `articlesSampleSize`: on what sample of results should the aggregate be computed (at most 50.000)
+* `returnInfo`: what details about the sources should be included in the returned information.
+
+The five result types above (`RequestArticlesLangAggr`, `RequestArticlesSentimentAggr`, `RequestArticlesAuthorAggr`, `RequestArticlesLocAggr` and `RequestArticlesSourceExAggr`) were added in version 11.0 of the package. An example that finds in which languages and by which sources a topic was covered the most:
+
+```python
+from eventregistry import *
+er = EventRegistry(apiKey = YOUR_API_KEY)
+q = QueryArticles(conceptUri = er.getConceptUri("electric vehicle"), dateStart = "2026-09-01", dateEnd = "2026-09-30")
+
+q.setRequestedResult(RequestArticlesLangAggr())
+langs = er.execQuery(q)
+
+q.setRequestedResult(RequestArticlesSourceExAggr(sourceCount = 20, timeWindow = "day"))
+sources = er.execQuery(q)
+```
+
+
 **RequestArticlesRecentActivity**
 
 ```python
@@ -381,9 +464,9 @@ RequestArticlesRecentActivity(maxArticleCount = 100,
 ```
 
 `RequestArticlesRecentActivity` is to be used to get the articles that match the particular set of search conditions and were added to Event Registry after the specified time.
-* `maxArticleCount`: maximum number of articles to return (max 2000). If more than 100 articles are requested then the correspondingly higher number of tokens will be used with a single call
+* `maxArticleCount`: maximum number of articles to return (at most 2000). If more than 100 articles are requested then the correspondingly higher number of tokens will be used with a single call
 * `updatesAfterNewsUri`, `updatesafterBlogUri`, `updatesAfterPrUri`: the URI of the last news/blog/pr article received in a previous call. Only articles that were added after these articles will be returned.
-* `updatesAfterTm`: starting time after which the resulting articles should be imported into Event Registry. Specify a datetime instance or a string in format 'YYYY-MM-DDTHH:MM:SS.SSSS' that represents time in ISO format. Set either `updatesAfterTm` or `updatesAfterMinsAgo`, but not both.
+* `updatesAfterTm`: starting time after which the resulting articles should be imported into Event Registry. Specify a datetime instance or a string in format 'YYYY-MM-DDTHH:MM:SS.SSSS' that represents time in ISO format. The time is in UTC: a datetime (or a string) with a timezone, such as '2026-10-02T06:30:00+02:00' or one ending with 'Z', is converted to UTC, and a value without a timezone is considered to be in UTC. Set either `updatesAfterTm` or `updatesAfterMinsAgo`, but not both.
 * `updatesAfterMinsAgo`: instead of specifying the `updatesAfterTm` you can also simply ask to get content that was published after some minutes ago. You can use this if you are calling the API at regular time intervals.
 * `updatesUntilTm`: ending time before which the resulting articles should be imported into Event Registry. Specify a datetime instance or a string in format 'YYYY-MM-DDTHH:MM:SS.SSSS' that represents time in ISO format. Set either `updatesUntilTm` or `updatesUntilMinsAgo`, but not both.
 * `updatesUntilMinsAgo`: instead of specifying the `updatesUntilTm` you can also simply ask to get content that was published before this number of minutes ago.
@@ -577,10 +660,17 @@ A query that would return the list of politics related articles about Donald Tru
 }
 ```
 
-Depending on your preference, you can build such JSONs for these complex queries yourself or you can use the associated classes such as `ComplexArticleQuery()`, `CombinedQuery()` and `BaseQuery()`. Below is an example where we search for articles that are either about Donald Trump or are in the Politics category, but were not published in February 2017 or mention Barack Obama:
+Depending on your preference, you can build such JSONs for these complex queries yourself or you can use the associated classes such as `ComplexArticleQuery()`, `CombinedQuery()` and `BaseQuery()`. The `BaseQuery` constructor accepts the conditions as the parameters `keyword`, `conceptUri`, `categoryUri`, `sourceUri`, `locationUri`, `lang`, `dateStart`, `dateEnd`, `dateMention`, `sourceLocationUri`, `sourceGroupUri`, `authorUri`, `keywordLoc`, `keywordSearchMode` and `exclude` (which becomes the `$not` part of the query). The `keywordSearchMode` parameter (`"phrase"` (default), `"exact"` or `"simple"`, see [keyword searches](Keyword-searches)) is available since version 11.0:
 
 ```python
-er = EventRegistry()
+cq = ComplexArticleQuery(BaseQuery(keyword = "Apple AND iPhone OR Microsoft Store", keywordSearchMode = "exact"))
+```
+
+Below is an example where we search for articles that are either about Donald Trump or are in the Politics category, but were not published in February 2017 or mention Barack Obama:
+
+```python
+from eventregistry import *
+er = EventRegistry(apiKey = YOUR_API_KEY)
 trumpUri = er.getConceptUri("Trump")
 obamaUri = er.getConceptUri("Obama")
 politicsUri = er.getCategoryUri("politics")
@@ -659,7 +749,7 @@ The same query expressed directly as a JSON object would look like this:
 If you've built the Python dictionary with the query yourself, you can also use like this:
 
 ```python
-er = EventRegistry()
+er = EventRegistry(apiKey = YOUR_API_KEY)
 q = QueryArticles.initWithComplexQuery({"$query": { ... } })
 q.setRequestedResult(RequestArticlesInfo())
 res = er.execQuery(q)
@@ -670,7 +760,7 @@ In this case, you need to make sure you're providing valid query parameters in t
 Similarly, if you would  like to use the `QueryArticlesIter` to quickly iterate over the results, you can also use the `initWithComplexQuery` method like this:
 
 ```python
-er = EventRegistry()
+er = EventRegistry(apiKey = YOUR_API_KEY)
 q = QueryArticlesIter.initWithComplexQuery({ "$query": { ... } })
 for article in q.execQuery(er):
     print(article)

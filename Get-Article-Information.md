@@ -85,7 +85,7 @@ RequestArticleDuplicatedArticles(page = 1,
 `RequestArticleDuplicatedArticles` returns a list of articles that are duplicates of the specified article.
 * `page`: which page of the duplicated articles to return (starting from 1).
 * `count`: number of duplicated articles to return (max 200).
-* `sortBy`: how are the articles sorted. Options: `id`, `date`, `cosSim`, `fq`, `socialScore`, `facebookShares`, `twitterShares`.
+* `sortBy`: how are the articles sorted. Options: `date`, `cosSim`, `fq`.
 * `sortByAsc`: should the results be sorted in ascending order.
 * `returnInfo`: sets the properties of various types of data that is returned (articles, concepts, categories, news sources, ...)
 
